@@ -15,6 +15,9 @@
     command: (item: Command) => void;
   } = $props();
 
+  // Unique per instance so two editors on one page never share item ids.
+  const uid = $props.id();
+
   let scrollContainer = $state<HTMLElement | null>(null);
   let selectedGroupIndex = $state<number>(0);
   let selectedCommandIndex = $state<number>(0);
@@ -49,7 +52,7 @@
   // Scroll active item into view
   $effect(() => {
     const activeItem = document.getElementById(
-      `slash-${selectedGroupIndex}-${selectedCommandIndex}`
+      `${uid}-slash-${selectedGroupIndex}-${selectedCommandIndex}`
     );
     if (activeItem && scrollContainer) {
       activeItem.scrollIntoView({ block: 'nearest' });
@@ -121,7 +124,7 @@
       {@const Icon = command.icon}
       {@const isActive = selectedGroupIndex === groupIndex && selectedCommandIndex === commandIndex}
       <button
-        id={`slash-${groupIndex}-${commandIndex}`}
+        id={`${uid}-slash-${groupIndex}-${commandIndex}`}
         class="relative flex w-full cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden transition-colors select-none
 					{isActive
           ? 'bg-accent text-accent-foreground'

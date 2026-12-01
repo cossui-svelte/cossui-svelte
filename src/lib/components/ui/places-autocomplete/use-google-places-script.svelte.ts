@@ -18,9 +18,11 @@ function loadGoogleMapsScript(apiKey: string): Promise<void> {
 
     if (existing) {
       existing.addEventListener('load', () => resolve());
-      existing.addEventListener('error', () =>
-        reject(new Error('Failed to load the Google Maps script'))
-      );
+      existing.addEventListener('error', () => {
+        scriptPromise = null;
+        existing.remove();
+        reject(new Error('Failed to load the Google Maps script'));
+      });
       return;
     }
 
@@ -30,7 +32,12 @@ function loadGoogleMapsScript(apiKey: string): Promise<void> {
     script.defer = true;
     script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&v=beta&loading=async`;
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Failed to load the Google Maps script'));
+    script.onerror = () => {
+      // Forget the failed attempt so a later call (new key, remount) can retry.
+      scriptPromise = null;
+      script.remove();
+      reject(new Error('Failed to load the Google Maps script'));
+    };
     document.head.appendChild(script);
   });
 

@@ -21,7 +21,7 @@
   const item = $derived(propItem || ctx.currentItem);
 
   $effect(() => {
-    if (!item) {
+    if (import.meta.env.DEV && !item) {
       console.warn('TreeItemLabel: No item provided via props or context');
     }
   });

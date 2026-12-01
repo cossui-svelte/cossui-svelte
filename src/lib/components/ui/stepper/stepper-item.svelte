@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { getContext, onMount, type Snippet, setContext } from 'svelte';
+  import { getContext, onDestroy, type Snippet, setContext } from 'svelte';
+  import type { HTMLAttributes } from 'svelte/elements';
   import { cn } from '#lib/utils.js';
 
   type StepState = 'active' | 'completed' | 'inactive' | 'loading';
@@ -8,6 +9,16 @@
     activeStep: number;
     incrementTotalSteps: () => number;
     orientation: 'horizontal' | 'vertical';
+    releaseStep: (step: number) => void;
+  }
+
+  interface Props extends Omit<HTMLAttributes<HTMLDivElement>, 'children'> {
+    step?: number;
+    completed?: boolean;
+    disabled?: boolean;
+    loading?: boolean;
+    class?: string;
+    children?: Snippet;
   }
 
   interface StepItemContextValue {
@@ -26,42 +37,24 @@
     class: className = '',
     children,
     ...restProps
-  }: {
-    step?: number;
-    completed?: boolean;
-    disabled?: boolean;
-    loading?: boolean;
-    class?: string;
-    children?: Snippet;
-  } = $props();
+  }: Props = $props();
 
   const stepperCtx = getContext<StepperContextValue>('StepperContext');
   if (!stepperCtx) {
     throw new Error('StepperItem must be used within a Stepper');
   }
 
+  // Number auto-steps during setup (not onMount) so the server renders the same state as the client.
   // svelte-ignore state_referenced_locally
-  let itemStep = $state(explicitStep ?? 0);
-  let itemState = $state<StepState>('inactive');
-  let itemIsLoading = $state(false);
+  const autoStep = explicitStep === undefined ? stepperCtx.incrementTotalSteps() : undefined;
+  if (autoStep !== undefined) onDestroy(() => stepperCtx.releaseStep(autoStep));
 
-  onMount(() => {
-    if (explicitStep === undefined) {
-      itemStep = stepperCtx.incrementTotalSteps();
-    }
-  });
-
-  $effect(() => {
-    const isActive = stepperCtx.activeStep === itemStep;
-    itemIsLoading = loading && isActive;
-    if (completed || itemStep < stepperCtx.activeStep) {
-      itemState = 'completed';
-    } else if (isActive) {
-      itemState = 'active';
-    } else {
-      itemState = 'inactive';
-    }
-  });
+  const itemStep = $derived(explicitStep ?? autoStep ?? 0);
+  const isActive = $derived(stepperCtx.activeStep === itemStep);
+  const itemIsLoading = $derived(loading && isActive);
+  const itemState = $derived<StepState>(
+    completed || itemStep < stepperCtx.activeStep ? 'completed' : isActive ? 'active' : 'inactive'
+  );
 
   const stepItemCtx: StepItemContextValue = {
     get isDisabled() {
