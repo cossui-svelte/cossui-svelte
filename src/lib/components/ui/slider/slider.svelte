@@ -1,5 +1,6 @@
 <script lang="ts">
   import { Slider as SliderPrimitive } from '@shardsui/svelte/slider';
+  import type { ComponentProps } from 'svelte';
   import { on } from 'svelte/events';
   import { Tooltip, TooltipContent } from '#lib/components/ui/tooltip/index.js';
   import { cn } from '#lib/utils.js';
@@ -14,7 +15,10 @@
     tooltipContent,
     value = $bindable(),
     ...restProps
-  }: {
+  }: Omit<
+    ComponentProps<typeof SliderPrimitive.Root>,
+    'children' | 'class' | 'orientation' | 'ref' | 'thumbCollisionBehavior' | 'value'
+  > & {
     class?: string;
     /** Accessible name for each thumb, by index. */
     getAriaLabel?: (index: number) => string;
@@ -25,10 +29,10 @@
     thumbCollisionBehavior?: 'push' | 'swap' | 'none';
     tooltipContent?: (value: number) => number | string;
     value?: number | number[];
-    [key: string]: unknown;
   } = $props();
 
-  let tooltipOpen = $state(false);
+  // Index of the thumb whose tooltip is open; one per slider so a range slider shows only the active thumb.
+  let openIndex = $state<number | null>(null);
   let thumbRefs = $state<Record<number, HTMLElement | null>>(
     Object.fromEntries(
       Array.from({ length: Array.isArray(value) ? value.length : 1 }, (_, i) => [i, null])
@@ -36,11 +40,15 @@
   );
 
   function handlePointerUp() {
-    tooltipOpen = false;
+    openIndex = null;
   }
 
-  function handlePointerDown() {
-    tooltipOpen = true;
+  function showThumbTooltip(index: number) {
+    openIndex = index;
+  }
+
+  function hideThumbTooltip(index: number) {
+    if (openIndex === index) openIndex = null;
   }
 
   $effect(() => {
@@ -78,7 +86,7 @@
   {orientation}
   class={cn('data-[orientation=horizontal]:w-full', className)}
   data-slot="slider"
-  {...restProps as Record<string, unknown>}
+  {...restProps}
 >
   {#snippet children(state)}
     <SliderPrimitive.Control
@@ -97,8 +105,17 @@
           {#if !showTooltip}
             {@render thumb(index)}
           {:else}
-            <Tooltip bind:open={tooltipOpen}>
-              {@render thumb(index, { onpointerdown: handlePointerDown })}
+            <Tooltip
+              bind:open={
+                () => openIndex === index,
+                (open) => (open ? showThumbTooltip(index) : hideThumbTooltip(index))
+              }
+            >
+              {@render thumb(index, {
+                onfocusin: () => showThumbTooltip(index),
+                onfocusout: () => hideThumbTooltip(index),
+                onpointerdown: () => showThumbTooltip(index)
+              })}
               <TooltipContent
                 customAnchor={thumbRefs[index]}
                 side={orientation === 'vertical' ? 'right' : 'top'}

@@ -139,7 +139,6 @@
   let isInteracting = $state(false);
   let initialStyleApplied = false;
   let initialCenterZoomApplied = false;
-  let pendingStyle = $state<MapStyleOption | null>(null);
   let styleSwapInFlight = false;
   let appliedStyleKey: string | null = null;
   let internalUpdate = false;
@@ -318,14 +317,7 @@
 
     appliedStyleKey = styleKey;
     isStyleLoaded = false;
-    pendingStyle = style;
-  });
 
-  $effect(() => {
-    const style = pendingStyle;
-    if (!map || !style) return;
-
-    pendingStyle = null;
     const currCenter = map.getCenter();
     const currZoom = map.getZoom();
     const currBearing = map.getBearing();
