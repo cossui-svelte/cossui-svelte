@@ -3629,6 +3629,26 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     registryDependencies: ['breadcrumb'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
+  'p-carousel-1': {
+    tags: ['carousel'],
+    registryDependencies: ['card', 'carousel'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-carousel-2': {
+    tags: ['carousel'],
+    registryDependencies: ['card', 'carousel'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-carousel-3': {
+    tags: ['carousel'],
+    registryDependencies: ['card', 'carousel'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-carousel-4': {
+    tags: ['carousel'],
+    registryDependencies: ['card', 'carousel'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
   'p-chart-1': {
     description: 'Radial Chart with Labels',
     tags: ['chart'],

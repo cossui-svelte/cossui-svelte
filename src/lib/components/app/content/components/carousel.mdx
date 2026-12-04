@@ -1,0 +1,107 @@
+---
+title: Carousel
+description: A carousel with motion and swipe built using Embla.
+---
+
+<ComponentPreview name="p-carousel-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn-svelte@latest add https://cossui-svelte.com/r/carousel.json
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install embla-carousel embla-carousel-svelte
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="carousel" title="components/ui/carousel" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```svelte
+<script lang="ts">
+  import {
+    Carousel,
+    CarouselContent,
+    CarouselItem,
+    CarouselNext,
+    CarouselPrevious
+  } from '#lib/components/ui/carousel';
+</script>
+
+<Carousel>
+  <CarouselContent>
+    <CarouselItem>...</CarouselItem>
+    <CarouselItem>...</CarouselItem>
+    <CarouselItem>...</CarouselItem>
+  </CarouselContent>
+  <CarouselPrevious />
+  <CarouselNext />
+</Carousel>
+```
+
+## API Reference
+
+The carousel is built on [Embla Carousel](https://www.embla-carousel.com/). See its docs for all options and plugins.
+
+### Carousel
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Scroll axis |
+| `opts` | `CarouselOptions` | `{}` | Embla options, for example `{ align: 'start', loop: true }` |
+| `plugins` | `CarouselPlugins` | `[]` | Embla plugins, for example autoplay |
+| `setApi` | `(api: CarouselAPI \| undefined) => void` | - | Called with the Embla API when the carousel is ready |
+
+### CarouselContent, CarouselItem
+
+Slide track and slide. Use `basis-*` classes on `CarouselItem` to set how many slides show at once.
+
+### CarouselPrevious, CarouselNext
+
+Buttons that scroll to the previous or next slide. They disable at the ends. Both accept the `Button` props `variant` and `size`.
+
+## Examples
+
+### Sizes
+
+Use `basis-*` classes on `CarouselItem`.
+
+<ComponentPreview name="p-carousel-2" />
+
+### Vertical
+
+<ComponentPreview name="p-carousel-3" />
+
+### API
+
+Use `setApi` to read the current slide or scroll from your own code.
+
+<ComponentPreview name="p-carousel-4" />

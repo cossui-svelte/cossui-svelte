@@ -127,6 +127,16 @@ const allComponents: RegistryUiData = {
     npmDependencies: [],
     registryDependencies: []
   },
+  carousel: {
+    name: 'Carousel',
+    category: 'extra',
+    description: 'A carousel with motion and swipe built using Embla.',
+    folder: 'carousel',
+    isnew: true,
+    istodo: false,
+    npmDependencies: ['@lucide/svelte', 'embla-carousel', 'embla-carousel-svelte'],
+    registryDependencies: ['button']
+  },
   chart: {
     name: 'Chart',
     category: 'shadcn-ui',

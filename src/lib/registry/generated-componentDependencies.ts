@@ -9,6 +9,7 @@ export const COMPONENT_DEPENDENCIES: Record<string, string[]> = {
   badge: ['tailwind-variants'],
   button: ['tailwind-variants', '@shardsui/svelte'],
   calendar: ['@internationalized/date', 'svelte-toolbelt', 'runed'],
+  carousel: ['embla-carousel-svelte', 'embla-carousel'],
   chart: ['layerchart'],
   chat: ['@shardsui/svelte'],
   checkbox: ['@shardsui/svelte'],

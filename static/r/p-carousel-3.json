@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-carousel-3",
+  "title": "Carousel 3",
+  "description": "",
+  "type": "registry:block",
+  "files": [
+    {
+      "type": "registry:block",
+      "path": "p-carousel-3.svelte",
+      "target": "particles/carousel/p-carousel-3.svelte",
+      "content": "<script lang=\"ts\">\n  import { Card, CardContent } from '$lib/components/ui/card/index.js';\n  import {\n    Carousel,\n    CarouselContent,\n    CarouselItem,\n    CarouselNext,\n    CarouselPrevious\n  } from '$lib/components/ui/carousel/index.js';\n</script>\n\n<Carousel orientation=\"vertical\" opts={{ align: 'start' }} class=\"w-full max-w-48\">\n  <CarouselContent class=\"h-56\">\n    {#each Array.from({ length: 5 }, (_, i) => i + 1) as n (n)}\n      <CarouselItem class=\"basis-1/2\">\n        <div class=\"p-1\">\n          <Card>\n            <CardContent class=\"flex items-center justify-center p-6\">\n              <span class=\"text-3xl font-semibold\">{n}</span>\n            </CardContent>\n          </Card>\n        </div>\n      </CarouselItem>\n    {/each}\n  </CarouselContent>\n  <CarouselPrevious />\n  <CarouselNext />\n</Carousel>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/card.json",
+    "https://cossui-svelte.com/r/carousel.json"
+  ],
+  "dependencies": []
+}
