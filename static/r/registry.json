@@ -2824,6 +2824,101 @@
       ]
     },
     {
+      "name": "questionnaire",
+      "title": "Questionnaire",
+      "description": "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
+      "type": "registry:ui",
+      "dependencies": [
+        "@shadcn-svelte/primitives@^0.0.1"
+      ],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/utils.json",
+        "https://cossui-svelte.com/r/button.json"
+      ],
+      "files": [
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/index.ts",
+          "target": "questionnaire/index.ts"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-actions.svelte",
+          "target": "questionnaire/questionnaire-actions.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-choice-description.svelte",
+          "target": "questionnaire/questionnaire-choice-description.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-choice.svelte",
+          "target": "questionnaire/questionnaire-choice.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-choices.svelte",
+          "target": "questionnaire/questionnaire-choices.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-description.svelte",
+          "target": "questionnaire/questionnaire-description.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-error.svelte",
+          "target": "questionnaire/questionnaire-error.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-input.svelte",
+          "target": "questionnaire/questionnaire-input.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-item.svelte",
+          "target": "questionnaire/questionnaire-item.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-next.svelte",
+          "target": "questionnaire/questionnaire-next.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-previous.svelte",
+          "target": "questionnaire/questionnaire-previous.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-progress.svelte",
+          "target": "questionnaire/questionnaire-progress.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-skip.svelte",
+          "target": "questionnaire/questionnaire-skip.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-submit.svelte",
+          "target": "questionnaire/questionnaire-submit.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire-title.svelte",
+          "target": "questionnaire/questionnaire-title.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "questionnaire/questionnaire.svelte",
+          "target": "questionnaire/questionnaire.svelte"
+        }
+      ]
+    },
+    {
       "name": "radio-group",
       "title": "Radio Group",
       "description": "A set of checkable buttons where no more than one of the buttons can be checked at a time.",
@@ -14003,6 +14098,23 @@
           "type": "registry:block",
           "path": "p-progress-3.svelte",
           "target": "particles/progress/p-progress-3.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-questionnaire-1",
+      "title": "Questionnaire 1",
+      "description": "",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/questionnaire.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-questionnaire-1.svelte",
+          "target": "particles/questionnaire/p-questionnaire-1.svelte"
         }
       ]
     },

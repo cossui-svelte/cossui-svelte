@@ -216,6 +216,12 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
     description: 'Displays the status of a task that takes a long time.',
     category: 'ui'
   },
+  questionnaire: {
+    description:
+      'A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.',
+    category: 'extra',
+    isnew: true
+  },
   'radio-group': {
     description:
       'A set of checkable buttons where no more than one of the buttons can be checked at a time.',

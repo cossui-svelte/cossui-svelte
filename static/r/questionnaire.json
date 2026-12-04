@@ -1,0 +1,112 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questionnaire",
+  "title": "Questionnaire",
+  "description": "A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.",
+  "type": "registry:ui",
+  "files": [
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/index.ts",
+      "target": "questionnaire/index.ts",
+      "content": "import Actions from './questionnaire-actions.svelte';\nimport ChoiceDescription from './questionnaire-choice-description.svelte';\nimport Choice from './questionnaire-choice.svelte';\nimport Choices from './questionnaire-choices.svelte';\nimport Description from './questionnaire-description.svelte';\nimport Error from './questionnaire-error.svelte';\nimport Input from './questionnaire-input.svelte';\nimport Item from './questionnaire-item.svelte';\nimport Next from './questionnaire-next.svelte';\nimport Previous from './questionnaire-previous.svelte';\nimport Progress from './questionnaire-progress.svelte';\nimport Skip from './questionnaire-skip.svelte';\nimport Submit from './questionnaire-submit.svelte';\nimport Title from './questionnaire-title.svelte';\nimport Root from './questionnaire.svelte';\n\nexport {\n\tRoot,\n\tProgress,\n\tItem,\n\tTitle,\n\tDescription,\n\tChoices,\n\tChoice,\n\tChoiceDescription,\n\tInput,\n\tError,\n\tActions,\n\tPrevious,\n\tSkip,\n\tNext,\n\tSubmit,\n\t//\n\tRoot as Questionnaire,\n\tProgress as QuestionnaireProgress,\n\tItem as QuestionnaireItem,\n\tTitle as QuestionnaireTitle,\n\tDescription as QuestionnaireDescription,\n\tChoices as QuestionnaireChoices,\n\tChoice as QuestionnaireChoice,\n\tChoiceDescription as QuestionnaireChoiceDescription,\n\tInput as QuestionnaireInput,\n\tError as QuestionnaireError,\n\tActions as QuestionnaireActions,\n\tPrevious as QuestionnairePrevious,\n\tSkip as QuestionnaireSkip,\n\tNext as QuestionnaireNext,\n\tSubmit as QuestionnaireSubmit,\n};\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-actions.svelte",
+      "target": "questionnaire/questionnaire-actions.svelte",
+      "content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from 'svelte/elements';\n  import { cn, type WithElementRef } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLDivElement>> = $props();\n</script>\n\n<div\n  bind:this={ref}\n  data-slot=\"questionnaire-actions\"\n  class={cn(\n    'grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:min-h-9',\n    className\n  )}\n  {...restProps}\n>\n  {@render children?.()}\n</div>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-choice-description.svelte",
+      "target": "questionnaire/questionnaire-choice-description.svelte",
+      "content": "<script lang=\"ts\">\n  import type { HTMLAttributes } from 'svelte/elements';\n  import { cn, type WithElementRef } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLSpanElement>> = $props();\n</script>\n\n<span\n  bind:this={ref}\n  data-slot=\"questionnaire-choice-description\"\n  class={cn('text-muted-foreground', className)}\n  {...restProps}\n>\n  {@render children?.()}\n</span>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-choice.svelte",
+      "target": "questionnaire/questionnaire-choice.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import CheckIcon from '@lucide/svelte/icons/check';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    children,\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.ChoiceProps = $props();\n</script>\n\n<QuestionnairePrimitive.Choice\n  bind:ref\n  data-slot=\"questionnaire-choice\"\n  class={cn(\n    'group/questionnaire-choice relative flex min-h-11 cursor-pointer select-none items-start gap-3 rounded-lg border border-input bg-background px-4 py-3.5 text-start text-sm shadow-xs/5 outline-none transition-colors hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-[3px] has-[>input:focus-visible]:ring-ring/24 data-checked:border-primary/40 data-checked:bg-muted data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-invalid:border-destructive dark:bg-input/32',\n    className\n  )}\n  {...restProps}\n>\n  <QuestionnairePrimitive.ChoiceInput\n    data-slot=\"questionnaire-choice-input\"\n    class=\"absolute inset-0 z-10 size-full cursor-pointer opacity-0\"\n  />\n  <span\n    aria-hidden=\"true\"\n    data-slot=\"questionnaire-choice-indicator\"\n    class=\"pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-[4px] border border-input bg-background group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground\"\n  >\n    <span\n      data-slot=\"questionnaire-choice-indicator-dot\"\n      class=\"hidden size-2 rounded-full bg-primary-foreground group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block\"\n    ></span>\n    <CheckIcon\n      data-slot=\"questionnaire-choice-indicator-check\"\n      class=\"hidden size-3.5 group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block\"\n    />\n  </span>\n  <QuestionnairePrimitive.ChoiceLabel\n    data-slot=\"questionnaire-choice-label\"\n    class=\"flex min-w-0 flex-1 flex-col gap-1 leading-snug\"\n  >\n    {@render children?.()}\n  </QuestionnairePrimitive.ChoiceLabel>\n  <QuestionnairePrimitive.ChoiceShortcut\n    data-slot=\"questionnaire-choice-shortcut\"\n    class=\"pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-md border border-input bg-background font-mono font-medium text-[0.625rem] text-muted-foreground leading-none shadow-xs group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex\"\n  />\n</QuestionnairePrimitive.Choice>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-choices.svelte",
+      "target": "questionnaire/questionnaire-choices.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.ChoicesProps = $props();\n</script>\n\n<QuestionnairePrimitive.Choices\n  bind:ref\n  data-slot=\"questionnaire-choices\"\n  class={cn('grid min-w-0 gap-3 group/questionnaire-choices', className)}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-description.svelte",
+      "target": "questionnaire/questionnaire-description.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.DescriptionProps = $props();\n</script>\n\n<QuestionnairePrimitive.Description\n  bind:ref\n  data-slot=\"questionnaire-description\"\n  class={cn('text-pretty text-muted-foreground text-sm', className)}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-error.svelte",
+      "target": "questionnaire/questionnaire-error.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.ErrorProps = $props();\n</script>\n\n<QuestionnairePrimitive.Error\n  bind:ref\n  data-slot=\"questionnaire-error\"\n  class={cn('text-destructive text-sm', className)}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-input.svelte",
+      "target": "questionnaire/questionnaire-input.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.InputProps = $props();\n</script>\n\n<div data-slot=\"questionnaire-input-wrapper\" class=\"group/questionnaire-input relative w-full min-w-0\">\n  <QuestionnairePrimitive.Input\n    bind:ref\n    data-slot=\"questionnaire-input\"\n    class={cn(\n      'min-h-11 w-full min-w-0 rounded-lg border border-input bg-background px-[calc(--spacing(3)-1px)] py-1 text-base shadow-xs/5 outline-none transition-[color,box-shadow,background-color] selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground/72 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/24 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive/36 aria-invalid:ring-destructive/16 sm:min-h-8 sm:text-sm dark:bg-input/32',\n      className\n    )}\n    {...restProps}\n  />\n</div>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-item.svelte",
+      "target": "questionnaire/questionnaire-item.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.ItemProps = $props();\n</script>\n\n<QuestionnairePrimitive.Item\n  bind:ref\n  data-slot=\"questionnaire-item\"\n  class={cn('flex min-w-0 flex-col gap-5 border-0 p-0 outline-none', className)}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-next.svelte",
+      "target": "questionnaire/questionnaire-next.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button/index.js';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    size = 'default',\n    variant = 'default',\n    ...restProps\n  }: QuestionnairePrimitive.NextProps & {\n    size?: ButtonSize;\n    variant?: ButtonVariant;\n  } = $props();\n</script>\n\n<QuestionnairePrimitive.Next\n  bind:ref\n  data-slot=\"questionnaire-next\"\n  data-size={size}\n  data-variant={variant}\n  class={cn(\n    buttonVariants({ size, variant }),\n    'col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0',\n    className\n  )}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-previous.svelte",
+      "target": "questionnaire/questionnaire-previous.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button/index.js';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    size = 'default',\n    variant = 'outline',\n    ...restProps\n  }: QuestionnairePrimitive.PreviousProps & {\n    size?: ButtonSize;\n    variant?: ButtonVariant;\n  } = $props();\n</script>\n\n<QuestionnairePrimitive.Previous\n  bind:ref\n  data-slot=\"questionnaire-previous\"\n  data-size={size}\n  data-variant={variant}\n  class={cn(\n    buttonVariants({ size, variant }),\n    'col-start-1 row-start-1 min-h-11 justify-self-start sm:min-h-0',\n    className\n  )}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-progress.svelte",
+      "target": "questionnaire/questionnaire-progress.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.ProgressProps = $props();\n</script>\n\n<QuestionnairePrimitive.Progress\n  bind:ref\n  data-slot=\"questionnaire-progress\"\n  class={cn('min-h-[1lh] w-fit min-w-[14ch] font-medium text-muted-foreground text-xs tabular-nums', className)}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-skip.svelte",
+      "target": "questionnaire/questionnaire-skip.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button/index.js';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    size = 'default',\n    variant = 'outline',\n    ...restProps\n  }: QuestionnairePrimitive.SkipProps & {\n    size?: ButtonSize;\n    variant?: ButtonVariant;\n  } = $props();\n</script>\n\n<QuestionnairePrimitive.Skip\n  bind:ref\n  data-slot=\"questionnaire-skip\"\n  data-size={size}\n  data-variant={variant}\n  class={cn(\n    buttonVariants({ size, variant }),\n    'col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0',\n    className\n  )}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-submit.svelte",
+      "target": "questionnaire/questionnaire-submit.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { buttonVariants, type ButtonSize, type ButtonVariant } from '../button/index.js';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    size = 'default',\n    variant = 'default',\n    ...restProps\n  }: QuestionnairePrimitive.SubmitProps & {\n    size?: ButtonSize;\n    variant?: ButtonVariant;\n  } = $props();\n</script>\n\n<QuestionnairePrimitive.Submit\n  bind:ref\n  data-slot=\"questionnaire-submit\"\n  data-size={size}\n  data-variant={variant}\n  class={cn(\n    buttonVariants({ size, variant }),\n    'col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0',\n    className\n  )}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire-title.svelte",
+      "target": "questionnaire/questionnaire-title.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    ...restProps\n  }: QuestionnairePrimitive.TitleProps = $props();\n</script>\n\n<QuestionnairePrimitive.Title\n  bind:ref\n  data-slot=\"questionnaire-title\"\n  class={cn('text-pretty font-semibold text-base [&:not(:has(~[data-slot=questionnaire-description]))]:mb-5', className)}\n  {...restProps}\n/>\n"
+    },
+    {
+      "type": "registry:ui",
+      "path": "questionnaire/questionnaire.svelte",
+      "target": "questionnaire/questionnaire.svelte",
+      "content": "<script lang=\"ts\">\n  import { Questionnaire as QuestionnairePrimitive } from '@shadcn-svelte/primitives/questionnaire';\n  import { cn } from '$lib/utils.js';\n\n  let {\n    class: className,\n    item = $bindable(undefined),\n    ref = $bindable(null),\n    ...restProps\n  }: QuestionnairePrimitive.RootProps = $props();\n</script>\n\n<QuestionnairePrimitive.Root\n  bind:item\n  bind:ref\n  data-slot=\"questionnaire\"\n  class={cn('flex w-full min-w-0 flex-col gap-6', className)}\n  {...restProps}\n/>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/utils.json",
+    "https://cossui-svelte.com/r/button.json"
+  ],
+  "dependencies": [
+    "@shadcn-svelte/primitives@^0.0.1"
+  ]
+}

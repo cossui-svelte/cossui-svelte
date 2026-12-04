@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-questionnaire-1",
+  "title": "Questionnaire 1",
+  "description": "",
+  "type": "registry:block",
+  "files": [
+    {
+      "type": "registry:block",
+      "path": "p-questionnaire-1.svelte",
+      "target": "particles/questionnaire/p-questionnaire-1.svelte",
+      "content": "<script lang=\"ts\">\n  import * as Questionnaire from '$lib/components/ui/questionnaire/index.js';\n\n  const items = [\n    {\n      name: 'direction',\n      required: true,\n      prompt: 'What should we prototype next?',\n      description: 'Choose a direction or write your own.',\n      choices: [\n        { value: 'delegation', label: 'Delegation', description: 'Show how work moves to a specialist.' },\n        { value: 'questions', label: 'Question prompts', description: 'Show choices while the interface waits.' },\n        { value: 'both', label: 'Both together' }\n      ],\n      input: { label: 'Another answer', placeholder: 'Type another answer…' }\n    },\n    {\n      name: 'detail',\n      required: false,\n      prompt: 'How much detail should it include?',\n      description: 'Skip this if you are not sure yet.',\n      choices: [\n        { value: 'focused', label: 'Focused' },\n        { value: 'complete', label: 'Complete flow' }\n      ]\n    }\n  ] as const;\n\n  function handleSubmit(event: SubmitEvent) {\n    event.preventDefault();\n    const answers = new FormData(event.currentTarget as HTMLFormElement);\n    console.log(Object.fromEntries(answers));\n  }\n</script>\n\n<div class=\"w-full max-w-md\">\n  <Questionnaire.Root {items} onSubmit={handleSubmit}>\n    <Questionnaire.Progress />\n    {#each items as question (question.name)}\n      <Questionnaire.Item name={question.name} required={question.required}>\n        <Questionnaire.Title>{question.prompt}</Questionnaire.Title>\n        <Questionnaire.Description>{question.description}</Questionnaire.Description>\n        <Questionnaire.Choices>\n          {#each question.choices as choice (choice.value)}\n            <Questionnaire.Choice value={choice.value}>\n              <span class=\"font-medium\">{choice.label}</span>\n              {#if 'description' in choice}\n                <Questionnaire.ChoiceDescription>{choice.description}</Questionnaire.ChoiceDescription>\n              {/if}\n            </Questionnaire.Choice>\n          {/each}\n          {#if 'input' in question}\n            <Questionnaire.Input\n              aria-label={question.input.label}\n              placeholder={question.input.placeholder}\n            />\n          {/if}\n        </Questionnaire.Choices>\n        <Questionnaire.Error />\n      </Questionnaire.Item>\n    {/each}\n    <Questionnaire.Actions>\n      <Questionnaire.Previous />\n      <Questionnaire.Skip />\n      <Questionnaire.Next />\n      <Questionnaire.Submit />\n    </Questionnaire.Actions>\n  </Questionnaire.Root>\n</div>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/questionnaire.json"
+  ],
+  "dependencies": []
+}
