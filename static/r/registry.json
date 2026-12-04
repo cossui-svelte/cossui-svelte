@@ -2714,9 +2714,10 @@
       "title": "Places Autocomplete",
       "description": "An address or place validation autocomplete using GoogleAPI",
       "type": "registry:ui",
-      "dependencies": [],
+      "dependencies": [
+        "places-autocomplete-svelte@^2.2.26"
+      ],
       "registryDependencies": [
-        "https://cossui-svelte.com/r/autocomplete.json",
         "https://cossui-svelte.com/r/utils.json"
       ],
       "files": [
@@ -2727,23 +2728,8 @@
         },
         {
           "type": "registry:ui",
-          "path": "places-autocomplete/places-autocomplete-state.svelte.ts",
-          "target": "places-autocomplete/places-autocomplete-state.svelte.ts"
-        },
-        {
-          "type": "registry:ui",
           "path": "places-autocomplete/places-autocomplete.svelte",
           "target": "places-autocomplete/places-autocomplete.svelte"
-        },
-        {
-          "type": "registry:ui",
-          "path": "places-autocomplete/places-types.d.ts",
-          "target": "places-autocomplete/places-types.d.ts"
-        },
-        {
-          "type": "registry:ui",
-          "path": "places-autocomplete/use-google-places-script.svelte.ts",
-          "target": "places-autocomplete/use-google-places-script.svelte.ts"
         }
       ]
     },
@@ -14065,6 +14051,80 @@
           "type": "registry:block",
           "path": "p-places-autocomplete-1.svelte",
           "target": "particles/places-autocomplete/p-places-autocomplete-1.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-places-autocomplete-2",
+      "title": "Places autocomplete 2",
+      "description": "Reactive request parameters: switch country and language on the fly",
+      "type": "registry:block",
+      "dependencies": [
+        "places-autocomplete-svelte",
+        "places-autocomplete-svelte@^2.2.26"
+      ],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/places-autocomplete.json",
+        "https://cossui-svelte.com/r/select.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-places-autocomplete-2.svelte",
+          "target": "particles/places-autocomplete/p-places-autocomplete-2.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-places-autocomplete-3",
+      "title": "Places autocomplete 3",
+      "description": "Checkout form that fills address fields from the selected place",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/field.json",
+        "https://cossui-svelte.com/r/input.json",
+        "https://cossui-svelte.com/r/places-autocomplete.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-places-autocomplete-3.svelte",
+          "target": "particles/places-autocomplete/p-places-autocomplete-3.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-places-autocomplete-4",
+      "title": "Places autocomplete 4",
+      "description": "Proximity bias with distance shown in each suggestion",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/places-autocomplete.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-places-autocomplete-4.svelte",
+          "target": "particles/places-autocomplete/p-places-autocomplete-4.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-places-autocomplete-5",
+      "title": "Places autocomplete 5",
+      "description": "Place type icons for points of interest",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/places-autocomplete.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-places-autocomplete-5.svelte",
+          "target": "particles/places-autocomplete/p-places-autocomplete-5.svelte"
         }
       ]
     },

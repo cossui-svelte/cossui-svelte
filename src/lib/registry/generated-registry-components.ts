@@ -480,8 +480,8 @@ const allComponents: RegistryUiData = {
     folder: 'places-autocomplete',
     isnew: true,
     istodo: false,
-    npmDependencies: ['@lucide/svelte'],
-    registryDependencies: ['autocomplete']
+    npmDependencies: ['places-autocomplete-svelte'],
+    registryDependencies: []
   },
   popover: {
     name: 'Popover',

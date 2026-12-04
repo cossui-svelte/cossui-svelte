@@ -4160,6 +4160,31 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     registryDependencies: ['places-autocomplete', 'toast'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
+  'p-places-autocomplete-2': {
+    description: 'Reactive request parameters: switch country and language on the fly',
+    tags: ['async', 'map', 'autocomplete', 'places-autocomplete'],
+    npmDependencies: ['places-autocomplete-svelte'],
+    registryDependencies: ['places-autocomplete', 'select'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-places-autocomplete-3': {
+    description: 'Checkout form that fills address fields from the selected place',
+    tags: ['async', 'map', 'autocomplete', 'form', 'places-autocomplete'],
+    registryDependencies: ['field', 'input', 'places-autocomplete'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-places-autocomplete-4': {
+    description: 'Proximity bias with distance shown in each suggestion',
+    tags: ['async', 'map', 'autocomplete', 'places-autocomplete'],
+    registryDependencies: ['places-autocomplete'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-places-autocomplete-5': {
+    description: 'Place type icons for points of interest',
+    tags: ['async', 'map', 'autocomplete', 'places-autocomplete'],
+    registryDependencies: ['places-autocomplete'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
   'p-questionnaire-1': {
     tags: ['questionnaire'],
     registryDependencies: ['questionnaire'],

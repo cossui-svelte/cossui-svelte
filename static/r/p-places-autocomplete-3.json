@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-places-autocomplete-3",
+  "title": "Places autocomplete 3",
+  "description": "Checkout form that fills address fields from the selected place",
+  "type": "registry:block",
+  "files": [
+    {
+      "type": "registry:block",
+      "path": "p-places-autocomplete-3.svelte",
+      "target": "particles/places-autocomplete/p-places-autocomplete-3.svelte",
+      "content": "<script lang=\"ts\">\n  import { GOOGLE_MAPS_API_KEY } from '$app/env/public';\n  import { Field, FieldLabel } from '$lib/components/ui/field/index.js';\n  import { Input } from '$lib/components/ui/input/index.js';\n  import { PlacesAutocomplete, type PlaceResult } from '$lib/components/ui/places-autocomplete/index.js';\n\n  const empty = { street: '', city: '', region: '', postcode: '', country: '' };\n  let address = $state({ ...empty });\n\n  function fill(place: PlaceResult) {\n    const next = { ...empty };\n    let streetNumber = '';\n    let route = '';\n    for (const c of place.addressComponents ?? []) {\n      switch (c.types[0]) {\n        case 'street_number':\n          streetNumber = c.longText;\n          break;\n        case 'route':\n          route = c.longText;\n          break;\n        case 'postal_town':\n        case 'locality':\n          next.city = c.longText;\n          break;\n        case 'administrative_area_level_1':\n          next.region = c.shortText;\n          break;\n        case 'postal_code':\n          next.postcode = c.longText;\n          break;\n        case 'country':\n          next.country = c.longText;\n          break;\n      }\n    }\n    next.street = [streetNumber, route].filter(Boolean).join(' ');\n    address = next;\n  }\n</script>\n\n<div class=\"flex w-full max-w-xl flex-col gap-4\">\n  <Field>\n    <FieldLabel>Search your address</FieldLabel>\n    <PlacesAutocomplete\n      apiKey={GOOGLE_MAPS_API_KEY}\n      fetchFields={['formattedAddress', 'addressComponents']}\n      options={{ placeholder: 'Start typing your address' }}\n      onPlaceSelect={fill}\n    />\n  </Field>\n  <Field>\n    <FieldLabel>Street</FieldLabel>\n    <Input bind:value={address.street} />\n  </Field>\n  <div class=\"grid grid-cols-2 gap-4\">\n    <Field>\n      <FieldLabel>City</FieldLabel>\n      <Input bind:value={address.city} />\n    </Field>\n    <Field>\n      <FieldLabel>State / region</FieldLabel>\n      <Input bind:value={address.region} />\n    </Field>\n    <Field>\n      <FieldLabel>Postcode</FieldLabel>\n      <Input bind:value={address.postcode} />\n    </Field>\n    <Field>\n      <FieldLabel>Country</FieldLabel>\n      <Input bind:value={address.country} />\n    </Field>\n  </div>\n</div>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/field.json",
+    "https://cossui-svelte.com/r/input.json",
+    "https://cossui-svelte.com/r/places-autocomplete.json"
+  ],
+  "dependencies": []
+}

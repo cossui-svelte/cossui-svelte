@@ -22,7 +22,7 @@ Requires a Google Maps API key with the Places API enabled; the Google script is
 <script lang="ts">
   import {
     PlacesAutocomplete,
-    type SelectedPlace
+    type PlaceResult
   } from '#lib/components/ui/places-autocomplete/index.js';
 </script>
 ```
@@ -31,26 +31,31 @@ Requires a Google Maps API key with the Places API enabled; the Google script is
 
 ```svelte
 <script lang="ts">
-  let place = $state<SelectedPlace | null>(null);
+  let place = $state<PlaceResult | null>(null);
 </script>
 
 <PlacesAutocomplete
   apiKey={GOOGLE_MAPS_API_KEY}
-  countryCode="us"
+  requestParams={{ includedRegionCodes: ['us'] }}
   onPlaceSelect={(p) => (place = p)}
 />
 ```
 
 Read the key from a **public** env var (the particle imports `GOOGLE_MAPS_API_KEY` from `$app/env/public`), and restrict it by HTTP referrer and to the Places API in Google Cloud — it ships to the browser.
 
-Props: `apiKey`, `onPlaceSelect`, `countryCode`, `value` / `defaultValue` / `onValueChange`, `debounceMs` (`300`), `placeholder`, `disabled`, `showPoweredByGoogle` (`true`), `class` / `inputClass`. `SelectedPlace` has `address`, `placeId`, `lat`, `lng`.
+Wraps `places-autocomplete-svelte`. Props: `apiKey`, `onPlaceSelect`, `onError`, `fetchFields`, `requestParams` (`language`, `region`, `includedRegionCodes`, `origin`...), `options` (`placeholder`, `debounce`, `distance`, `show_place_type`, `clear_input`, `classes`...), bindable `ref` (`clear()`, `focus()`, `setRequestParams()`), `class`. `PlaceResult` has `formattedAddress`, `addressComponents`, `location`, `displayName`.
 
 ## Common pitfalls
 
 - Using an unrestricted key, or a server-only secret env module (the key is needed client-side).
-- Removing the "Powered by Google" attribution where Google's terms require it.
+- Requesting extra `fetchFields` you do not use: Google bills per field.
+- Enabling `distance` and `show_place_type` together: they are mutually exclusive.
 - Not wrapping it in `Field` + `FieldLabel` in forms.
 
 ## Useful particle references
 
-- address validation: `p-places-autocomplete-1`
+- basic: `p-places-autocomplete-1`
+- reactive params: `p-places-autocomplete-2`
+- checkout form: `p-places-autocomplete-3`
+- proximity and distance: `p-places-autocomplete-4`
+- place types: `p-places-autocomplete-5`
