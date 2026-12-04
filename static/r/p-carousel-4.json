@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-carousel-4",
+  "title": "Carousel 4",
+  "description": "",
+  "type": "registry:block",
+  "files": [
+    {
+      "type": "registry:block",
+      "path": "p-carousel-4.svelte",
+      "target": "particles/carousel/p-carousel-4.svelte",
+      "content": "<script lang=\"ts\">\n  import { Card, CardContent } from '$lib/components/ui/card/index.js';\n  import {\n    Carousel,\n    CarouselContent,\n    CarouselItem,\n    CarouselNext,\n    CarouselPrevious,\n    type CarouselAPI\n  } from '$lib/components/ui/carousel/index.js';\n\n  let api = $state<CarouselAPI>();\n  let current = $state(0);\n  let count = $state(0);\n\n  $effect(() => {\n    const emblaApi = api;\n    if (!emblaApi) return;\n    count = emblaApi.scrollSnapList().length;\n    current = emblaApi.selectedScrollSnap() + 1;\n    const onSelect = () => (current = emblaApi.selectedScrollSnap() + 1);\n    emblaApi.on('select', onSelect);\n    return () => emblaApi.off('select', onSelect);\n  });\n</script>\n\n<div class=\"mx-auto w-full max-w-48 sm:max-w-xs\">\n  <Carousel setApi={(emblaApi) => (api = emblaApi)}>\n    <CarouselContent>\n      {#each Array.from({ length: 5 }, (_, i) => i + 1) as n (n)}\n        <CarouselItem>\n          <Card>\n            <CardContent class=\"flex aspect-square items-center justify-center p-6\">\n              <span class=\"text-4xl font-semibold\">{n}</span>\n            </CardContent>\n          </Card>\n        </CarouselItem>\n      {/each}\n    </CarouselContent>\n    <CarouselPrevious />\n    <CarouselNext />\n  </Carousel>\n  <div class=\"py-2 text-center text-sm text-muted-foreground\">\n    Slide {current} of {count}\n  </div>\n</div>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/card.json",
+    "https://cossui-svelte.com/r/carousel.json"
+  ],
+  "dependencies": []
+}

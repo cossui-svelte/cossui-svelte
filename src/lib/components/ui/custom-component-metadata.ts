@@ -25,6 +25,11 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
     category: 'bits-ui',
     isnew: true
   },
+  carousel: {
+    description: 'A carousel with motion and swipe built using Embla.',
+    category: 'extra',
+    isnew: true
+  },
   avatar: {
     description: 'An image element with a fallback for representing the user.',
     category: 'ui'

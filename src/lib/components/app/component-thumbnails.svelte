@@ -294,6 +294,17 @@
       </div>
     </div>
   </div>
+{:else if slug === 'carousel'}
+  <div class={cardCls('max-w-50')}>
+    <div class={cpCls('flex items-center gap-2 p-3')}>
+      {@render iconSnip(ChevronLeft)}
+      <div class="flex flex-1 items-center gap-1.5">
+        <div class="h-10 w-full rounded-sm bg-muted-foreground/20"></div>
+        <div class="h-10 w-1/3 shrink-0 rounded-sm bg-muted-foreground/8"></div>
+      </div>
+      {@render iconSnip(ChevronRight)}
+    </div>
+  </div>
 {:else if slug === 'chart'}
   <div class={cardCls('max-w-36 [--radius-2xl:14px]')}>
     <div class={cpCls('flex items-end gap-2 p-4')}>

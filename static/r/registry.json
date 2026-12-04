@@ -809,6 +809,57 @@
       ]
     },
     {
+      "name": "carousel",
+      "title": "Carousel",
+      "description": "A carousel with motion and swipe built using Embla.",
+      "type": "registry:ui",
+      "dependencies": [
+        "embla-carousel-svelte@^8.6.0",
+        "embla-carousel@^8.6.0"
+      ],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/button.json",
+        "https://cossui-svelte.com/r/utils.json"
+      ],
+      "files": [
+        {
+          "type": "registry:ui",
+          "path": "carousel/carousel-content.svelte",
+          "target": "carousel/carousel-content.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "carousel/carousel-item.svelte",
+          "target": "carousel/carousel-item.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "carousel/carousel-next.svelte",
+          "target": "carousel/carousel-next.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "carousel/carousel-previous.svelte",
+          "target": "carousel/carousel-previous.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "carousel/carousel.svelte",
+          "target": "carousel/carousel.svelte"
+        },
+        {
+          "type": "registry:ui",
+          "path": "carousel/context.ts",
+          "target": "carousel/context.ts"
+        },
+        {
+          "type": "registry:ui",
+          "path": "carousel/index.ts",
+          "target": "carousel/index.ts"
+        }
+      ]
+    },
+    {
       "name": "chart",
       "title": "Chart",
       "description": "A chart component for visualizing data in various formats.",
@@ -8128,6 +8179,78 @@
           "type": "registry:block",
           "path": "p-card-9.svelte",
           "target": "particles/card/p-card-9.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-carousel-1",
+      "title": "Carousel 1",
+      "description": "",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/card.json",
+        "https://cossui-svelte.com/r/carousel.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-carousel-1.svelte",
+          "target": "particles/carousel/p-carousel-1.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-carousel-2",
+      "title": "Carousel 2",
+      "description": "",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/card.json",
+        "https://cossui-svelte.com/r/carousel.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-carousel-2.svelte",
+          "target": "particles/carousel/p-carousel-2.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-carousel-3",
+      "title": "Carousel 3",
+      "description": "",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/card.json",
+        "https://cossui-svelte.com/r/carousel.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-carousel-3.svelte",
+          "target": "particles/carousel/p-carousel-3.svelte"
+        }
+      ]
+    },
+    {
+      "name": "p-carousel-4",
+      "title": "Carousel 4",
+      "description": "",
+      "type": "registry:block",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/card.json",
+        "https://cossui-svelte.com/r/carousel.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-carousel-4.svelte",
+          "target": "particles/carousel/p-carousel-4.svelte"
         }
       ]
     },
