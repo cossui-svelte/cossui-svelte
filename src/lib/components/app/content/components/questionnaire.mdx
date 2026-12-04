@@ -1,0 +1,231 @@
+---
+title: Questionnaire
+description: A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.
+---
+
+<ComponentPreview name="p-questionnaire-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn-svelte@latest add https://cossui-svelte.com/r/questionnaire.json
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @shadcn-svelte/primitives @lucide/svelte
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="questionnaire" title="components/ui/questionnaire" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+Define the questions once. Pass them to `Questionnaire.Root` for progress, actions, and shortcuts, then map them into the parts.
+
+```svelte
+<script lang="ts">
+  import * as Questionnaire from '#lib/components/ui/questionnaire/index.js';
+
+  const items = [
+    {
+      name: 'direction',
+      required: true,
+      prompt: 'What should we prototype next?',
+      description: 'Choose a direction or write your own.',
+      choices: [
+        { value: 'delegation', label: 'Delegation' },
+        { value: 'questions', label: 'Question prompts' }
+      ],
+      input: { label: 'Another answer', placeholder: 'Type another answer…' }
+    },
+    {
+      name: 'detail',
+      required: false,
+      prompt: 'How much detail should it include?',
+      choices: [
+        { value: 'focused', label: 'Focused' },
+        { value: 'complete', label: 'Complete flow' }
+      ]
+    }
+  ] as const;
+
+  function handleSubmit(event: SubmitEvent) {
+    event.preventDefault();
+    const answers = new FormData(event.currentTarget as HTMLFormElement);
+    // answers.get('direction'); use answers.getAll(...) for multiple items.
+  }
+</script>
+
+<Questionnaire.Root {items} onSubmit={handleSubmit}>
+  <Questionnaire.Progress />
+  {#each items as question (question.name)}
+    <Questionnaire.Item name={question.name} required={question.required}>
+      <Questionnaire.Title>{question.prompt}</Questionnaire.Title>
+      {#if 'description' in question}
+        <Questionnaire.Description>{question.description}</Questionnaire.Description>
+      {/if}
+      <Questionnaire.Choices>
+        {#each question.choices as choice (choice.value)}
+          <Questionnaire.Choice value={choice.value}>
+            <span class="font-medium">{choice.label}</span>
+          </Questionnaire.Choice>
+        {/each}
+        {#if 'input' in question}
+          <Questionnaire.Input
+            aria-label={question.input.label}
+            placeholder={question.input.placeholder}
+          />
+        {/if}
+      </Questionnaire.Choices>
+      <Questionnaire.Error />
+    </Questionnaire.Item>
+  {/each}
+  <Questionnaire.Actions>
+    <Questionnaire.Previous />
+    <Questionnaire.Skip />
+    <Questionnaire.Next />
+    <Questionnaire.Submit />
+  </Questionnaire.Actions>
+</Questionnaire.Root>
+```
+
+## Composition
+
+```text
+Questionnaire.Root
+├── Questionnaire.Progress
+├── Questionnaire.Item
+│   ├── Questionnaire.Title
+│   ├── Questionnaire.Description
+│   ├── Questionnaire.Choices
+│   │   ├── Questionnaire.Choice
+│   │   │   └── Questionnaire.ChoiceDescription
+│   │   └── Questionnaire.Input
+│   └── Questionnaire.Error
+└── Questionnaire.Actions
+    ├── Questionnaire.Previous
+    ├── Questionnaire.Skip
+    ├── Questionnaire.Next
+    └── Questionnaire.Submit
+```
+
+`Questionnaire` owns the ordered items, the active item, answer state, validation, progress, and navigation. The page, card, or dialog that contains it owns close and cancel behavior, saving, and branching.
+
+## Examples
+
+### Multiple selection
+
+Set `multiple` on `Questionnaire.Item` to render checkboxes. Read the answers with `FormData.getAll(name)`.
+
+```svelte
+<Questionnaire.Item name="topics" multiple>
+  ...
+</Questionnaire.Item>
+```
+
+### Freeform answer
+
+Put `Questionnaire.Input` inside `Questionnaire.Choices` next to the fixed choices. Always give it an accessible name with `aria-label` or a visible label.
+
+### Skippable items
+
+Set `required={false}` and add `Questionnaire.Skip` to `Questionnaire.Actions`.
+
+### Keyboard shortcuts
+
+Set `shortcuts="letters"` or `shortcuts="numbers"` on `Questionnaire.Root` to give each choice of the active item a key.
+
+```svelte
+<Questionnaire.Root {items} shortcuts="letters">
+```
+
+### Controlled item
+
+Bind the active item to host state, for example to return to an item that failed external validation.
+
+```svelte
+<Questionnaire.Root {items} item={active} onItemChange={(name) => (active = name)}>
+  <Questionnaire.Item name="email" invalid={!!errors.email}>
+```
+
+### Conditional items
+
+Set `disabled` on an item (and in `items`) to remove it from navigation and progress.
+
+## Accessibility
+
+- `Questionnaire.Item` renders a `fieldset`. `Questionnaire.Title` renders its `legend`.
+- Descriptions and active errors are linked to the current item. Invalid items and answer controls set `aria-invalid`.
+- Choices keep native radio and checkbox behavior.
+- Progress is a named `progressbar`. Navigation uses real buttons.
+- Inactive items and actions are hidden and inert. After a successful move, focus goes to the new item. After a failed validation, focus goes to an answer control.
+
+## API Reference
+
+Behavior and props come from `@shadcn-svelte/primitives/questionnaire`. The styled parts accept the same props as the matching primitive part.
+
+### Questionnaire.Root
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `items` | `QuestionnaireItemDefinition[]` | - |
+| `item` | `string` (bindable) | first enabled item |
+| `defaultItem` | `string` | first enabled item |
+| `shortcuts` | \`'letters' \| 'numbers'\` | - |
+| `noValidate` | `boolean` | `true` |
+| `onItemChange` | `(name: string) => void` | - |
+| `onSubmit` | `(event: SubmitEvent) => void` | - |
+| `onReset` | `(event: Event) => void` | - |
+
+Pass `items` for server rendering, and so progress and shortcuts resolve before the parts mount. On submit, every item is validated. If one fails, submit is prevented and that item becomes active.
+
+### Questionnaire.Item
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `name` | `string` | required |
+| `required` | `boolean` | `false` |
+| `multiple` | `boolean` | `false` |
+| `disabled` | `boolean` | `false` |
+| `invalid` | `boolean` | `false` |
+| `onStatusChange` | \`(status: 'unanswered' \| 'answered' \| 'skipped') => void\` | - |
+
+### Questionnaire.Choice
+
+| Prop | Type | Default |
+| --- | --- | --- |
+| `value` | `string` | required |
+| `disabled` | `boolean` | `false` |
+
+### Questionnaire.Previous, Skip, Next, Submit
+
+Buttons that accept the `size` and `variant` props of [Button](/docs/components/button). Defaults: `outline` for Previous and Skip, `default` for Next and Submit.
+
+### Other parts
+
+`Progress`, `Title`, `Description`, `Choices`, `ChoiceDescription`, `Input`, `Error`, and `Actions` are styled parts that forward their props to the element they render. `Actions` is a layout helper only.

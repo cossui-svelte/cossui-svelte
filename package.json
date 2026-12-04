@@ -45,6 +45,7 @@
     "@hueycolor/core": "^1.0.1",
     "@hueycolor/svelte": "^1.0.1",
     "@internationalized/date": "^3.12.4",
+    "@shadcn-svelte/primitives": "^0.0.1",
     "@shardsui/svelte": "0.1.0-beta.2",
     "@shikijs/langs": "^4.6.0",
     "@shikijs/themes": "^4.6.0",

@@ -315,6 +315,7 @@ export const COMPONENT_DEPENDENCIES: Record<string, string[]> = {
   popover: ['@shardsui/svelte'],
   'preview-card': ['@shardsui/svelte'],
   progress: ['@shardsui/svelte'],
+  questionnaire: ['@shadcn-svelte/primitives'],
   'radio-group': ['@shardsui/svelte'],
   'rich-editor': [
     '@tiptap/core',

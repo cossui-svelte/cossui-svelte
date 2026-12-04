@@ -978,6 +978,19 @@
       </div>
     </div>
   </div>
+{:else if slug === 'questionnaire'}
+  <div class="flex w-40 flex-col gap-1.5">
+    <div
+      class="flex items-center gap-2 rounded-md border border-foreground/40 bg-muted px-2 py-1.5"
+    >
+      <div class="size-2.5 rounded-full bg-foreground"></div>
+      <div class="h-1.5 w-14 rounded-full bg-foreground/60"></div>
+    </div>
+    <div class="flex items-center gap-2 rounded-md border px-2 py-1.5">
+      <div class="size-2.5 rounded-full border"></div>
+      <div class="h-1.5 w-10 rounded-full bg-muted-foreground/30"></div>
+    </div>
+  </div>
 {:else if slug === 'starrating'}
   <div class="flex items-center gap-1">
     {@render iconSnip(Star, 'fill-current text-foreground')}

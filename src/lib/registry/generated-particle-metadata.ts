@@ -4160,6 +4160,11 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     registryDependencies: ['places-autocomplete', 'toast'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
+  'p-questionnaire-1': {
+    tags: ['questionnaire'],
+    registryDependencies: ['questionnaire'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
   'p-radio-group-100': {
     description: 'Membership plan radio cards with price and free trial badge',
     tags: ['radio-group', 'badge'],

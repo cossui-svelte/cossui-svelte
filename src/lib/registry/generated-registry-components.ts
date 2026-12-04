@@ -514,6 +514,17 @@ const allComponents: RegistryUiData = {
     npmDependencies: ['@shardsui/svelte'],
     registryDependencies: []
   },
+  questionnaire: {
+    name: 'Questionnaire',
+    category: 'extra',
+    description:
+      'A multi-step questionnaire with single-choice, multiple-choice, freeform, and skippable questions.',
+    folder: 'questionnaire',
+    isnew: true,
+    istodo: false,
+    npmDependencies: ['@lucide/svelte', '@shadcn-svelte/primitives'],
+    registryDependencies: []
+  },
   'radio-group': {
     name: 'Radio Group',
     category: 'ui',
