@@ -41,36 +41,87 @@ npx shadcn-svelte@latest add https://cossui-svelte.com/r/places-autocomplete.jso
 
 ```svelte
 <script lang="ts">
-  import { PlacesAutocomplete, type SelectedPlace } from '#lib/components/ui/places-autocomplete';
+  import { PlacesAutocomplete, type PlaceResult } from '#lib/components/ui/places-autocomplete';
 
-  let place = $state<SelectedPlace | null>(null);
+  let place = $state<PlaceResult | null>(null);
 </script>
 
 <PlacesAutocomplete
   apiKey={GOOGLE_MAPS_API_KEY}
-  countryCode="us"
+  requestParams={{ region: 'US', includedRegionCodes: ['US'] }}
   onPlaceSelect={(p) => (place = p)}
+  onError={(message) => console.error(message)}
 />
 ```
 
+## Examples
+
+### Reactive parameters
+
+Call `setRequestParams()` through the bound `ref` to change the country or language while the user types.
+
+<ComponentPreview name="p-places-autocomplete-2" />
+
+### Checkout form
+
+Read `addressComponents` from the selected place and fill the fields of a form.
+
+<ComponentPreview name="p-places-autocomplete-3" />
+
+### Proximity and distance
+
+Bias results around an `origin` and show the distance to each suggestion.
+
+<ComponentPreview name="p-places-autocomplete-4" />
+
+### Place types
+
+Show an icon and label for the type of each place. `show_place_type` and `distance` cannot both be on.
+
+<ComponentPreview name="p-places-autocomplete-5" />
+
 ## API Reference
 
-Requires a Google Maps API key with the Places API enabled. The Google script is loaded on demand. Built on [Autocomplete](/docs/autocomplete).
+Requires a Google Maps API key with the Places API (New) enabled. Restrict the key to your domains in the Google Cloud Console. This component wraps [places-autocomplete-svelte](https://github.com/alexpechkarev/places-autocomplete-svelte) and styles it with the theme tokens of this library. The package is installed as a dependency.
 
 ### PlacesAutocomplete
 
 | Prop | Type | Default |
 | --- | --- | --- |
 | `apiKey` | `string` |  |
-| `onPlaceSelect` | `(place: SelectedPlace) => void` |  |
-| `countryCode` | \`string | null\` |  |
-| `value` | `string` |  |
-| `defaultValue` | `string` | `''` |
-| `onValueChange` | `(value: string) => void` |  |
-| `debounceMs` | `number` | `300` |
-| `placeholder` | `string` | `'Start typing an address'` |
-| `disabled` | `boolean` | `false` |
-| `showPoweredByGoogle` | `boolean` | `true` |
-| `class / inputClass` | `string` |  |
+| `onPlaceSelect` | `(place: PlaceResult) => void` |  |
+| `onError` | `(error: string) => void` |  |
+| `fetchFields` | `string[]` | `['formattedAddress', 'addressComponents']` |
+| `requestParams` | `RequestParams` | `{}` |
+| `options` | `ComponentOptions` | `{}` |
+| `ref` | `PlaceAutocomplete` (bindable) |  |
+| `class` | `string` |  |
 
-`SelectedPlace` includes `address`, `placeId`, `lat` and `lng`.
+`fetchFields` changes what Google bills. Request only the fields you need.
+
+### requestParams
+
+`language`, `region`, `includedRegionCodes`, `includedPrimaryTypes`, `locationBias`, `locationRestriction` and `origin`.
+
+### options
+
+| Option | Type | Default |
+| --- | --- | --- |
+| `placeholder` | `string` | `'Start typing your address'` |
+| `debounce` | `number` | `100` |
+| `distance` | `boolean` | `false` |
+| `distance_units` | `'km' \| 'miles'` | `'km'` |
+| `show_place_type` | `boolean` | `false` |
+| `clear_input` | `boolean` | `true` |
+| `response_type` | `'json' \| 'place'` | `'json'` |
+| `label` | `string` |  |
+| `autofocus` | `boolean` | `false` |
+| `classes` | `Record<string, string>` | Tailwind theme classes |
+
+### Methods
+
+Bind `ref` to call `clear()`, `focus()`, `setRequestParams()`, `getRequestParams()`, `setFetchFields()`, `setOptions()` and `setInputValue(lat, lng)`. `setInputValue` needs the Geocoding API.
+
+### Multiple Google Maps components
+
+If you also use the Map component or other Google libraries, initialise the loader once with `setGMapsContext()` and `initialiseGMaps()` from `places-autocomplete-svelte/gmaps`. Then omit `apiKey`.

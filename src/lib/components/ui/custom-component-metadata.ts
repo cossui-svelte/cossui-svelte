@@ -22,8 +22,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   'aspect-ratio': {
     description: 'Displays content within a desired ratio.',
-    category: 'bits-ui',
-    isnew: true
+    category: 'bits-ui'
   },
   carousel: {
     description: 'A carousel with motion and swipe built using Embla.',
@@ -66,8 +65,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   chart: {
     description: 'A chart component for visualizing data in various formats.',
-    category: 'shadcn-ui',
-    isnew: true
+    category: 'shadcn-ui'
   },
   checkbox: {
     description: 'A control allowing the user to toggle between checked and not checked.',
@@ -83,8 +81,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   colorpicker: {
     description: 'A specialized dropdown for selecting colors.',
-    category: 'extra',
-    isnew: true
+    category: 'extra'
   },
   combobox: {
     description: 'An input combined with a list of predefined items to select.',
@@ -101,8 +98,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   cropper: {
     description: 'A component for cropping images with a resizable and movable selection area.',
-    category: 'origin-ui',
-    isnew: true
+    category: 'origin-ui'
   },
   composer: {
     description:
@@ -140,7 +136,6 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   'file-upload': {
     description: 'A component for uploading files with drag-and-drop support.',
     category: 'origin-ui',
-    isnew: true,
     // composition pattern: no code of its own, installs the hook it is built on
     registryDependencies: ['use-file-upload']
   },
@@ -180,8 +175,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   map: {
     description:
       'An interactive map with markers, popups, tooltips, and routes, powered by MapLibre GL.',
-    category: 'extra',
-    isnew: true
+    category: 'extra'
   },
   menu: {
     description: 'A list of actions in a dropdown, enhanced with keyboard navigation.',
@@ -235,8 +229,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   'rich-editor': {
     description: 'A rich text editor component with formatting options.',
     category: 'extra',
-    istodo: false,
-    isnew: true
+    istodo: false
   },
   'scroll-area': {
     description: 'A native scroll container with custom scrollbars.',
@@ -244,8 +237,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   stepper: {
     description: 'A component for displaying a series of steps in a process.',
-    category: 'origin-ui',
-    isnew: true
+    category: 'origin-ui'
   },
   select: {
     description: 'A common form component for choosing a predefined value in a dropdown menu.',
@@ -258,8 +250,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   sidebar: {
     description:
       'A sidebar that can be toggled open and closed, providing navigation or additional content.',
-    category: 'shadcn-ui',
-    isnew: true
+    category: 'shadcn-ui'
   },
   'segmented-control': {
     description:
@@ -290,8 +281,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   starrating: {
     description: 'A control for selecting or displaying a rating using stars.',
-    category: 'ui',
-    isnew: true
+    category: 'ui'
   },
   switch: {
     description: 'A control that indicates whether a setting is on or off.',
@@ -311,8 +301,7 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   timeline: {
     description: 'A component for displaying a series of events in chronological order.',
-    category: 'origin-ui',
-    isnew: true
+    category: 'origin-ui'
   },
   toast: {
     description: 'A temporary notification that appears on screen to inform users.',
@@ -337,7 +326,6 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
   },
   tree: {
     description: 'A component for displaying a hierarchical tree of items.',
-    category: 'origin-ui',
-    isnew: true
+    category: 'origin-ui'
   }
 };

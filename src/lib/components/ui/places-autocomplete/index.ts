@@ -1,2 +1,7 @@
 export { default as PlacesAutocomplete } from './places-autocomplete.svelte';
-export type { SelectedPlace } from './places-autocomplete-state.svelte.js';
+export type {
+  ComponentOptions as PlacesAutocompleteOptions,
+  FormattedAddress,
+  PlaceResult,
+  RequestParams as PlacesRequestParams
+} from 'places-autocomplete-svelte/interfaces';

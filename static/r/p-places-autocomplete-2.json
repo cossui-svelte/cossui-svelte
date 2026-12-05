@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-places-autocomplete-2",
+  "title": "Places autocomplete 2",
+  "description": "Reactive request parameters: switch country and language on the fly",
+  "type": "registry:block",
+  "files": [
+    {
+      "type": "registry:block",
+      "path": "p-places-autocomplete-2.svelte",
+      "target": "particles/places-autocomplete/p-places-autocomplete-2.svelte",
+      "content": "<script lang=\"ts\">\n  import * as publicEnv from '$app/env/public';\n  import type { PlaceAutocomplete } from 'places-autocomplete-svelte';\n  import {\n    PlacesAutocomplete,\n    type PlaceResult\n  } from '$lib/components/ui/places-autocomplete/index.js';\n  import {\n    Select,\n    SelectItem,\n    SelectPopup,\n    SelectTrigger\n  } from '$lib/components/ui/select/index.js';\n\n  const countries = [\n    { label: 'United Kingdom', value: 'GB', language: 'en-GB' },\n    { label: 'United States', value: 'US', language: 'en-US' },\n    { label: 'France', value: 'FR', language: 'fr' },\n    { label: 'Japan', value: 'JP', language: 'ja' }\n  ];\n\n  let country = $state('GB');\n  let selected = $state<PlaceResult | null>(null);\n  let autocomplete = $state<PlaceAutocomplete | undefined>();\n\n  const current = $derived(countries.find((c) => c.value === country) ?? countries[0]);\n\n  // Update the search criteria whenever the country changes.\n  $effect(() => {\n    autocomplete?.setRequestParams({\n      region: current.value,\n      language: current.language,\n      includedRegionCodes: [current.value]\n    });\n    autocomplete?.clear();\n  });\n</script>\n\n<div class=\"flex w-full max-w-xl flex-col gap-4\">\n  <Select value={country} onValueChange={(v) => (country = v)}>\n    <SelectTrigger aria-label=\"Country\">\n      <span class=\"flex-1 truncate\">{current.label}</span>\n    </SelectTrigger>\n    <SelectPopup>\n      {#each countries as { label, value } (value)}\n        <SelectItem {value}>{label}</SelectItem>\n      {/each}\n    </SelectPopup>\n  </Select>\n  <PlacesAutocomplete\n    bind:ref={autocomplete}\n    apiKey={publicEnv.GOOGLE_MAPS_API_KEY}\n    options={{ placeholder: `Search addresses in ${current.label}` }}\n    requestParams={{\n      region: current.value,\n      language: current.language,\n      includedRegionCodes: [current.value]\n    }}\n    onPlaceSelect={(place) => (selected = place)}\n  />\n  {#if selected}\n    <p class=\"text-xs text-muted-foreground\">Selected: {selected.formattedAddress}</p>\n  {/if}\n</div>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/places-autocomplete.json",
+    "https://cossui-svelte.com/r/select.json"
+  ],
+  "dependencies": [
+    "places-autocomplete-svelte",
+    "places-autocomplete-svelte@^2.2.26"
+  ]
+}

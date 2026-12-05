@@ -1,41 +1,33 @@
 <script lang="ts">
-  import { GOOGLE_MAPS_API_KEY } from '$app/env/public';
+  import * as publicEnv from '$app/env/public';
   import {
     PlacesAutocomplete,
-    type SelectedPlace
+    type PlaceResult
   } from '#lib/components/ui/places-autocomplete/index.js';
   import { toastManager } from '#lib/components/ui/toast/index.js';
 
-  const countryCode = 'us';
-  let selected = $state<SelectedPlace | null>(null);
+  let selected = $state<PlaceResult | null>(null);
 </script>
 
 <div class="flex w-full flex-col items-center gap-4 md:gap-6">
-  <div class="w-full max-w-xl">
-    <PlacesAutocomplete
-      // use your own Google Maps API key here, or set it in your environment variables as VITE_GOOGLE_MAPS_API_KEY
-      apiKey={GOOGLE_MAPS_API_KEY}
-      {countryCode}
-      placeholder={countryCode
-        ? `Search addresses in ${countryCode.toUpperCase()}`
-        : 'Start typing an address'}
-      onPlaceSelect={(place) => {
-        selected = place;
-        toastManager.add({
-          description:
-            place.lat != null && place.lng != null
-              ? `${place.address} (${place.lat.toFixed(5)}, ${place.lng.toFixed(5)})`
-              : place.address,
-          title: 'Place selected',
-          type: 'success'
-        });
-      }}
-    />
-  </div>
+  <PlacesAutocomplete
+    // use your own Google Maps API key here, or set it in your environment variables
+    apiKey={publicEnv.GOOGLE_MAPS_API_KEY}
+    options={{ placeholder: 'Start typing an address', clear_input: false }}
+    onError={(message) =>
+      toastManager.add({ title: 'Places error', description: message, type: 'error' })}
+    onPlaceSelect={(place) => {
+      selected = place;
+      toastManager.add({
+        title: 'Place selected',
+        description: place.formattedAddress,
+        type: 'success'
+      });
+    }}
+  />
   {#if selected}
     <p class="max-w-xl text-center text-xs text-muted-foreground">
-      Selected: {selected.address}
-      {selected.placeId ? ` · ${selected.placeId}` : ''}
+      Selected: {selected.formattedAddress}
     </p>
   {/if}
 </div>

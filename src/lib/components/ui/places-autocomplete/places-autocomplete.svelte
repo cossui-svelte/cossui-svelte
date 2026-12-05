@@ -1,160 +1,108 @@
 <script lang="ts">
-  import MapPin from '@lucide/svelte/icons/map-pin';
-  import {
-    Autocomplete,
-    AutocompleteCollection,
-    AutocompleteInput,
-    AutocompleteItem,
-    AutocompleteList,
-    AutocompletePopup,
-    AutocompleteStatus
-  } from '#lib/components/ui/autocomplete/index.js';
+  import { PlaceAutocomplete } from 'places-autocomplete-svelte';
+  import { hasGMapsContext } from 'places-autocomplete-svelte/gmaps';
+  import type {
+    ComponentOptions,
+    PlaceResult,
+    RequestParams
+  } from 'places-autocomplete-svelte/interfaces';
   import { cn } from '#lib/utils.js';
-  import {
-    type AddressSuggestion,
-    PlacesAutocompleteState,
-    type SelectedPlace
-  } from './places-autocomplete-state.svelte.js';
-  import { GooglePlacesScript } from './use-google-places-script.svelte.js';
-
-  const DEFAULT_DEBOUNCE_MS = 300;
 
   interface Props {
+    /** Google Maps API key. Optional when the loader is initialised by a parent (see `places-autocomplete-svelte/gmaps`). */
     apiKey?: string;
     class?: string;
-    countryCode?: string | null;
-    debounceMs?: number;
-    defaultValue?: string;
-    disabled?: boolean;
-    inputClass?: string;
-    onPlaceSelect: (place: SelectedPlace) => void;
-    onValueChange?: (value: string) => void;
-    placeholder?: string;
-    showPoweredByGoogle?: boolean;
-    value?: string;
+    /** Place Data Fields requested on selection. Affects Google billing. */
+    fetchFields?: string[];
+    /** UI and behaviour options. `options.classes` is merged over the built-in Tailwind classes. */
+    options?: ComponentOptions;
+    onError?: (error: string) => void;
+    onPlaceSelect: (place: PlaceResult) => void;
+    /** Autocomplete request parameters: language, region, includedRegionCodes, origin... */
+    requestParams?: RequestParams;
+    /** Instance of the underlying component, exposing clear(), focus(), setRequestParams()... */
+    ref?: PlaceAutocomplete | undefined;
   }
 
   let {
     apiKey,
     class: className,
-    countryCode,
-    debounceMs = DEFAULT_DEBOUNCE_MS,
-    defaultValue = '',
-    disabled = false,
-    inputClass,
+    fetchFields,
+    onError = () => {},
     onPlaceSelect,
-    onValueChange,
-    placeholder = 'Start typing an address',
-    showPoweredByGoogle = true,
-    value = $bindable()
+    options,
+    ref = $bindable(),
+    requestParams
   }: Props = $props();
 
+  const kbd =
+    'inline-flex h-5 min-w-5 items-center justify-center rounded border bg-muted px-1 font-sans text-[10px] text-muted-foreground transition-colors';
+
+  const defaultClasses = {
+    section: 'w-full',
+    container: 'relative w-full',
+    label: 'mb-1.5 block text-sm font-medium text-foreground',
+    icon_container:
+      'pointer-events-none absolute inset-y-0 left-0 z-10 flex items-center ps-3 text-muted-foreground [&_svg]:size-4',
+    input:
+      'h-8.5 w-full rounded-lg border border-input bg-background ps-9 pe-24 text-base text-foreground shadow-xs/5 outline-none transition-shadow placeholder:text-muted-foreground/72 focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/24 sm:h-7.5 sm:text-sm dark:bg-input/32',
+    kbd_container: 'absolute end-1.5 top-1.5 flex gap-1',
+    kbd_escape: cn(kbd, 'px-1.5'),
+    kbd_up: kbd,
+    kbd_down: kbd,
+    kbd_active: 'bg-primary text-primary-foreground',
+    ul: 'absolute z-50 mt-1 max-h-72 w-full overflow-auto rounded-lg border bg-popover not-dark:bg-clip-padding p-1 text-popover-foreground shadow-lg/5',
+    li: 'rounded-sm',
+    li_current: 'bg-accent text-accent-foreground',
+    li_button:
+      'flex w-full cursor-default items-center justify-between gap-3 px-2 py-1.5 text-start',
+    li_button_current: '',
+    li_div_container: 'min-w-0 flex-1',
+    li_div_one: 'flex min-w-0 items-center gap-3',
+    li_div_p_container: 'min-w-0 flex-1',
+    li_div_one_p: 'truncate text-sm',
+    li_div_one_p_secondaryText: 'truncate text-xs text-muted-foreground',
+    li_div_two: 'flex shrink-0 flex-col items-end',
+    li_div_two_p: 'text-xs text-muted-foreground',
+    li_div_two_p_place_type: 'flex items-center gap-1 text-muted-foreground',
+    li_div_two_p_place_type_icon: 'size-4 [&_svg]:size-4',
+    li_div_two_p_place_type_label: 'text-xs font-medium',
+    highlight: 'font-semibold text-foreground'
+  };
+
+  // Without a key (and without a parent-initialised loader) Google cannot load.
   // svelte-ignore state_referenced_locally
-  let internalValue = $state(defaultValue);
-  const isControlled = $derived(value !== undefined);
-  const inputValue = $derived(isControlled ? (value ?? '') : internalValue);
+  const hasLoaderContext = hasGMapsContext();
+  const missingKey = $derived(!apiKey && !hasLoaderContext);
 
-  function setInputValue(nextValue: string) {
-    if (!isControlled) {
-      internalValue = nextValue;
-    }
-    value = nextValue;
-    onValueChange?.(nextValue);
-  }
-
-  const googlePlacesScript = new GooglePlacesScript({
-    apiKey: () => apiKey
+  const mergedOptions = $derived<ComponentOptions>({
+    ...options,
+    classes: { ...defaultClasses, ...options?.classes }
   });
-
-  const autocompleteState = new PlacesAutocompleteState({
-    countryCode: () => countryCode,
-    debounceMs: () => debounceMs,
-    isLoaded: () => googlePlacesScript.isLoaded,
-    // svelte-ignore state_referenced_locally
-    onPlaceSelect,
-    onValueChange: setInputValue
-  });
-
-  $effect(() => () => autocompleteState.destroy());
 </script>
 
-<div class={cn('relative w-full max-w-xl', className)}>
-  <Autocomplete
-    autoHighlight
-    filter={null}
-    items={autocompleteState.suggestions}
-    itemToStringValue={(suggestion: AddressSuggestion) => suggestion.label}
-    onOpenChange={(next) => {
-      autocompleteState.open = next && autocompleteState.suggestions.length > 0;
-    }}
-    open={autocompleteState.open}
-    value={inputValue}
-  >
-    <div class="relative">
-      <AutocompleteInput
-        class={cn(showPoweredByGoogle && 'pr-28', inputClass)}
-        disabled={disabled || !googlePlacesScript.hasApiKey}
-        oninput={(event) => {
-          const nextValue = event.currentTarget.value;
-          setInputValue(nextValue);
-          autocompleteState.queueFetchSuggestions(nextValue);
-        }}
-        {placeholder}
-      >
-        {#snippet startAddon()}
-          <MapPin />
-        {/snippet}
-      </AutocompleteInput>
-      {#if showPoweredByGoogle}
-        <span
-          class="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-[10px] font-medium whitespace-nowrap text-muted-foreground"
-        >
-          Powered by Google
-        </span>
-      {/if}
+<div class={cn('w-full max-w-xl', className)} data-slot="places-autocomplete">
+  {#if missingKey}
+    <div class="flex flex-col gap-1.5">
+      <input
+        class="h-8.5 w-full rounded-lg border border-input bg-background px-3 text-base opacity-64 sm:h-7.5 sm:text-sm"
+        disabled
+        placeholder={options?.placeholder ?? 'Start typing an address'}
+      />
+      <p class="text-xs text-destructive-foreground" role="alert">
+        Google Maps API key is missing. Set <code>GOOGLE_MAPS_API_KEY</code> in your environment, or
+        pass <code>apiKey</code>.
+      </p>
     </div>
-
-    <AutocompletePopup>
-      <AutocompleteList>
-        <AutocompleteCollection>
-          {#snippet children(suggestion: AddressSuggestion)}
-            {@const [primary, ...secondaryParts] = suggestion.label.split(',')}
-            {@const secondary = secondaryParts.join(',').trim()}
-            <AutocompleteItem
-              value={suggestion}
-              onclick={() => autocompleteState.selectSuggestion(suggestion)}
-            >
-              <span class="flex w-full items-start gap-3">
-                <MapPin class="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                <span class="min-w-0 flex-1">
-                  <span class="block truncate font-medium">{primary}</span>
-                  {#if secondary}
-                    <span class="mt-0.5 block truncate text-xs text-muted-foreground">
-                      {secondary}
-                    </span>
-                  {/if}
-                </span>
-                {#if autocompleteState.selectingId === suggestion.id}
-                  <span class="mt-0.5 text-xs text-muted-foreground">Selecting</span>
-                {/if}
-              </span>
-            </AutocompleteItem>
-          {/snippet}
-        </AutocompleteCollection>
-      </AutocompleteList>
-      {#if autocompleteState.loadingSuggestions}
-        <AutocompleteStatus>Loading suggestions...</AutocompleteStatus>
-      {/if}
-    </AutocompletePopup>
-  </Autocomplete>
-
-  {#if !googlePlacesScript.hasApiKey}
-    <p class="mt-1 text-xs text-muted-foreground">Pass an apiKey to enable autocomplete.</p>
-  {/if}
-
-  {#if googlePlacesScript.error}
-    <p class="mt-1 text-xs text-muted-foreground">
-      {googlePlacesScript.error}. You can still enter the address manually.
-    </p>
+  {:else}
+    <PlaceAutocomplete
+      bind:this={ref}
+      PUBLIC_GOOGLE_MAPS_API_KEY={apiKey}
+      {fetchFields}
+      {onError}
+      onResponse={onPlaceSelect}
+      options={mergedOptions}
+      {requestParams}
+    />
   {/if}
 </div>

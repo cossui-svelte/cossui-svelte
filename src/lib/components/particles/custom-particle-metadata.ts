@@ -329,6 +329,22 @@ export const custom_particle_metadata = {
     description: 'Address validation powered by the Google Places API',
     tags: ['async', 'map', 'autocomplete']
   },
+  'p-places-autocomplete-2': {
+    description: 'Reactive request parameters: switch country and language on the fly',
+    tags: ['async', 'map', 'autocomplete']
+  },
+  'p-places-autocomplete-3': {
+    description: 'Checkout form that fills address fields from the selected place',
+    tags: ['async', 'map', 'autocomplete', 'form']
+  },
+  'p-places-autocomplete-4': {
+    description: 'Proximity bias with distance shown in each suggestion',
+    tags: ['async', 'map', 'autocomplete']
+  },
+  'p-places-autocomplete-5': {
+    description: 'Place type icons for points of interest',
+    tags: ['async', 'map', 'autocomplete']
+  },
   'p-rich-editor-1': {
     description: 'A rich example!',
     meta: {
