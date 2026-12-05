@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GOOGLE_MAPS_API_KEY } from '$app/env/public';
+  import * as publicEnv from '$app/env/public';
   import type { PlaceAutocomplete } from 'places-autocomplete-svelte';
   import {
     PlacesAutocomplete,
@@ -49,7 +49,7 @@
   </Select>
   <PlacesAutocomplete
     bind:ref={autocomplete}
-    apiKey={GOOGLE_MAPS_API_KEY}
+    apiKey={publicEnv.GOOGLE_MAPS_API_KEY}
     options={{ placeholder: `Search addresses in ${current.label}` }}
     requestParams={{
       region: current.value,

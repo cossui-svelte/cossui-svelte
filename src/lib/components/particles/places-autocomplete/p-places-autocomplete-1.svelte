@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GOOGLE_MAPS_API_KEY } from '$app/env/public';
+  import * as publicEnv from '$app/env/public';
   import {
     PlacesAutocomplete,
     type PlaceResult
@@ -12,7 +12,7 @@
 <div class="flex w-full flex-col items-center gap-4 md:gap-6">
   <PlacesAutocomplete
     // use your own Google Maps API key here, or set it in your environment variables
-    apiKey={GOOGLE_MAPS_API_KEY}
+    apiKey={publicEnv.GOOGLE_MAPS_API_KEY}
     options={{ placeholder: 'Start typing an address', clear_input: false }}
     onError={(message) =>
       toastManager.add({ title: 'Places error', description: message, type: 'error' })}

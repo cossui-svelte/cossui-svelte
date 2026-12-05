@@ -1,5 +1,6 @@
 <script lang="ts">
   import { PlaceAutocomplete } from 'places-autocomplete-svelte';
+  import { hasGMapsContext } from 'places-autocomplete-svelte/gmaps';
   import type {
     ComponentOptions,
     PlaceResult,
@@ -69,6 +70,11 @@
     highlight: 'font-semibold text-foreground'
   };
 
+  // Without a key (and without a parent-initialised loader) Google cannot load.
+  // svelte-ignore state_referenced_locally
+  const hasLoaderContext = hasGMapsContext();
+  const missingKey = $derived(!apiKey && !hasLoaderContext);
+
   const mergedOptions = $derived<ComponentOptions>({
     ...options,
     classes: { ...defaultClasses, ...options?.classes }
@@ -76,13 +82,27 @@
 </script>
 
 <div class={cn('w-full max-w-xl', className)} data-slot="places-autocomplete">
-  <PlaceAutocomplete
-    bind:this={ref}
-    PUBLIC_GOOGLE_MAPS_API_KEY={apiKey}
-    {fetchFields}
-    {onError}
-    onResponse={onPlaceSelect}
-    options={mergedOptions}
-    {requestParams}
-  />
+  {#if missingKey}
+    <div class="flex flex-col gap-1.5">
+      <input
+        class="h-8.5 w-full rounded-lg border border-input bg-background px-3 text-base opacity-64 sm:h-7.5 sm:text-sm"
+        disabled
+        placeholder={options?.placeholder ?? 'Start typing an address'}
+      />
+      <p class="text-xs text-destructive-foreground" role="alert">
+        Google Maps API key is missing. Set <code>GOOGLE_MAPS_API_KEY</code> in your environment, or
+        pass <code>apiKey</code>.
+      </p>
+    </div>
+  {:else}
+    <PlaceAutocomplete
+      bind:this={ref}
+      PUBLIC_GOOGLE_MAPS_API_KEY={apiKey}
+      {fetchFields}
+      {onError}
+      onResponse={onPlaceSelect}
+      options={mergedOptions}
+      {requestParams}
+    />
+  {/if}
 </div>

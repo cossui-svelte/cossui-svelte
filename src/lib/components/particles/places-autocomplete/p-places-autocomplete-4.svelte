@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GOOGLE_MAPS_API_KEY } from '$app/env/public';
+  import * as publicEnv from '$app/env/public';
   import {
     PlacesAutocomplete,
     type PlaceResult
@@ -16,7 +16,7 @@
 
 <div class="flex w-full max-w-xl flex-col gap-4">
   <PlacesAutocomplete
-    apiKey={GOOGLE_MAPS_API_KEY}
+    apiKey={publicEnv.GOOGLE_MAPS_API_KEY}
     options={{ distance: true, distance_units: 'miles', placeholder: 'Search near London' }}
     {requestParams}
     onPlaceSelect={(place) => (selected = place)}

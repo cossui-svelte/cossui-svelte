@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { GOOGLE_MAPS_API_KEY } from '$app/env/public';
+  import * as publicEnv from '$app/env/public';
   import { Field, FieldLabel } from '#lib/components/ui/field/index.js';
   import { Input } from '#lib/components/ui/input/index.js';
   import {
@@ -46,7 +46,7 @@
   <Field>
     <FieldLabel>Search your address</FieldLabel>
     <PlacesAutocomplete
-      apiKey={GOOGLE_MAPS_API_KEY}
+      apiKey={publicEnv.GOOGLE_MAPS_API_KEY}
       fetchFields={['formattedAddress', 'addressComponents']}
       options={{ placeholder: 'Start typing your address' }}
       onPlaceSelect={fill}
