@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.1](https://github.com/cossui-svelte/cossui-svelte/compare/v1.4.0...v1.4.1) (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **docs:** pin mdsvex to 1.1.x and show a real error page for non-404 errors ([adad7cc](https://github.com/cossui-svelte/cossui-svelte/commit/adad7cc5b7ef3fce2faa1a8d293f85be3fd611d7))
+* **places-autocomplete:** show an inline message when Google rejects the key or API load ([2752de1](https://github.com/cossui-svelte/cossui-svelte/commit/2752de1c723412721cf1a37f8d8899fdab8287bc))
+* **places-autocomplete:** stop the country effect from looping in particle 2 ([d25af61](https://github.com/cossui-svelte/cossui-svelte/commit/d25af619d94c1372859a204e25a905b01c4e2985))
+
+### 📝 Documentation
+
+* document automatic Cloudflare deploys from the production branch ([f4face3](https://github.com/cossui-svelte/cossui-svelte/commit/f4face381578912ba3fd5b2d6948674e996f55ec))
+
+### 🚚 Chores
+
+* **deps:** update dependencies within semver ranges ([4862c59](https://github.com/cossui-svelte/cossui-svelte/commit/4862c596cf7f174838645997945da8f275f46638))
+* **deps:** update oxfmt to 0.81 and pnpm to 12.26 ([a62821c](https://github.com/cossui-svelte/cossui-svelte/commit/a62821ce746091fd933a31f9862552438ac54b36))
+
 ## [1.4.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.3.2...v1.4.0) (2026-12-05)
 
 ### ✨ Features
