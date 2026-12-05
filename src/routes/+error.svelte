@@ -7,14 +7,19 @@
   import PageHeaderDescription from '#lib/components/app/page-header-description.svelte';
   import PageHeaderHeading from '#lib/components/app/page-header-heading.svelte';
   import RiArrowLeftLine from '#lib/components/icons/ArrowLeftLineArrows.svelte';
+
+  const notFound = $derived(page.status === 404);
+  const heading = $derived(notFound ? 'Page Not Found' : 'Something went wrong');
+  const description = $derived(
+    notFound
+      ? 'The page you’re looking for doesn’t exist or may have been moved.'
+      : 'This page failed to load. Try again in a moment, or go back to the home page.'
+  );
 </script>
 
 <svelte:head>
-  <title>Page Not Found {page.status}: {page.error?.message}</title>
-  <meta
-    name="description"
-    content="The page you’re looking for doesn’t exist or may have been moved."
-  />
+  <title>{heading} {page.status}: {page.error?.message}</title>
+  <meta name="description" content={description} />
 </svelte:head>
 
 <section
@@ -26,10 +31,10 @@
     </NotFoundMotion>
   </div>
   <PageHeaderHeading class="text-balance leading-[1.08] [font-variation-settings:'GEOM'_50]">
-    Page Not Found
+    {heading}
   </PageHeaderHeading>
   <PageHeaderDescription class="max-w-md text-pretty">
-    The page you’re looking for doesn’t exist or may have been moved.
+    {description}
   </PageHeaderDescription>
   <div class="mt-1">
     <Button class="group" size="lg">
