@@ -4185,6 +4185,13 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     registryDependencies: ['places-autocomplete'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
+  'p-places-autocomplete-6': {
+    description: 'Map integration: show the selected place on a Google Map',
+    tags: ['async', 'map', 'autocomplete', 'places-autocomplete'],
+    npmDependencies: ['places-autocomplete-svelte'],
+    registryDependencies: ['places-autocomplete'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
   'p-questionnaire-1': {
     tags: ['questionnaire'],
     registryDependencies: ['questionnaire'],

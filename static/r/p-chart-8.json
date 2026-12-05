@@ -17,6 +17,6 @@
   ],
   "dependencies": [
     "layerchart",
-    "layerchart@^2.13.0"
+    "layerchart@^2.16.0"
   ]
 }

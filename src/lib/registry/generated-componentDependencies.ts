@@ -240,6 +240,7 @@ export const COMPONENT_DEPENDENCIES: Record<string, string[]> = {
   'p-number-field-102': ['@lucide/svelte'],
   'p-number-field-103': ['@lucide/svelte'],
   'p-places-autocomplete-2': ['places-autocomplete-svelte'],
+  'p-places-autocomplete-6': ['places-autocomplete-svelte'],
   'p-popover-2': ['@lucide/svelte'],
   'p-popover-3': ['@lucide/svelte'],
   'p-popover-4': ['@lucide/svelte'],

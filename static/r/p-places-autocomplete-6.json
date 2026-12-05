@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "p-places-autocomplete-6",
+  "title": "Places autocomplete 6",
+  "description": "Map integration: show the selected place on a Google Map",
+  "type": "registry:block",
+  "files": [
+    {
+      "type": "registry:block",
+      "path": "p-places-autocomplete-6.svelte",
+      "target": "particles/places-autocomplete/p-places-autocomplete-6.svelte",
+      "content": "<script lang=\"ts\">\n  import * as publicEnv from '$app/env/public';\n  import {\n    importLibrary,\n    initialiseGMaps,\n    setGMapsContext\n  } from 'places-autocomplete-svelte/gmaps';\n  import { onMount } from 'svelte';\n  import {\n    PlacesAutocomplete,\n    type PlaceResult\n  } from '$lib/components/ui/places-autocomplete/index.js';\n\n  // Minimal shapes for the parts of the Google Maps API used below.\n  type LatLng = { lat: number; lng: number };\n  type GoogleMap = { setCenter(position: unknown): void; setZoom(zoom: number): void };\n  type GoogleMarker = { position: unknown; map: unknown };\n\n  const apiKey = publicEnv.GOOGLE_MAPS_API_KEY;\n  const initialCenter: LatLng = { lat: 51.5072, lng: -0.1276 };\n\n  let mapElement = $state<HTMLDivElement>();\n  let map: GoogleMap | undefined;\n  let marker: GoogleMarker | undefined;\n  let selected = $state<PlaceResult | null>(null);\n  let failure = $state<string | null>(null);\n\n  // Share one Google Maps loader between the autocomplete and the map.\n  // `setGMapsContext()` must run synchronously while the component initialises.\n  setGMapsContext();\n\n  onMount(() => {\n    if (!apiKey || !mapElement) return;\n\n    // Google reports a rejected key (wrong key, blocked referrer, API not enabled) through this global.\n    const windowWithAuth = window as Window & { gm_authFailure?: () => void };\n    windowWithAuth.gm_authFailure = () => (failure = 'Google rejected the API key.');\n\n    void setup(mapElement);\n    return () => {\n      delete windowWithAuth.gm_authFailure;\n    };\n  });\n\n  async function setup(element: HTMLDivElement) {\n    try {\n      await initialiseGMaps({ key: apiKey, v: 'weekly' });\n      const { Map } = await importLibrary('maps');\n      const { AdvancedMarkerElement } = await importLibrary('marker');\n      map = new Map(element, {\n        center: initialCenter,\n        zoom: 10,\n        // A map ID is required for advanced markers. `DEMO_MAP_ID` is Google's demo ID: use your own in production.\n        mapId: 'DEMO_MAP_ID',\n        disableDefaultUI: true,\n        zoomControl: true\n      }) as GoogleMap;\n      marker = new AdvancedMarkerElement({ map: map as never, position: initialCenter });\n    } catch (error) {\n      failure = error instanceof Error ? error.message : 'Google Maps failed to load.';\n    }\n  }\n\n  function showPlace(place: PlaceResult) {\n    selected = place;\n    const location = place.location;\n    if (!location || !map || !marker) return;\n    map.setCenter(location);\n    map.setZoom(15);\n    marker.position = location;\n  }\n</script>\n\n<div class=\"flex w-full max-w-xl flex-col gap-4\">\n  <PlacesAutocomplete\n    fetchFields={['formattedAddress', 'displayName', 'location']}\n    options={{ placeholder: 'Search a place to show it on the map' }}\n    onError={(message) => (failure = message)}\n    onPlaceSelect={showPlace}\n  />\n  {#if !apiKey}\n    <p class=\"text-xs text-destructive-foreground\" role=\"alert\">\n      Google Maps API key is missing. Set <code>GOOGLE_MAPS_API_KEY</code> in your environment to see\n      the map.\n    </p>\n  {:else}\n    <div\n      bind:this={mapElement}\n      class=\"h-72 w-full overflow-hidden rounded-lg border bg-muted/50\"\n      aria-label=\"Map showing the selected place\"\n      role=\"application\"\n    ></div>\n    {#if failure}\n      <p class=\"text-xs text-destructive-foreground\" role=\"alert\">\n        The map is unavailable right now. Check that the Google Maps API key allows this site and\n        has the Maps JavaScript API and Places API (New) enabled.\n      </p>\n    {/if}\n  {/if}\n  {#if selected}\n    <p class=\"text-xs text-muted-foreground\">Selected: {selected.formattedAddress}</p>\n  {/if}\n</div>\n"
+    }
+  ],
+  "registryDependencies": [
+    "https://cossui-svelte.com/r/places-autocomplete.json"
+  ],
+  "dependencies": [
+    "places-autocomplete-svelte",
+    "places-autocomplete-svelte@^2.2.26"
+  ]
+}

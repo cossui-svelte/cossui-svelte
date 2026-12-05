@@ -80,6 +80,12 @@ Show an icon and label for the type of each place. `show_place_type` and `distan
 
 <ComponentPreview name="p-places-autocomplete-5" />
 
+### Map integration
+
+Show the selected place on a Google Map. The autocomplete and the map share one loader through `setGMapsContext()` and `initialiseGMaps()`, so `apiKey` is omitted on the component. The key also needs the Maps JavaScript API enabled.
+
+<ComponentPreview name="p-places-autocomplete-6" />
+
 ## API Reference
 
 Requires a Google Maps API key with the Places API (New) enabled. Restrict the key to your domains in the Google Cloud Console. This component wraps [places-autocomplete-svelte](https://github.com/alexpechkarev/places-autocomplete-svelte) and styles it with the theme tokens of this library. The package is installed as a dependency.
