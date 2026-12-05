@@ -113,7 +113,7 @@
     "cz-customizable": "^7.5.4",
     "husky": "^9.1.7",
     "mdsvex": "^1.1.0",
-    "oxfmt": "^0.80.0",
+    "oxfmt": "^0.81.0",
     "oxlint": "^1.95.0",
     "oxlint-tailwindcss": "^1.17.2",
     "svelte-check": "^4.7.8",
@@ -132,5 +132,5 @@
       "config": ".cz-config.cjs"
     }
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.26.0"
 }
