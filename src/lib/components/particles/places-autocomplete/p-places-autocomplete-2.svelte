@@ -1,6 +1,7 @@
 <script lang="ts">
   import * as publicEnv from '$app/env/public';
   import type { PlaceAutocomplete } from 'places-autocomplete-svelte';
+  import { untrack } from 'svelte';
   import {
     PlacesAutocomplete,
     type PlaceResult
@@ -25,14 +26,18 @@
 
   const current = $derived(countries.find((c) => c.value === country) ?? countries[0]);
 
-  // Update the search criteria whenever the country changes.
+  // Update the search criteria whenever the country changes. The calls on `autocomplete` write
+  // state it also reads, so they run untracked: only `current` triggers this effect.
   $effect(() => {
-    autocomplete?.setRequestParams({
-      region: current.value,
-      language: current.language,
-      includedRegionCodes: [current.value]
+    const { value, language } = current;
+    untrack(() => {
+      autocomplete?.setRequestParams({
+        region: value,
+        language,
+        includedRegionCodes: [value]
+      });
+      autocomplete?.clear();
     });
-    autocomplete?.clear();
   });
 </script>
 
