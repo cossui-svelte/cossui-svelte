@@ -75,6 +75,15 @@
   const hasLoaderContext = hasGMapsContext();
   const missingKey = $derived(!apiKey && !hasLoaderContext);
 
+  // Google can reject a key that is set (referrer restriction, API not enabled, billing).
+  // The inner component only reports that through `onError`, so keep it and show it inline.
+  let loadError = $state<string | null>(null);
+
+  function handleError(message: string) {
+    loadError = message;
+    onError(message);
+  }
+
   const mergedOptions = $derived<ComponentOptions>({
     ...options,
     classes: { ...defaultClasses, ...options?.classes }
@@ -99,10 +108,19 @@
       bind:this={ref}
       PUBLIC_GOOGLE_MAPS_API_KEY={apiKey}
       {fetchFields}
-      {onError}
-      onResponse={onPlaceSelect}
+      onError={handleError}
+      onResponse={(place) => {
+        loadError = null;
+        onPlaceSelect(place);
+      }}
       options={mergedOptions}
       {requestParams}
     />
+    {#if loadError}
+      <p class="mt-1.5 text-xs text-destructive-foreground" role="alert">
+        Address search is unavailable right now. Check that the Google Maps API key is valid, allows
+        this site, and has the Places API (New) enabled.
+      </p>
+    {/if}
   {/if}
 </div>
