@@ -2,6 +2,28 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.4.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.3.2...v1.4.0) (2026-12-05)
+
+### ✨ Features
+
+* **places-autocomplete:** reimplement on places-autocomplete-svelte with new particles and docs ([5a1f715](https://github.com/cossui-svelte/cossui-svelte/commit/5a1f715c16d8da6f2d842b545563d1b8aeba5da8))
+* **ui:** add carousel component ported from shadcn-svelte ([1a5dcb3](https://github.com/cossui-svelte/cossui-svelte/commit/1a5dcb38b50c41e4e06a9afca6454aad83706eca))
+* **ui:** port questionnaire component from shadcn-svelte ([6578433](https://github.com/cossui-svelte/cossui-svelte/commit/6578433875bc2aa0c9e0f53de265a6d7f2f3a012))
+
+### 🐛 Bug Fixes
+
+* **places-autocomplete:** show a message when the Google API key is missing ([68b3609](https://github.com/cossui-svelte/cossui-svelte/commit/68b3609e979713fbbc1b0dfccc752fb18cd66dda))
+
+### 📝 Documentation
+
+* add carousel to the docs index ([1ee65f0](https://github.com/cossui-svelte/cossui-svelte/commit/1ee65f00e443bff91ee605982721301510168f6c))
+* **questionnaire:** add component docs page ([4701ddf](https://github.com/cossui-svelte/cossui-svelte/commit/4701ddf90a39f1b1a38e8acf4923c5b47318e592))
+* **questionnaire:** add to docs index ([fedfa5f](https://github.com/cossui-svelte/cossui-svelte/commit/fedfa5f6062faa18489cee2dba63be0cb926ac9a))
+
+### 🚚 Chores
+
+* **docs:** limit new tags to recently added components ([b6cb168](https://github.com/cossui-svelte/cossui-svelte/commit/b6cb168ee2eebe84078851b7dfc3a4c536615d9f))
+
 ## [1.3.2](https://github.com/cossui-svelte/cossui-svelte/compare/v1.3.1...v1.3.2) (2026-12-01)
 
 ### 🐛 Bug Fixes
