@@ -74,6 +74,8 @@ SvelteKit routes under `src/routes/`: `docs/[...slug]` (component docs), `partic
 
 Cloudflare Workers via `@sveltejs/adapter-cloudflare` + `wrangler.jsonc`. `nodejs_compat` and `nodejs_als` are enabled; `/api/*`, `/_app/env.js` and `/_app/env.script.js` are routed to the worker first. Don't set `not_found_handling: single-page-application` — the adapter would overwrite the prerendered `index.html` with a fallback shell (`adapter_fallback_overwrites` warning).
 
+**The production site is `https://cossui-svelte.com`** (the Worker also answers on `cossui-svelte.orefalo.workers.dev`, which is not the public address). Use the real domain for live checks, and allow `cossui-svelte.com/*` and `localhost:*` on the Google Maps key.
+
 **Production deploys are automatic.** Cloudflare Workers Builds (Git integration, set up in the dashboard) builds and deploys the `cossui-svelte` Worker when the `production` branch is pushed. Build command: `pnpm run build`. Deploy command: `npx wrangler deploy`. There is no GitHub Actions workflow. To ship: merge to `main`, then fast-forward `production` with `git push origin main:production` (never force-push it). Do not run `pnpm cf:deploy` for normal releases; keep it for manual or emergency deploys. `GOOGLE_MAPS_API_KEY` is a Worker secret set in the Cloudflare dashboard, not in `wrangler.jsonc`. The site serves it at runtime from `/_app/env.js`. After a deploy, check that `/_app/env.js` still returns the key.
 
 ## Known open issues
