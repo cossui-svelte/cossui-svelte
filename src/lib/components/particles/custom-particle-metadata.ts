@@ -345,6 +345,11 @@ export const custom_particle_metadata = {
     description: 'Place type icons for points of interest',
     tags: ['async', 'map', 'autocomplete']
   },
+  'p-places-autocomplete-6': {
+    description: 'Map integration: show the selected place on a Google Map',
+    tags: ['async', 'map', 'autocomplete'],
+    isnew: true
+  },
   'p-rich-editor-1': {
     description: 'A rich example!',
     meta: {
