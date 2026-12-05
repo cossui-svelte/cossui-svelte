@@ -52,7 +52,7 @@ const allComponents: RegistryUiData = {
     category: 'bits-ui',
     description: 'Displays content within a desired ratio.',
     folder: 'aspect-ratio',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['svelte-toolbelt'],
     registryDependencies: []
@@ -142,7 +142,7 @@ const allComponents: RegistryUiData = {
     category: 'shadcn-ui',
     description: 'A chart component for visualizing data in various formats.',
     folder: 'chart',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['layerchart'],
     registryDependencies: []
@@ -203,7 +203,7 @@ const allComponents: RegistryUiData = {
     category: 'extra',
     description: 'A specialized dropdown for selecting colors.',
     folder: 'colorpicker',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['@hueycolor/core', '@hueycolor/svelte', '@lucide/svelte'],
     registryDependencies: ['popover']
@@ -255,7 +255,7 @@ const allComponents: RegistryUiData = {
     category: 'origin-ui',
     description: 'A component for cropping images with a resizable and movable selection area.',
     folder: 'cropper',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: [],
     registryDependencies: []
@@ -326,7 +326,7 @@ const allComponents: RegistryUiData = {
     category: 'origin-ui',
     description: 'A component for uploading files with drag-and-drop support.',
     folder: 'file-upload',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: [],
     registryDependencies: ['use-file-upload']
@@ -418,7 +418,7 @@ const allComponents: RegistryUiData = {
     description:
       'An interactive map with markers, popups, tooltips, and routes, powered by MapLibre GL.',
     folder: 'map',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['@lucide/svelte', 'geojson', 'maplibre-gl'],
     registryDependencies: []
@@ -541,7 +541,7 @@ const allComponents: RegistryUiData = {
     category: 'extra',
     description: 'A rich text editor component with formatting options.',
     folder: 'rich-editor',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: [
       '@floating-ui/dom',
@@ -639,7 +639,7 @@ const allComponents: RegistryUiData = {
     description:
       'A sidebar that can be toggled open and closed, providing navigation or additional content.',
     folder: 'sidebar',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['@lucide/svelte', 'svelte-toolbelt', 'tailwind-variants'],
     registryDependencies: [
@@ -697,7 +697,7 @@ const allComponents: RegistryUiData = {
     category: 'ui',
     description: 'A control for selecting or displaying a rating using stars.',
     folder: 'starrating',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['@lucide/svelte', 'tailwind-variants'],
     registryDependencies: []
@@ -707,7 +707,7 @@ const allComponents: RegistryUiData = {
     category: 'origin-ui',
     description: 'A component for displaying a series of steps in a process.',
     folder: 'stepper',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: []
@@ -757,7 +757,7 @@ const allComponents: RegistryUiData = {
     category: 'origin-ui',
     description: 'A component for displaying a series of events in chronological order.',
     folder: 'timeline',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: [],
     registryDependencies: []
@@ -818,7 +818,7 @@ const allComponents: RegistryUiData = {
     category: 'origin-ui',
     description: 'A component for displaying a hierarchical tree of items.',
     folder: 'tree',
-    isnew: true,
+    isnew: false,
     istodo: false,
     npmDependencies: ['@headless-tree/core', '@lucide/svelte', 'runed', 'svelte-toolbelt'],
     registryDependencies: []
