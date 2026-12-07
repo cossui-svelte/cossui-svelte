@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { getDirection } from '@shardsui/svelte/direction-provider';
   import { Drawer as DrawerPrimitive } from '@shardsui/svelte/drawer';
   import type { ComponentProps } from 'svelte';
   import { setContext } from 'svelte';
@@ -15,6 +16,12 @@
     ComponentProps<typeof DrawerPrimitive.Root>['swipeDirection']
   >;
 
+  const rtlDirectionMap = {
+    ...directionMap,
+    left: 'right',
+    right: 'left'
+  } as const;
+
   let {
     open = $bindable(false),
     snapPoints,
@@ -26,6 +33,9 @@
     position?: Position;
   } = $props();
 
+  // Read once: context is only available while the component initializes.
+  const defaultDirectionMap = getDirection() === 'rtl' ? rtlDirectionMap : directionMap;
+
   setContext('drawer-position', { position: () => position });
 </script>
 
@@ -33,6 +43,6 @@
   bind:open
   bind:snapPoint
   {snapPoints}
-  swipeDirection={swipeDirection ?? directionMap[position]}
+  swipeDirection={swipeDirection ?? defaultDirectionMap[position]}
   {...restProps}
 />
