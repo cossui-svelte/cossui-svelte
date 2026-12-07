@@ -28,8 +28,8 @@
     horizontal ? 'inset-y-0 before:h-12 before:w-1' : 'inset-x-0 before:h-1 before:w-12',
     position === 'top' && 'bottom-0',
     position === 'bottom' && 'top-0',
-    position === 'left' && 'right-0',
-    position === 'right' && 'left-0',
+    position === 'left' && 'end-0',
+    position === 'right' && 'start-0',
     className
   )}
   {...restProps}

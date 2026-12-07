@@ -17,6 +17,6 @@
   class={cn('max-sm:aspect-square max-sm:p-0', className)}
   {...restProps}
 >
-  <ChevronLeft class="sm:-ms-1" />
+  <ChevronLeft class="sm:-ms-1 rtl:rotate-180" />
   <span class="max-sm:hidden">Previous</span>
 </PaginationLink>

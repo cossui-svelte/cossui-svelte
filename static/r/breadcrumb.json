@@ -39,7 +39,7 @@
       "type": "registry:ui",
       "path": "breadcrumb/breadcrumb-separator.svelte",
       "target": "breadcrumb/breadcrumb-separator.svelte",
-      "content": "<script lang=\"ts\">\n  import ChevronRight from '@lucide/svelte/icons/chevron-right';\n  import type { HTMLAttributes } from 'svelte/elements';\n  import { cn, type WithElementRef } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLLIElement>> = $props();\n</script>\n\n<li\n  bind:this={ref}\n  aria-hidden=\"true\"\n  class={cn('opacity-80 [&>svg]:size-4', className)}\n  data-slot=\"breadcrumb-separator\"\n  role=\"presentation\"\n  {...restProps}\n>\n  {#if children}\n    {@render children()}\n  {:else}\n    <ChevronRight />\n  {/if}\n</li>\n"
+      "content": "<script lang=\"ts\">\n  import ChevronRight from '@lucide/svelte/icons/chevron-right';\n  import type { HTMLAttributes } from 'svelte/elements';\n  import { cn, type WithElementRef } from '$lib/utils.js';\n\n  let {\n    ref = $bindable(null),\n    class: className,\n    children,\n    ...restProps\n  }: WithElementRef<HTMLAttributes<HTMLLIElement>> = $props();\n</script>\n\n<li\n  bind:this={ref}\n  aria-hidden=\"true\"\n  class={cn('opacity-80 [&>svg]:size-4', className)}\n  data-slot=\"breadcrumb-separator\"\n  role=\"presentation\"\n  {...restProps}\n>\n  {#if children}\n    {@render children()}\n  {:else}\n    <ChevronRight class=\"rtl:rotate-180\" />\n  {/if}\n</li>\n"
     },
     {
       "type": "registry:ui",
