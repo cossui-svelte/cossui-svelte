@@ -2,6 +2,7 @@
 TODO:
 * Publish cossui-svelte on r/sideprojects, https://www.myvibebook.com/, echojs, hacker news, linkedin, https://svelter.me/
 * implement rich-editor and split-pane
+* Drawer RTL: the default swipe direction is read only once, when `Drawer` is created. If the app changes `DirectionProvider` direction at runtime, an existing side drawer keeps the old swipe direction until it is created again. The CSS (`rtl:` classes) follows the DOM `dir` at once, so swipe and animation can disagree. Cause: `getDirection()` from `@shardsui/svelte/direction-provider` returns a plain value and can only be called during component setup (`src/lib/components/ui/drawer/drawer.svelte`). Upstream's `useDirection()` is reactive. Possible fix: `@shardsui/svelte` exposes a reactive direction getter. Workaround: pass `swipeDirection` to `Drawer`, or re-create it with `{#key direction}`.
 
 * DONE: Firefox - p-map-* don't show round corners
 * DONE: add pointer to design/component library from the readme
