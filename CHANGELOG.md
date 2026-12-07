@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.5.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.4.1...v1.5.0) (2026-12-07)
+
+### ✨ Features
+
+* **places-autocomplete:** add map integration particle ([658ff52](https://github.com/cossui-svelte/cossui-svelte/commit/658ff526e449adf5d1cf70a3afaf8bc0e86171f3))
+
+### 🐛 Bug Fixes
+
+* **upstream:** port coss ui [#892](https://github.com/cosscom/ui/pull/892)/[#911](https://github.com/cosscom/ui/pull/911)/[#913](https://github.com/cosscom/ui/pull/913) RTL and number field fixes ([b974bff](https://github.com/cossui-svelte/cossui-svelte/commit/b974bff381c5108b903cebae162478f317e9b9f3)), references [#905](https://github.com/cosscom/ui/pull/905)
+
+### 📝 Documentation
+
+* note the production domain in CLAUDE.md ([4fe7f75](https://github.com/cossui-svelte/cossui-svelte/commit/4fe7f75083b63f1f10c25c0b2e387a148f4c2a89))
+* record the drawer RTL swipe direction limit in BUGS.md ([dd22444](https://github.com/cossui-svelte/cossui-svelte/commit/dd224448caa171647862d8a57c449e9096112880))
+
 ## [1.4.1](https://github.com/cossui-svelte/cossui-svelte/compare/v1.4.0...v1.4.1) (2026-12-05)
 
 ### 🐛 Bug Fixes
