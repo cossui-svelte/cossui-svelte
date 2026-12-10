@@ -18,7 +18,13 @@
 
   // Digits, "+", spaces and common separators mean a phone number; anything else is an email.
   const looksLikePhone = $derived(value !== '' && /^[+\d\s().-]+$/.test(value));
-  const isPhone = $derived(selectedCountry !== null || looksLikePhone);
+  const looksLikeEmail = $derived(value !== '' && !looksLikePhone);
+  const isPhone = $derived(!looksLikeEmail && (selectedCountry !== null || looksLikePhone));
+
+  // Typing an email forces the selector back to email.
+  $effect(() => {
+    if (looksLikeEmail) selectedCountry = null;
+  });
 
   function onSelect(v: string) {
     if (v === 'email') {
