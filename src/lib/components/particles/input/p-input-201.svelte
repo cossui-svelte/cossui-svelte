@@ -1,7 +1,7 @@
 <script lang="ts">
   import Mail from '@lucide/svelte/icons/mail';
   import Phone from '@lucide/svelte/icons/phone';
-  import { countries } from 'svelte-tel-input';
+  import { countries, parse } from 'svelte-tel-input';
   import 'svelte-tel-input/styles/flags.css';
   import type { CountryCode } from 'svelte-tel-input/types';
   import { Group, GroupSeparator } from '#lib/components/ui/group/index.js';
@@ -20,6 +20,14 @@
   const looksLikePhone = $derived(value !== '' && /^[+\d\s().-]+$/.test(value));
   const looksLikeEmail = $derived(value !== '' && !looksLikePhone);
   const isPhone = $derived(!looksLikeEmail && (selectedCountry !== null || looksLikePhone));
+
+  // Typing an international number ("+33 …") detects its country and shows the flag.
+  $effect(() => {
+    if (looksLikePhone && value.trim().startsWith('+')) {
+      const detected = parse(value).countryCode;
+      if (detected) selectedCountry = detected;
+    }
+  });
 
   // Typing an email forces the selector back to email.
   $effect(() => {
