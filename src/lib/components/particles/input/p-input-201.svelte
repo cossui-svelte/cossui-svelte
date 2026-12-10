@@ -34,6 +34,16 @@
     if (looksLikeEmail) selectedCountry = null;
   });
 
+  // Phone numbers get libphonenumber's spacing as you type; emails are left as typed.
+  function onInput(e: Event & { currentTarget: HTMLInputElement }) {
+    const el = e.currentTarget;
+    const raw = el.value;
+    const phone = raw !== '' && /^[+\d\s().-]+$/.test(raw);
+    const atEnd = el.selectionStart === raw.length;
+    value = phone && atEnd ? (parse(raw, selectedCountry).formattedNumber ?? raw) : raw;
+    el.value = value;
+  }
+
   function onSelect(v: string) {
     if (v === 'email') {
       selectedCountry = null;
@@ -97,7 +107,8 @@
         autocomplete={isPhone ? 'tel' : 'email'}
         placeholder="Email or phone number"
         class="h-8.5 sm:h-7.5 sm:leading-7.5 placeholder:text-muted-foreground/72 w-full min-w-0 rounded-[inherit] px-[calc(--spacing(3)-1px)] leading-8.5 outline-none disabled:cursor-not-allowed disabled:opacity-50"
-        bind:value
+        {value}
+        oninput={onInput}
       />
     </span>
   </Group>
