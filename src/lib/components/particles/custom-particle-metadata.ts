@@ -274,6 +274,9 @@ export const custom_particle_metadata = {
   'p-input-157': {
     description: 'Numeric range input with min and max fields'
   },
+  'p-input-201': {
+    description: 'Single input that accepts an email or a phone number, switching icon and country selector as you type'
+  },
   'p-input-200': {
     description: 'IP address, subnet mask, and gateway inputs with auto-formatting'
   },
