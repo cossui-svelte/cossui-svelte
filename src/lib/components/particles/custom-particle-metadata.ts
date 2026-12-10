@@ -263,7 +263,8 @@ export const custom_particle_metadata = {
     description: 'Combined credit card number, expiry, and CVC inputs with auto-formatting'
   },
   'p-input-147': {
-    description: 'Phone number input with country code selection and auto-formatting'
+    description: 'Phone number input with country code selection and auto-formatting',
+    tags: ['phone']
   },
   'p-input-155': {
     description: 'Input with input mask'
@@ -275,7 +276,9 @@ export const custom_particle_metadata = {
     description: 'Numeric range input with min and max fields'
   },
   'p-input-201': {
-    description: 'Single input that accepts an email or a phone number, switching icon and country selector as you type'
+    description:
+      'Single input that accepts an email or a phone number, switching icon and country selector as you type',
+    tags: ['email', 'phone']
   },
   'p-input-200': {
     description: 'IP address, subnet mask, and gateway inputs with auto-formatting'

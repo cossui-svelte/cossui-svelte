@@ -206,6 +206,7 @@ export const COMPONENT_DEPENDENCIES: Record<string, string[]> = {
   'p-input-155': ['cleave-zen'],
   'p-input-156': ['cleave-zen'],
   'p-input-200': ['cleave-zen'],
+  'p-input-201': ['@lucide/svelte', 'svelte-tel-input'],
   'p-input-8': ['@lucide/svelte'],
   'p-input-9': ['@lucide/svelte'],
   'p-input-group-1': ['@lucide/svelte'],

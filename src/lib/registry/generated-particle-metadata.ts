@@ -4015,7 +4015,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-147': {
     description: 'Phone number input with country code selection and auto-formatting',
-    tags: ['input'],
+    tags: ['phone', 'input'],
     npmDependencies: ['@lucide/svelte', 'svelte-tel-input'],
     registryDependencies: ['group', 'label', 'select'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
@@ -4045,6 +4045,14 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     tags: ['input'],
     npmDependencies: ['cleave-zen'],
     registryDependencies: ['input', 'label'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-input-201': {
+    description:
+      'Single input that accepts an email or a phone number, switching icon and country selector as you type',
+    tags: ['email', 'phone', 'input'],
+    npmDependencies: ['@lucide/svelte', 'svelte-tel-input'],
+    registryDependencies: ['group', 'label', 'select'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
   'p-link-preview-1': {
