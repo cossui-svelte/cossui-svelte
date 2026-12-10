@@ -30,7 +30,8 @@ export const custom_particle_metadata = {
     description: 'Delete confirmation dialog gated by typing the project name'
   },
   'p-alert-dialog-321': {
-    description: 'Newsletter subscription dialog'
+    description: 'Newsletter subscription dialog',
+    tags: ['email']
   },
   'p-alert-dialog-322': {
     description: 'Feedback dialog with a textarea and helpful links'
@@ -42,13 +43,16 @@ export const custom_particle_metadata = {
     description: 'OTP verification dialog with automatic code checking'
   },
   'p-alert-dialog-325': {
-    description: 'Sign up dialog with name, email and password fields'
+    description: 'Sign up dialog with name, email and password fields',
+    tags: ['email']
   },
   'p-alert-dialog-326': {
-    description: 'Sign in dialog with a remember me checkbox'
+    description: 'Sign in dialog with a remember me checkbox',
+    tags: ['email']
   },
   'p-alert-dialog-327': {
-    description: 'Invite team members dialog with a copyable magic link'
+    description: 'Invite team members dialog with a copyable magic link',
+    tags: ['email']
   },
   'p-alert-dialog-328': {
     description: 'Update card details dialog with auto-formatted inputs'
@@ -262,8 +266,69 @@ export const custom_particle_metadata = {
   'p-input-103': {
     description: 'Combined credit card number, expiry, and CVC inputs with auto-formatting'
   },
+  'p-drawer-8': {
+    tags: ['email']
+  },
+  'p-form-1': {
+    tags: ['email']
+  },
+  'p-card-3': {
+    tags: ['email']
+  },
+  'p-card-2': {
+    tags: ['email']
+  },
+  'p-input-14': {
+    tags: ['email']
+  },
+  'p-input-7': {
+    tags: ['email']
+  },
+  'p-input-13': {
+    tags: ['email']
+  },
+  'p-input-6': {
+    tags: ['email']
+  },
+  'p-input-15': {
+    tags: ['email']
+  },
+  'p-group-20': {
+    tags: ['email']
+  },
+  'p-field-18': {
+    tags: ['email']
+  },
+  'p-field-3': {
+    tags: ['email']
+  },
+  'p-field-5': {
+    tags: ['email']
+  },
+  'p-field-4': {
+    tags: ['email']
+  },
+  'p-field-6': {
+    tags: ['email']
+  },
+  'p-dialog-3': {
+    tags: ['email']
+  },
+  'p-input-group-12': {
+    tags: ['email']
+  },
+  'p-input-group-18': {
+    tags: ['email']
+  },
+  'p-input-group-2': {
+    tags: ['email']
+  },
+  'p-input-group-15': {
+    tags: ['email']
+  },
   'p-input-147': {
-    description: 'Phone number input with country code selection and auto-formatting'
+    description: 'Phone number input with country code selection and auto-formatting',
+    tags: ['phone']
   },
   'p-input-155': {
     description: 'Input with input mask'
@@ -273,6 +338,11 @@ export const custom_particle_metadata = {
   },
   'p-input-157': {
     description: 'Numeric range input with min and max fields'
+  },
+  'p-input-201': {
+    description:
+      'Single input that accepts an email or a phone number, switching icon and country selector as you type',
+    tags: ['email', 'phone']
   },
   'p-input-200': {
     description: 'IP address, subnet mask, and gateway inputs with auto-formatting'

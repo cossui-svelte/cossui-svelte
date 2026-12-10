@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.6.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.5.0...v1.6.0) (2026-12-10)
+
+### ✨ Features
+
+* **input:** add email or phone particle p-input-201 ([842e736](https://github.com/cossui-svelte/cossui-svelte/commit/842e7360af0aa971a9bd4379b6fbb77600bd00fe))
+* **input:** style email/phone leading control as a selector ([7207e67](https://github.com/cossui-svelte/cossui-svelte/commit/7207e67b21ed24e5aebd57e4c121b6c5f2f20e06))
+* **input:** switch selector to email when an email is typed ([79e54fa](https://github.com/cossui-svelte/cossui-svelte/commit/79e54fa64965bfa4c790cde2ffbcdc55cc3a2beb))
+* **particles:** add phone and email search tags ([d1f40b3](https://github.com/cossui-svelte/cossui-svelte/commit/d1f40b3fac893a4e05ac538d3fa491dd86e0c387))
+* **particles:** tag particles with an email input as email ([94d6bed](https://github.com/cossui-svelte/cossui-svelte/commit/94d6bed7b50407fc08154d835727c95bd99bb445))
+
+### 🐛 Bug Fixes
+
+* **input:** detect country flag from a typed +phone number ([efa6c11](https://github.com/cossui-svelte/cossui-svelte/commit/efa6c11d4219e99b125078b10c526e263c4cd100))
+
 ## [1.5.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.4.1...v1.5.0) (2026-12-07)
 
 ### ✨ Features

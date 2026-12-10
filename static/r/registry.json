@@ -12356,6 +12356,29 @@
       ]
     },
     {
+      "name": "p-input-201",
+      "title": "Input 201",
+      "description": "Single input that accepts an email or a phone number, switching icon and country selector as you type",
+      "type": "registry:block",
+      "dependencies": [
+        "@lucide/svelte",
+        "svelte-tel-input",
+        "svelte-tel-input@^4.3.5"
+      ],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/group.json",
+        "https://cossui-svelte.com/r/label.json",
+        "https://cossui-svelte.com/r/select.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-input-201.svelte",
+          "target": "particles/input/p-input-201.svelte"
+        }
+      ]
+    },
+    {
       "name": "p-input-3",
       "title": "Input 3",
       "description": "Large input",

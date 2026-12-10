@@ -990,7 +990,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-card-2': {
     description: 'Authentication card with actions',
-    tags: ['card', 'form'],
+    tags: ['card', 'form', 'email'],
     registryDependencies: ['button', 'card', 'field', 'form', 'input'],
     meta: {
       class:
@@ -999,7 +999,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-card-3': {
     description: 'Authentication card with separators',
-    tags: ['card', 'form'],
+    tags: ['card', 'form', 'email'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['button', 'card', 'field', 'form', 'input'],
     meta: {
@@ -1404,7 +1404,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-dialog-3': {
     description: 'Nested dialogs',
-    tags: ['dialog'],
+    tags: ['dialog', 'email'],
     registryDependencies: ['button', 'dialog', 'field', 'form', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
@@ -1464,7 +1464,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-drawer-8': {
     description: 'Nested right drawers with inset variant',
-    tags: ['drawer'],
+    tags: ['drawer', 'email'],
     registryDependencies: ['button', 'drawer', 'field', 'form', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
@@ -1533,25 +1533,25 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-field-3': {
     description: 'Field in disabled state',
-    tags: ['disabled', 'field', 'input', 'label'],
+    tags: ['disabled', 'field', 'input', 'label', 'email'],
     registryDependencies: ['button', 'field', 'form', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
   'p-field-4': {
     description: 'Field showing validation error',
-    tags: ['error', 'field', 'input', 'label'],
+    tags: ['error', 'field', 'input', 'label', 'email'],
     registryDependencies: ['button', 'field', 'form', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
   'p-field-5': {
     description: 'Show field validity state',
-    tags: ['field', 'input'],
+    tags: ['field', 'input', 'email'],
     registryDependencies: ['button', 'field', 'form', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
   'p-field-6': {
     description: 'Input group with field',
-    tags: ['button', 'field', 'input', 'input-group'],
+    tags: ['button', 'field', 'input', 'input-group', 'email'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['button', 'field', 'form', 'input-group'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
@@ -1624,7 +1624,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-field-18': {
     description: 'Complete form built with field',
-    tags: ['button', 'checkbox', 'field', 'form', 'input', 'label', 'select'],
+    tags: ['button', 'checkbox', 'field', 'form', 'input', 'label', 'select', 'email'],
     registryDependencies: ['button', 'checkbox', 'field', 'form', 'input', 'select'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
@@ -1636,7 +1636,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-form-1': {
     description: 'Input in a form',
-    tags: ['button', 'field', 'form', 'input'],
+    tags: ['button', 'field', 'form', 'input', 'email'],
     registryDependencies: ['button', 'field', 'form', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
@@ -1808,7 +1808,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-group-20': {
     description: 'Group with input and text button',
-    tags: ['button', 'group', 'input'],
+    tags: ['button', 'group', 'input', 'email'],
     registryDependencies: ['button', 'group', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
@@ -1857,13 +1857,13 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-6': {
     description: 'Input with label',
-    tags: ['input', 'label'],
+    tags: ['input', 'label', 'email'],
     registryDependencies: ['input', 'label'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
   'p-input-7': {
     description: 'Input with button using Group',
-    tags: ['button', 'group', 'input'],
+    tags: ['button', 'group', 'input', 'email'],
     registryDependencies: ['button', 'group', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
@@ -1902,19 +1902,19 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-13': {
     description: 'Input with label and required indicator',
-    tags: ['input', 'label'],
+    tags: ['input', 'label', 'email'],
     registryDependencies: ['input', 'label'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
   'p-input-14': {
     description: 'Input with optional label',
-    tags: ['input', 'label'],
+    tags: ['input', 'label', 'email'],
     registryDependencies: ['input', 'label'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
   'p-input-15': {
     description: 'Input with custom border and background',
-    tags: ['input'],
+    tags: ['input', 'email'],
     registryDependencies: ['input'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
   },
@@ -1993,7 +1993,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-group-2': {
     description: 'Input group with end icon',
-    tags: ['input-group'],
+    tags: ['input-group', 'email'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['input-group'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
@@ -2057,7 +2057,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-group-12': {
     description: 'Input group with inner label',
-    tags: ['input-group', 'label'],
+    tags: ['input-group', 'label', 'email'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['button', 'input-group', 'label', 'popover'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
@@ -2078,7 +2078,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-group-15': {
     description: 'Disabled input group',
-    tags: ['input-group'],
+    tags: ['input-group', 'email'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['button', 'input-group'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
@@ -2098,7 +2098,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-group-18': {
     description: 'Input group with badge and menu',
-    tags: ['badge', 'dropdown', 'input-group', 'menu'],
+    tags: ['badge', 'dropdown', 'input-group', 'menu', 'email'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['badge', 'button', 'input-group', 'menu'],
     meta: { class: '**:data-[slot=preview]:w-full **:data-[slot=preview]:max-w-64' }
@@ -3499,7 +3499,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-alert-dialog-321': {
     description: 'Newsletter subscription dialog',
-    tags: ['alert-dialog'],
+    tags: ['email', 'alert-dialog'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['button', 'dialog', 'input'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
@@ -3524,19 +3524,19 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-alert-dialog-325': {
     description: 'Sign up dialog with name, email and password fields',
-    tags: ['alert-dialog'],
+    tags: ['email', 'alert-dialog'],
     registryDependencies: ['button', 'dialog', 'input', 'label'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
   'p-alert-dialog-326': {
     description: 'Sign in dialog with a remember me checkbox',
-    tags: ['alert-dialog'],
+    tags: ['email', 'alert-dialog'],
     registryDependencies: ['button', 'checkbox', 'dialog', 'input', 'label'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
   'p-alert-dialog-327': {
     description: 'Invite team members dialog with a copyable magic link',
-    tags: ['alert-dialog'],
+    tags: ['email', 'alert-dialog'],
     npmDependencies: ['@lucide/svelte'],
     registryDependencies: ['button', 'dialog', 'input', 'label', 'tooltip'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
@@ -4015,7 +4015,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-input-147': {
     description: 'Phone number input with country code selection and auto-formatting',
-    tags: ['input'],
+    tags: ['phone', 'input'],
     npmDependencies: ['@lucide/svelte', 'svelte-tel-input'],
     registryDependencies: ['group', 'label', 'select'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
@@ -4045,6 +4045,14 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     tags: ['input'],
     npmDependencies: ['cleave-zen'],
     registryDependencies: ['input', 'label'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
+  'p-input-201': {
+    description:
+      'Single input that accepts an email or a phone number, switching icon and country selector as you type',
+    tags: ['email', 'phone', 'input'],
+    npmDependencies: ['@lucide/svelte', 'svelte-tel-input'],
+    registryDependencies: ['group', 'label', 'select'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
   'p-link-preview-1': {
