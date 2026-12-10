@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.7.1](https://github.com/cossui-svelte/cossui-svelte/compare/v1.7.0...v1.7.1) (2026-12-10)
+
+### 🚚 Chores
+
+* **registry:** rebuild p-input-201 with phone formatting ([27e1fe8](https://github.com/cossui-svelte/cossui-svelte/commit/27e1fe8f11fe0b3f09b92fe1de8b2b05bf85b03d))
+
+## [1.7.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.6.0...v1.7.0) (2026-12-10)
+
+### 🐛 Bug Fixes
+
+* **input:** format phone numbers with spaces in p-input-201 ([fb7f1df](https://github.com/cossui-svelte/cossui-svelte/commit/fb7f1df5f4d6845582b1f5ed8b0ea9f452ff6817))
+
 ## [1.6.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.5.0...v1.6.0) (2026-12-10)
 
 ### ✨ Features
