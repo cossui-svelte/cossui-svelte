@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.7.2](https://github.com/cossui-svelte/cossui-svelte/compare/v1.7.1...v1.7.2) (2026-12-17)
+
+### 📝 Documentation
+
+* point Coss UI links to coss.com/ui ([a8cfd27](https://github.com/cossui-svelte/cossui-svelte/commit/a8cfd27b61431f760b25fdc7e1893cd6eb9c4224))
+
+### 🚚 Chores
+
+* **deps:** replace TypeScript 6 with TypeScript 7.1 RC ([75c0036](https://github.com/cossui-svelte/cossui-svelte/commit/75c00362dbc63e30d824aecf1e0a65ed26e4dcd3))
+* **deps:** update minor and patch dependencies, type check with TypeScript 7.1 RC ([135d329](https://github.com/cossui-svelte/cossui-svelte/commit/135d329a37313b86e06339ebc48717ab55f2429a))
+
 ## [1.7.1](https://github.com/cossui-svelte/cossui-svelte/compare/v1.7.0...v1.7.1) (2026-12-10)
 
 ### 🚚 Chores
