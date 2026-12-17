@@ -38,9 +38,9 @@
         portalProps={nodeViewPortalProps}
       >
         <div class="flex flex-col gap-1.5">
-          <label for={emojiInputId} class="text-[10px] font-bold text-muted-foreground uppercase"
-            >Emoji Icon</label
-          >
+          <label for={emojiInputId} class="text-[10px] font-bold text-muted-foreground uppercase">
+            Emoji Icon
+          </label>
           <Input
             id={emojiInputId}
             value={emoji}

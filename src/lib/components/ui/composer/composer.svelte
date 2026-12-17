@@ -149,6 +149,8 @@
   <span
     class="absolute -m-px size-px overflow-hidden whitespace-nowrap p-0 [clip-path:inset(50%)]"
     role="status"
-    aria-atomic="true">{suggestions.announcement}</span
+    aria-atomic="true"
   >
+    {suggestions.announcement}
+  </span>
 </PopoverPrimitive.Root>

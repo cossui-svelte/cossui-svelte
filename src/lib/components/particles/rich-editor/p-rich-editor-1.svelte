@@ -187,18 +187,19 @@
         <div class="flex shrink-0 items-center gap-2">
           <AvatarGroup class="hidden sm:flex">
             <Avatar class="size-7">
-              <AvatarFallback class="bg-info/10 text-[10px] text-info-foreground">AM</AvatarFallback
-              >
+              <AvatarFallback class="bg-info/10 text-[10px] text-info-foreground">
+                AM
+              </AvatarFallback>
             </Avatar>
             <Avatar class="size-7">
-              <AvatarFallback class="bg-warning/10 text-[10px] text-warning-foreground"
-                >JK</AvatarFallback
-              >
+              <AvatarFallback class="bg-warning/10 text-[10px] text-warning-foreground">
+                JK
+              </AvatarFallback>
             </Avatar>
             <Avatar class="size-7">
-              <AvatarFallback class="bg-success/10 text-[10px] text-success-foreground"
-                >SR</AvatarFallback
-              >
+              <AvatarFallback class="bg-success/10 text-[10px] text-success-foreground">
+                SR
+              </AvatarFallback>
             </Avatar>
           </AvatarGroup>
 

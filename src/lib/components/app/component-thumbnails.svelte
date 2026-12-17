@@ -1154,9 +1154,9 @@
   <div class={cardCls('max-w-60 [--radius-2xl:14px]')}>
     <div class={cpCls('flex flex-col gap-3 p-3')}>
       <div class="flex items-center gap-1.5 px-1 pt-1">
-        <span class="rounded-sm bg-primary/12 px-1.5 py-px text-[0.5rem] font-medium text-primary"
-          >@Alex</span
-        >
+        <span class="rounded-sm bg-primary/12 px-1.5 py-px text-[0.5rem] font-medium text-primary">
+          @Alex
+        </span>
         {@render textSnip('w-[45%]')}
       </div>
       <div class="flex items-center justify-between">

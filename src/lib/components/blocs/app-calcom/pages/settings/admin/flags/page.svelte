@@ -11,9 +11,9 @@
 
 <AppHeader>
   <AppHeaderContent title="Feature flags">
-    <AppHeaderDescription
-      >Manage killswitches and feature flags for your instance</AppHeaderDescription
-    >
+    <AppHeaderDescription>
+      Manage killswitches and feature flags for your instance
+    </AppHeaderDescription>
   </AppHeaderContent>
 </AppHeader>
 <FlagAdminList />

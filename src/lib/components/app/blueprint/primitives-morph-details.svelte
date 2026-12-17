@@ -106,8 +106,10 @@
           stroke="none"
           text-anchor="middle"
           x="164"
-          y="193">2u</text
+          y="193"
         >
+          2u
+        </text>
       </g>
       <g {...secondaryLine}>
         <path d="M204 300V318 M364 300V318 M204 310H270 M298 310H364" />

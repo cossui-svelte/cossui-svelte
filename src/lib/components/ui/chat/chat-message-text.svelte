@@ -30,8 +30,8 @@
   {...restProps}
 >
   {#each segments as segment, index (index)}
-    {#if 'mention' in segment}<span
-        ><span class="font-medium">{segment.mention}</span>{segment.rest}</span
-      >{:else}{segment.plain}{/if}
+    {#if 'mention' in segment}<span>
+        <span class="font-medium">{segment.mention}</span>{segment.rest}
+      </span>{:else}{segment.plain}{/if}
   {/each}
 </p>

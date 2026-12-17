@@ -162,15 +162,15 @@
     </div>
 
     <div class="flex flex-wrap gap-4 text-xs text-muted-foreground">
-      <span class="flex items-center gap-1.5"
-        ><span class="size-2 rounded-full bg-success"></span> added node</span
-      >
-      <span class="flex items-center gap-1.5"
-        ><span class="size-2 rounded-full bg-destructive"></span> removed node</span
-      >
-      <span class="flex items-center gap-1.5"
-        ><span class="size-2 rounded-full bg-warning"></span> changed attrs / text / descendants</span
-      >
+      <span class="flex items-center gap-1.5">
+        <span class="size-2 rounded-full bg-success"></span> added node
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="size-2 rounded-full bg-destructive"></span> removed node
+      </span>
+      <span class="flex items-center gap-1.5">
+        <span class="size-2 rounded-full bg-warning"></span> changed attrs / text / descendants
+      </span>
     </div>
 
     {#if result}
@@ -190,8 +190,10 @@
                   onscroll={() => syncScroll(panelA, panelB)}
                 >
                   {#each panel.nodes as node, i (i)}<TreeNode {node} />{:else}<em
-                      class="text-muted-foreground">empty</em
-                    >{/each}
+                      class="text-muted-foreground"
+                    >
+                      empty
+                    </em>{/each}
                 </div>
               {:else}
                 <div
@@ -200,8 +202,10 @@
                   onscroll={() => syncScroll(panelB, panelA)}
                 >
                   {#each panel.nodes as node, i (i)}<TreeNode {node} />{:else}<em
-                      class="text-muted-foreground">empty</em
-                    >{/each}
+                      class="text-muted-foreground"
+                    >
+                      empty
+                    </em>{/each}
                 </div>
               {/if}
             </CardPanel>

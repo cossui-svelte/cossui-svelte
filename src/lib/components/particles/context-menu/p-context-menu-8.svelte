@@ -17,11 +17,11 @@
     Right click here
   </ContextMenuTrigger>
   <ContextMenuPopup>
-    <ContextMenuCheckboxItem bind:checked={autoSave} variant="switch"
-      >Auto save</ContextMenuCheckboxItem
-    >
-    <ContextMenuCheckboxItem bind:checked={showPreview} variant="switch"
-      >Show preview</ContextMenuCheckboxItem
-    >
+    <ContextMenuCheckboxItem bind:checked={autoSave} variant="switch">
+      Auto save
+    </ContextMenuCheckboxItem>
+    <ContextMenuCheckboxItem bind:checked={showPreview} variant="switch">
+      Show preview
+    </ContextMenuCheckboxItem>
   </ContextMenuPopup>
 </ContextMenu>

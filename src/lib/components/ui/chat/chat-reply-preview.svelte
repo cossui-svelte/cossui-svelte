@@ -66,12 +66,12 @@
   // Slides the focused bubble from/to the source message.
   function lift(
     _node: HTMLElement,
-    _params: object,
-    options: { direction: 'in' | 'out' | 'both' }
+    _params?: object,
+    options?: { direction: 'in' | 'out' | 'both' }
   ) {
     if (reduceMotion()) return { duration: 0 };
     const from = origin ?? 0;
-    if (options.direction === 'in')
+    if (options?.direction === 'in')
       return {
         duration: 350,
         easing: cubicOut,

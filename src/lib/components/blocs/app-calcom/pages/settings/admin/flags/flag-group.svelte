@@ -60,12 +60,12 @@
             </ListItemContent>
             <ListItemActions>
               <Tooltip>
-                <TooltipTrigger as="span" class="inline-flex"
-                  ><Switch
+                <TooltipTrigger as="span" class="inline-flex">
+                  <Switch
                     checked={flag.enabled}
                     onCheckedChange={(checked: boolean) => onToggle(flag.slug, checked)}
-                  /></TooltipTrigger
-                >
+                  />
+                </TooltipTrigger>
                 <TooltipPopup sideOffset={11}>
                   {flag.enabled ? 'Disable flag' : 'Enable flag'}
                 </TooltipPopup>

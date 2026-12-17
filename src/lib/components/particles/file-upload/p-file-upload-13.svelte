@@ -250,9 +250,9 @@
                       style="width: {fileProgress.progress}%"
                     ></div>
                   </div>
-                  <span class="w-10 text-muted-foreground text-xs tabular-nums"
-                    >{fileProgress.progress}%</span
-                  >
+                  <span class="w-10 text-muted-foreground text-xs tabular-nums">
+                    {fileProgress.progress}%
+                  </span>
                 </div>
               {/if}
             </div>

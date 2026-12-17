@@ -197,9 +197,9 @@
       <CardPanel>
         <div class="flex items-center justify-between gap-4">
           <div>
-            <CardFrameDescription
-              >Open the Stripe billing portal for this license.</CardFrameDescription
-            >
+            <CardFrameDescription>
+              Open the Stripe billing portal for this license.
+            </CardFrameDescription>
           </div>
           <Button>
             Billing portal

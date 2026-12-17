@@ -108,8 +108,9 @@
         </MenuItem>
         <MenuSeparator />
         <MenuGroup>
-          <MenuCheckboxItem bind:checked={enabled} variant="switch">Enable webhook</MenuCheckboxItem
-          >
+          <MenuCheckboxItem bind:checked={enabled} variant="switch">
+            Enable webhook
+          </MenuCheckboxItem>
         </MenuGroup>
         <MenuSeparator />
         <MenuItem variant="destructive">

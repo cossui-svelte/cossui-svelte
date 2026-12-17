@@ -31,8 +31,8 @@
 >
   {@render children?.()}
   {#if showCloseButton}
-    <DialogPrimitive.Close class={buttonVariants({ variant: 'outline' })}
-      >Close</DialogPrimitive.Close
-    >
+    <DialogPrimitive.Close class={buttonVariants({ variant: 'outline' })}>
+      Close
+    </DialogPrimitive.Close>
   {/if}
 </div>

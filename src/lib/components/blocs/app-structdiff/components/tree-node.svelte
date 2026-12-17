@@ -31,9 +31,9 @@
 </script>
 
 {#snippet header()}
-  <span class={cn('font-semibold', node.status === 'same' ? 'text-info-foreground' : '')}
-    >&lt;{node.tag}</span
-  >
+  <span class={cn('font-semibold', node.status === 'same' ? 'text-info-foreground' : '')}>
+    &lt;{node.tag}
+  </span>
   <span class="font-normal text-muted-foreground">{node.selector}&gt;</span>
   {#each node.attrs as attr (attr.name)}
     <Badge

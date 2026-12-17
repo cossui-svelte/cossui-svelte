@@ -7,6 +7,7 @@
 </script>
 
 <Avatar aria-hidden="true" class={cn('size-7 text-[.625rem]', className)}>
-  <AvatarFallback class={CHAT_MEMBERS[member].color}>{CHAT_MEMBERS[member].initials}</AvatarFallback
-  >
+  <AvatarFallback class={CHAT_MEMBERS[member].color}>
+    {CHAT_MEMBERS[member].initials}
+  </AvatarFallback>
 </Avatar>

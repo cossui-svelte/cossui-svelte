@@ -45,7 +45,7 @@
       {@render icon()}
     </span>
   {/if}
-  <span data-slot="composer-token-label"
-    >{#if variant === 'default'}{token.trigger}{/if}{#if children}{@render children()}{:else}{token.label}{/if}</span
-  >
+  <span data-slot="composer-token-label">
+    {#if variant === 'default'}{token.trigger}{/if}{#if children}{@render children()}{:else}{token.label}{/if}
+  </span>
 </span>

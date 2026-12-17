@@ -30,8 +30,8 @@
     <div
       class="flex shrink-0 items-center gap-1.5 font-bold font-heading text-[1.375em] [font-variation-settings:'GEOM'_50,'opsz'_32] sm:text-2xl"
     >
-      <a aria-label="Home" href={resolve('/')}
-        >coss<span class="text-muted-foreground/64">.ui</span>
+      <a aria-label="Home" href={resolve('/')}>
+        coss<span class="text-muted-foreground/64">.ui</span>
         <span class="text-rose-400">svelte (unofficial)</span>
       </a>
 

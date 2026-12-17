@@ -239,9 +239,9 @@
       <div class="flex items-center justify-between border-b bg-muted/30 px-3 py-1.5">
         <div class="flex items-center gap-2">
           <Workflow class="size-3.5 text-primary" />
-          <span class="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase"
-            >Mermaid</span
-          >
+          <span class="text-[11px] font-semibold tracking-wider text-muted-foreground uppercase">
+            Mermaid
+          </span>
           <span class="text-[10px] text-muted-foreground/50">{lineCount} lines</span>
         </div>
         <div class="flex items-center gap-1">
@@ -337,9 +337,9 @@
           onclick={enterEditMode}
         >
           <Workflow class="size-4 text-muted-foreground" />
-          <span class="text-sm text-muted-foreground" contenteditable={false}
-            >Click to add a Mermaid diagram</span
-          >
+          <span class="text-sm text-muted-foreground" contenteditable={false}>
+            Click to add a Mermaid diagram
+          </span>
         </button>
       {:else}
         <div class="overflow-hidden rounded-lg border">

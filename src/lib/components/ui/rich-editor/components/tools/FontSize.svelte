@@ -56,7 +56,8 @@
           onclick={() => {
             editor.chain().focus().setFontSize(fontSize.value).run();
           }}
-          >{fontSize.label}
+        >
+          {fontSize.label}
           <MenuShortcut>
             {fontSize.value}
           </MenuShortcut>

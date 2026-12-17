@@ -80,8 +80,9 @@
       <Switch name="lockForAssignment" />
       <div class="flex flex-col gap-1">
         <FieldLabel>Lock for assignment</FieldLabel>
-        <FieldDescription>Locking would only allow assignments from Directory Sync</FieldDescription
-        >
+        <FieldDescription>
+          Locking would only allow assignments from Directory Sync
+        </FieldDescription>
       </div>
     </div>
   </Field>

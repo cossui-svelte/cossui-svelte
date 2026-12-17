@@ -64,9 +64,9 @@
           </TooltipPopup>
         </Tooltip>
       </TooltipProvider>
-      <Button class="text-sm" size="sm" variant="outline" onclick={() => viewSource(particle.file)}
-        ><FileBraces />View code</Button
-      >
+      <Button class="text-sm" size="sm" variant="outline" onclick={() => viewSource(particle.file)}>
+        <FileBraces />View code
+      </Button>
       <Drawer
         position="right"
         open={drawerOpen}

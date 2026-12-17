@@ -41,9 +41,9 @@
         class="font-bold font-heading text-base [font-variation-settings:'GEOM'_50,'opsz'_32]"
       >
         <h2>
-          <a class="before:absolute before:inset-0" href={resolve(`particles?tags=${slug}`)}
-            >{meta.name}</a
-          >
+          <a class="before:absolute before:inset-0" href={resolve(`particles?tags=${slug}`)}>
+            {meta.name}
+          </a>
         </h2>
       </CardFrameTitle>
       <CardFrameDescription class="line-clamp-2 sm:h-[2lh]">
@@ -60,8 +60,9 @@
       {/if}
       <CardPanel
         class="flex flex-1 items-center justify-center px-8 [--border:--alpha(var(--color-black)/7%)] [--btn-from:--alpha(var(--color-primary)/90%)] [--btn-to:var(--color-primary)] in-[[data-slot=card-frame]:has(a:not(:hover))]:*:translate-y-0.5 *:transition-transform *:duration-200 dark:[--border:--alpha(var(--color-white)/3%)] dark:[--btn-from:var(--color-primary)] dark:[--btn-to:--alpha(var(--color-primary)/90%)]"
-        ><CategoryThumbnail {slug} /></CardPanel
       >
+        <CategoryThumbnail {slug} />
+      </CardPanel>
     </Card>
   </CardFrame>
 {/snippet}
@@ -81,9 +82,9 @@
     <div class="mt-1 flex flex-wrap gap-2">
       <Button size="lg"><a href={resolve('docs')}>Get started</a></Button>
       <AgentPromptButton />
-      <Button size="lg" variant="outline"
-        ><a href={resolve('particles')}>Browse {particleCount} particles</a></Button
-      >
+      <Button size="lg" variant="outline">
+        <a href={resolve('particles')}>Browse {particleCount} particles</a>
+      </Button>
     </div>
   </div>
   <div class="pointer-events-none mx-auto hidden w-full max-w-140 select-none lg:-my-24 lg:block">

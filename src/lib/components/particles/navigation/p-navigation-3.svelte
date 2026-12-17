@@ -24,8 +24,10 @@
           {...props}
           aria-current={link.href === current ? 'page' : undefined}
           href={link.href}
-          onclick={() => (current = link.href)}>{link.label}</a
+          onclick={() => (current = link.href)}
         >
+          {link.label}
+        </a>
       {/snippet}
     </SegmentedControlItem>
   {/each}

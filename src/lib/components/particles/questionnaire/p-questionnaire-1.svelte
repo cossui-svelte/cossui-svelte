@@ -53,9 +53,9 @@
             <Questionnaire.Choice value={choice.value}>
               <span class="font-medium">{choice.label}</span>
               {#if 'description' in choice}
-                <Questionnaire.ChoiceDescription
-                  >{choice.description}</Questionnaire.ChoiceDescription
-                >
+                <Questionnaire.ChoiceDescription>
+                  {choice.description}
+                </Questionnaire.ChoiceDescription>
               {/if}
             </Questionnaire.Choice>
           {/each}

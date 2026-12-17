@@ -67,8 +67,10 @@
         text-anchor="middle"
         transform="rotate(45 -23 -34)"
         x="-23"
-        y="-34">1.5u</text
+        y="-34"
       >
+        1.5u
+      </text>
     </g>
   </g>
 </g>

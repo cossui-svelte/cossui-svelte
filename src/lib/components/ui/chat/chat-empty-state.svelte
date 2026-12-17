@@ -25,9 +25,9 @@
 <Empty role="status" class="min-h-64 gap-4 py-10 md:py-10">
   <EmptyHeader>
     <EmptyMedia variant="icon" class="mb-2 bg-popover">{@render icon()}</EmptyMedia>
-    <EmptyTitle
-      >{#if typeof title === 'string'}{title}{:else}{@render title()}{/if}</EmptyTitle
-    >
+    <EmptyTitle>
+      {#if typeof title === 'string'}{title}{:else}{@render title()}{/if}
+    </EmptyTitle>
     <EmptyDescription>
       {#if typeof description === 'string'}{description}{:else}{@render description()}{/if}
     </EmptyDescription>

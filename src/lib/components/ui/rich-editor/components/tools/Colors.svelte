@@ -63,8 +63,10 @@
           <div class="flex items-center gap-2">
             <span
               class="w-4 text-center font-bold"
-              style={color.value ? `color: ${color.value};` : ''}>A</span
+              style={color.value ? `color: ${color.value};` : ''}
             >
+              A
+            </span>
             <span class="capitalize">{color.label}</span>
           </div>
           {#if isActive}

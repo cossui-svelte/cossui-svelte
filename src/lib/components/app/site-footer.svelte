@@ -17,9 +17,9 @@
     <p>
       Designed by
       <a class="font-heading text-foreground" href={resolve('/')}>coss.com</a>. Ported to Svelte by
-      <a class="font-heading text-foreground" href="https://github.com/cossui-svelte"
-        >the cossui-svelte community</a
-      >
+      <a class="font-heading text-foreground" href="https://github.com/cossui-svelte">
+        the cossui-svelte community
+      </a>
       – open source, open heart, open mind.
     </p>
     <p class="italic">

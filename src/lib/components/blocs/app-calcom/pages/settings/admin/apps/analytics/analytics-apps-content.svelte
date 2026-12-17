@@ -217,8 +217,9 @@
             <SearchIcon aria-hidden="true" />
           </EmptyMedia>
           <EmptyTitle>No apps found</EmptyTitle>
-          <EmptyDescription>Try a different search term or browse another category</EmptyDescription
-          >
+          <EmptyDescription>
+            Try a different search term or browse another category
+          </EmptyDescription>
         </EmptyHeader>
         <Button onclick={() => (searchQuery = '')} variant="outline">Clear search</Button>
       </Empty>

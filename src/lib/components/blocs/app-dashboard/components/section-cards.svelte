@@ -17,9 +17,9 @@
 >
   <Card class="@container/card">
     <CardHeader>
-      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase"
-        >Total Revenue</CardDescription
-      >
+      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase">
+        Total Revenue
+      </CardDescription>
       <CardTitle class="text-3xl font-medium tabular-nums @[250px]/card:text-4xl">
         $1,250.00
       </CardTitle>
@@ -39,9 +39,9 @@
   </Card>
   <Card class="@container/card">
     <CardHeader>
-      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase"
-        >New Customers</CardDescription
-      >
+      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase">
+        New Customers
+      </CardDescription>
       <CardTitle class="text-3xl font-medium tabular-nums @[250px]/card:text-4xl">1,234</CardTitle>
       <CardAction>
         <Badge variant="outline" class="rounded-full border-primary/30 bg-primary/10 text-primary">
@@ -59,9 +59,9 @@
   </Card>
   <Card class="@container/card">
     <CardHeader>
-      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase"
-        >Active Accounts</CardDescription
-      >
+      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase">
+        Active Accounts
+      </CardDescription>
       <CardTitle class="text-3xl font-medium tabular-nums @[250px]/card:text-4xl">45,678</CardTitle>
       <CardAction>
         <Badge variant="outline" class="rounded-full border-primary/30 bg-primary/10 text-primary">
@@ -79,9 +79,9 @@
   </Card>
   <Card class="@container/card">
     <CardHeader>
-      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase"
-        >Growth Rate</CardDescription
-      >
+      <CardDescription class="font-mono text-[11px] tracking-[0.16em] uppercase">
+        Growth Rate
+      </CardDescription>
       <CardTitle class="text-3xl font-medium tabular-nums @[250px]/card:text-4xl">4.5%</CardTitle>
       <CardAction>
         <Badge variant="outline" class="rounded-full border-primary/30 bg-primary/10 text-primary">
