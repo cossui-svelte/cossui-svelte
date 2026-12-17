@@ -17,7 +17,6 @@ Package manager is **pnpm** (not npm/yarn) — `packageManager: pnpm@12.14.0`.
 - `pnpm format` — `oxlint --fix` then `oxfmt`, in that order
 - `pnpm lint` — oxlint, then oxvelte (`pnpm lint:svelte`; needs the `oxvelte` binary, see below)
 - `pnpm gen:registry` — regenerate component/particle registries, rebuild static registry JSON, then reformat (see Registry generation below)
-- `pnpm cf:deploy` — build then `wrangler deploy`
 - `pnpm cf:typegen` — regenerate `src/worker-configuration.d.ts` from `wrangler.jsonc`
 - `pnpm migrate` — wrangler typegen + Lucide import transform (one-off maintenance script)
 - `pnpm skills:install` — install the agent skills pinned in `skills-lock.json` (pinned `skills` CLI; not run on `pnpm install`)
@@ -76,7 +75,7 @@ Cloudflare Workers via `@sveltejs/adapter-cloudflare` + `wrangler.jsonc`. `nodej
 
 **The production site is `https://cossui-svelte.com`** (the Worker also answers on `cossui-svelte.orefalo.workers.dev`, which is not the public address). Use the real domain for live checks, and allow `cossui-svelte.com/*` and `localhost:*` on the Google Maps key.
 
-**Production deploys are automatic.** Cloudflare Workers Builds (Git integration, set up in the dashboard) builds and deploys the `cossui-svelte` Worker when the `production` branch is pushed. Build command: `pnpm run build`. Deploy command: `npx wrangler deploy`. There is no GitHub Actions workflow. To ship: merge to `main`, then fast-forward `production` with `git push origin main:production` (never force-push it). Do not run `pnpm cf:deploy` for normal releases; keep it for manual or emergency deploys. `GOOGLE_MAPS_API_KEY` is a Worker secret set in the Cloudflare dashboard, not in `wrangler.jsonc`. The site serves it at runtime from `/_app/env.js`. After a deploy, check that `/_app/env.js` still returns the key.
+**Production deploys are automatic.** Cloudflare Workers Builds (Git integration, set up in the dashboard) builds and deploys the `cossui-svelte` Worker when the `production` branch is pushed. Build command: `pnpm run build`. Deploy command: `npx wrangler deploy`. There is no GitHub Actions workflow. To ship: merge to `main`, then fast-forward `production` with `git push origin main:production` (never force-push it). Local deploys are blocked: `scripts/guardDeploy.mjs` (the `build.command` in `wrangler.jsonc`) fails `wrangler deploy` and `wrangler versions upload` outside Workers Builds. In an emergency, `WORKERS_CI=1 pnpm exec wrangler deploy` overrides it after `pnpm build`. `GOOGLE_MAPS_API_KEY` is a Worker secret set in the Cloudflare dashboard, not in `wrangler.jsonc`. The site serves it at runtime from `/_app/env.js`. After a deploy, check that `/_app/env.js` still returns the key.
 
 ## Known open issues
 
