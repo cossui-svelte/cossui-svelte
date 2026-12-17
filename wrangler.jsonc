@@ -5,6 +5,11 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "cossui-svelte",
+	// Blocks deploys from a local machine. Production ships by pushing the `production` branch,
+	// which Cloudflare Workers Builds deploys (it sets WORKERS_CI=1).
+	"build": {
+		"command": "node scripts/guardDeploy.mjs"
+	},
 	"compatibility_date": "2026-06-19",
 	"compatibility_flags": [
 		"nodejs_compat",
