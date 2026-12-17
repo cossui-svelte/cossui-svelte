@@ -47,7 +47,7 @@
     <ul class="list-disc space-y-2 pl-5 text-base/7 text-muted-foreground">
       <li>
         <a
-          href="https://cossui.com/"
+          href="https://coss.com/ui"
           class="text-foreground underline underline-offset-4 hover:text-foreground/70 transition-colors"
           target="_blank"
           rel="noopener noreferrer"

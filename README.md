@@ -35,7 +35,7 @@ See all [contributors](https://github.com/cossui-svelte/cossui-svelte/graphs/con
 
 ## Acknowledgements
 
-- [Coss UI](https://cossui.com/) - The original project that this Svelte version is copied from
+- [Coss UI](https://coss.com/ui) - The original project that this Svelte version is copied from
 - [ShardsUI](https://shardsui.com/) - A Svelte port of Base UI
 - [TailwindCSS v4](https://tailwindcss.com) - An easy to use CSS framework with beautiful UI
 - [Phantom-UI](https://github.com/Aejkatappaja/phantom-ui) - An elegant structure-aware skeleton loader
@@ -54,7 +54,7 @@ Other good source of inspiration, sometimes with full component logic just copy/
 
 ### Differences from the original
 
-The Original [Coss UI](https://cossui.com/) is built with Next.js and BaseUI. This port is built with **Svelte** and **ShardsUI**.
+The Original [Coss UI](https://coss.com/ui) is built with Next.js and BaseUI. This port is built with **Svelte** and **ShardsUI**.
 
 - [x] [SvelteKit](https://svelte.dev) instead of ~~Next.js~~
 - [x] [Lucide Svelte](https://lucide.dev/guide/packages/lucide-svelte) (`@lucide/svelte`) instead of ~~Lucide React~~

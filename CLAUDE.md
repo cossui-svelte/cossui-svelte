@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-An unofficial Svelte 5 / SvelteKit port of [Coss UI](https://cossui.com/) (originally Next.js + BaseUI), built on **ShardsUI** (a Svelte port of Base UI) instead of Bits UI, with Tailwind CSS v4. It's both a component library (published to a registry consumable via `jsrepo`/shadcn-style CLI) and a documentation/showcase site (deployed to Cloudflare Workers).
+An unofficial Svelte 5 / SvelteKit port of [Coss UI](https://coss.com/ui) (originally Next.js + BaseUI), built on **ShardsUI** (a Svelte port of Base UI) instead of Bits UI, with Tailwind CSS v4. It's both a component library (published to a registry consumable via `jsrepo`/shadcn-style CLI) and a documentation/showcase site (deployed to Cloudflare Workers).
 
 ## Commands
 
