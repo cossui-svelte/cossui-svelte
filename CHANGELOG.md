@@ -19,6 +19,7 @@ All notable changes to this project will be documented in this file. See [commit
 
 ### 🐛 Bug Fixes
 
+* **deploy:** stop uploading Worker source maps ([f278092](https://github.com/cossui-svelte/cossui-svelte/commit/f278092a2036f33782f454990caf13d28f595c08))
 * **calendar:** keep focus when arrow keys move between days ([42bfd8c](https://github.com/cossui-svelte/cossui-svelte/commit/42bfd8c86b77f627bf5eb5e1f653b8ab35f64ee2))
 * **particles:** tag date picker 10 like the other date pickers ([051067c](https://github.com/cossui-svelte/cossui-svelte/commit/051067cb8052d8d6c46cd92f9a814ebec39dd95b))
 
