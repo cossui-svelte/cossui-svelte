@@ -34,6 +34,11 @@ export default defineConfig({
       }
     }
   },
+  // `cf deploy` uploads every source map of the Worker, which makes the upload too large
+  // for Cloudflare (error 10021)
+  environments: {
+    ssr: { build: { sourcemap: false } }
+  },
   customLogger: logger,
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version)
