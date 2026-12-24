@@ -40,7 +40,5 @@
     <CarouselPrevious />
     <CarouselNext />
   </Carousel>
-  <div class="py-2 text-center text-sm text-muted-foreground">
-    Slide {current} of {count}
-  </div>
+  <div class="py-2 text-center text-sm text-muted-foreground">Slide {current} of {count}</div>
 </div>

@@ -13,9 +13,7 @@
 </script>
 
 <div class="flex flex-col items-start gap-2">
-  <label class="font-medium text-base/4.5 text-foreground sm:text-sm/4" for={id}>
-    Start date
-  </label>
+  <label class="font-medium text-base/4.5 text-foreground sm:text-sm/4" for={id}>Start date</label>
   <Popover>
     <PopoverTrigger {id} class={cn(buttonVariants({ variant: 'outline' }), 'w-full justify-start')}>
       <CalendarIcon aria-hidden="true" />

@@ -39,7 +39,7 @@
   {#if renderOverlay}
     <DragOverlay>
       {#snippet children(source)}
-        {@const activeItem = items.find((item) => item.id === source.id)}
+        {const activeItem = $derived(items.find((item) => item.id === source.id))}
         {#if activeItem}
           {@render renderOverlay(activeItem)}
         {/if}

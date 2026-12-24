@@ -34,10 +34,12 @@
 <SidebarGroup>
   <SidebarMenu class="gap-0.5">
     {#each items as item (item.title)}
-      {@const subItems = item.items ?? []}
+      {const subItems = $derived(item.items ?? [])}
       <SidebarMenuItem>
         {#if subItems.length > 0}
-          {@const isActive = subItems.some((subItem) => router.path.startsWith(subItem.url))}
+          {const isActive = $derived(
+            subItems.some((subItem) => router.path.startsWith(subItem.url))
+          )}
           <!-- Menu version for collapsed sidebar (md-lg breakpoint) -->
           <Menu>
             <div class="hidden md:max-lg:block">

@@ -138,7 +138,7 @@
       {#each headerGroups as headerGroup (headerGroup.id)}
         <TableRow>
           {#each headerGroup.headers as header (header.id)}
-            {@const sorted = header.column.getIsSorted()}
+            {const sorted = $derived(header.column.getIsSorted())}
             <TableHead
               aria-sort={sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none'}
               class="relative z-1 select-none bg-[color-mix(in_srgb,var(--color-black)_3%,var(--background))] before:pointer-events-none before:absolute before:inset-y-0 before:z-1 not-data-pinned:before:hidden before:w-4 before:from-[color-mix(in_srgb,var(--color-black)_3%,var(--background))] before:to-transparent data-[pinned=start]:before:start-full data-[pinned=end]:before:end-full in-data-overflow-x-end:data-[pinned=end]:before:bg-linear-to-l last:*:data-[slot=column-resize-handle]:opacity-0 data-[pinned=start]:max-md:before:hidden data-[pinned=start]:md:sticky data-[pinned=start]:md:start-(--pinned-start-offset) in-data-overflow-x-start:data-[pinned=start]:md:before:bg-linear-to-r dark:bg-[color-mix(in_srgb,var(--color-white)_4.6%,var(--background))] dark:before:from-[color-mix(in_srgb,var(--color-white)_4.6%,var(--background))]"
@@ -204,7 +204,7 @@
     >
       {#if rows.length}
         {#each rows as row (row.id)}
-          {@const member = row.original}
+          {const member = $derived(row.original)}
           <TableRow
             data-state={row.getIsSelected() ? 'selected' : undefined}
             onclick={(event) => {

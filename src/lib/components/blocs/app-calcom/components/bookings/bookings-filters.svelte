@@ -204,7 +204,7 @@
       <div class="flex flex-wrap items-start justify-between gap-2 overflow-x-auto p-2">
         <div class="flex flex-wrap gap-2">
           {#each activeFilters as filter (filter.f)}
-            {@const field = filterCategories.find((c) => c.id === filter.f)}
+            {const field = $derived(filterCategories.find((c) => c.id === filter.f))}
             {#if field?.kind === 'text'}
               <FilterChipText
                 autoOpen={newlyAddedFilter === filter.f}

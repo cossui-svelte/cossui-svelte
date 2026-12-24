@@ -21,7 +21,7 @@
 
 <div class="flex flex-col gap-3 py-1">
   {#each grants as grant (grant.id)}
-    {@const checkboxId = `${baseId}-${grant.id}`}
+    {const checkboxId = $derived(`${baseId}-${grant.id}`)}
     <div class="flex items-start gap-2">
       <Checkbox
         checked={grantIds.includes(grant.id)}

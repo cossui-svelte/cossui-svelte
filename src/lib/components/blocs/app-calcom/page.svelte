@@ -35,7 +35,7 @@
     {#key match.route?.pattern ?? router.path}
       {#if match.route?.load}
         {#await match.route.load() then module}
-          {@const Page = module.default}
+          {const Page = $derived(module.default)}
           <Page params={match.params} />
         {/await}
       {:else if !match.route}

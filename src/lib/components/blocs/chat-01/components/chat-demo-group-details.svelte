@@ -132,7 +132,7 @@
             <ChatDemoMemberAvatar member={entry.id as MemberId} />
           {/snippet}
           {#snippet badges(entry)}
-            {@const member = entry.id as MemberId}
+            {const member = $derived(entry.id as MemberId)}
             {#if member === 'you'}<Badge variant="secondary">You</Badge>{/if}
             {#if CHAT_MEMBERS[member].role === 'host'}<Badge variant="default">Host</Badge>{/if}
             {#if CHAT_MEMBERS[member].role === 'co-host'}
@@ -143,7 +143,7 @@
             {/if}
           {/snippet}
           {#snippet action(entry)}
-            {@const member = entry.id as MemberId}
+            {const member = $derived(entry.id as MemberId)}
             {#if CHAT_MEMBERS[member].role === 'guest'}
               <Menu>
                 <MenuTrigger

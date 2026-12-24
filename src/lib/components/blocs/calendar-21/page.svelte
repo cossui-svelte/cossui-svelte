@@ -17,7 +17,7 @@
   captionLayout="dropdown"
 >
   {#snippet day({ day, outsideMonth })}
-    {@const dayIsWeekend = isWeekend(day, 'en-US')}
+    {const dayIsWeekend = $derived(isWeekend(day, 'en-US'))}
     <RangeDay class="flex flex-col items-center">
       {day.day}
       {#if !outsideMonth}

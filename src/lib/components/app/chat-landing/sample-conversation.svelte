@@ -80,10 +80,10 @@
   {:else}
     <div class="flex flex-col pt-4">
       {#each messages as message, index (message.id)}
-        {@const previous = messages[index - 1]}
-        {@const grouped = previous?.author === message.author}
-        {@const groupEnd = messages[index + 1]?.author !== message.author}
-        {@const own = message.author === 'you'}
+        {const previous = $derived(messages[index - 1])}
+        {const grouped = $derived(previous?.author === message.author)}
+        {const groupEnd = $derived(messages[index + 1]?.author !== message.author)}
+        {const own = $derived(message.author === 'you')}
         {#snippet messageFooter()}
           <time>10:42</time>
           {#if own}

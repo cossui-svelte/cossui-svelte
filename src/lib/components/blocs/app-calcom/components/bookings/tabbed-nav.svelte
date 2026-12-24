@@ -65,8 +65,8 @@
   data-slot={dataSlot}
 >
   {#each tabs as tab (tab.url)}
-    {@const isActive = isTabActive(tab)}
-    {@const isIconOnly = !!tab.icon}
+    {const isActive = $derived(isTabActive(tab))}
+    {const isIconOnly = $derived(!!tab.icon)}
     <a
       aria-current={isActive ? 'page' : undefined}
       aria-label={isIconOnly ? tab.title : undefined}

@@ -121,7 +121,12 @@
           )}
           <ChatStatesSection />
           <div class="mt-8 flex flex-wrap justify-center gap-2" aria-label="Explore drawer states">
-            {#each CHAT_SCENARIOS.filter(({ value }) => value !== 'conversation') as { value, label } (value)}
+            {#each
+              CHAT_SCENARIOS.filter(({ value }) => value !== 'conversation') as {
+                value,
+                label
+              } (value)
+            }
               <DrawerTrigger
                 class={buttonVariants({ variant: 'outline', size: 'xs' })}
                 onclick={() => select(value)}

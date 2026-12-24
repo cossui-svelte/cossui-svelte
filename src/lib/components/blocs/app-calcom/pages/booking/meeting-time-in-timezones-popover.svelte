@@ -26,9 +26,7 @@
         {#each timezoneEntries as entry (entry.timeZone)}
           <div class="not-first:mt-2">
             <div class="inline-flex items-baseline gap-2">
-              <span>
-                {entry.startTime} - {entry.endTime}
-              </span>
+              <span>{entry.startTime} - {entry.endTime}</span>
               {#if entry.dayOffset !== 0}
                 <span
                   class="inline-flex size-5 items-center justify-center rounded-full bg-muted text-[10px]"

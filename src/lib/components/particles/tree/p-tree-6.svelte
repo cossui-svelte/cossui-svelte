@@ -86,7 +86,7 @@
                 {/if}
 
                 {#if tree.reactive(() => item.isRenaming())}
-                  {@const { attacher, ...rest } = item.getRenameInputProps()}
+                  {const { attacher, ...rest } = $derived(item.getRenameInputProps())}
                   <input
                     {...attacher}
                     {...rest}

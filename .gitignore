@@ -7,6 +7,7 @@ dist
 stats.html
 .vercel
 .wrangler
+.cloudflare/
 .idea
 .env
 .env.*

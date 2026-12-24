@@ -17,8 +17,8 @@ Package manager is **pnpm** (not npm/yarn) — `packageManager: pnpm@12.14.0`.
 - `pnpm format` — `oxlint --fix` then `oxfmt`, in that order
 - `pnpm lint` — oxlint, then oxvelte (`pnpm lint:svelte`; needs the `oxvelte` binary, see below)
 - `pnpm gen:registry` — regenerate component/particle registries, rebuild static registry JSON, then reformat (see Registry generation below)
-- `pnpm cf:typegen` — regenerate `src/worker-configuration.d.ts` from `wrangler.jsonc`
-- `pnpm migrate` — wrangler typegen + Lucide import transform (one-off maintenance script)
+- `pnpm cf:typegen` — regenerate `src/worker-configuration.d.ts` from `cloudflare.config.ts`
+- `pnpm migrate` — Cloudflare typegen + Lucide import transform (one-off maintenance script)
 - `pnpm skills:install` — install the agent skills pinned in `skills-lock.json` (pinned `skills` CLI; not run on `pnpm install`)
 - Tests: `vitest` is a dependency but there is no `test` script wired up in `package.json`; run `pnpm vitest` / `pnpm vitest run <path>` directly if you add or run tests.
 
@@ -71,11 +71,11 @@ SvelteKit routes under `src/routes/`: `docs/[...slug]` (component docs), `partic
 
 ### Deployment
 
-Cloudflare Workers via `@sveltejs/adapter-cloudflare` + `wrangler.jsonc`. `nodejs_compat` and `nodejs_als` are enabled; `/api/*`, `/_app/env.js` and `/_app/env.script.js` are routed to the worker first. Don't set `not_found_handling: single-page-application` — the adapter would overwrite the prerendered `index.html` with a fallback shell (`adapter_fallback_overwrites` warning).
+Cloudflare Workers via `@sveltejs/adapter-cloudflare` 10 + `cloudflare.config.ts`. `nodejs_compat` and `nodejs_als` are enabled; `/api/*`, `/_app/env.js` and `/_app/env.script.js` are routed to the worker first. Don't set `assets.notFoundHandling: 'single-page-application'` — the adapter would overwrite the prerendered `index.html` with a fallback shell (`adapter_fallback_overwrites` warning).
 
 **The production site is `https://cossui-svelte.com`** (the Worker also answers on `cossui-svelte.orefalo.workers.dev`, which is not the public address). Use the real domain for live checks, and allow `cossui-svelte.com/*` and `localhost:*` on the Google Maps key.
 
-**Production deploys are automatic.** Cloudflare Workers Builds (Git integration, set up in the dashboard) builds and deploys the `cossui-svelte` Worker when the `production` branch is pushed. Build command: `pnpm run build`. Deploy command: `npx wrangler deploy`. There is no GitHub Actions workflow. To ship: merge to `main`, then fast-forward `production` with `git push origin main:production` (never force-push it). Local deploys are blocked: `scripts/guardDeploy.mjs` (the `build.command` in `wrangler.jsonc`) fails `wrangler deploy` and `wrangler versions upload` outside Workers Builds. In an emergency, `WORKERS_CI=1 pnpm exec wrangler deploy` overrides it after `pnpm build`. `GOOGLE_MAPS_API_KEY` is a Worker secret set in the Cloudflare dashboard, not in `wrangler.jsonc`. The site serves it at runtime from `/_app/env.js`. After a deploy, check that `/_app/env.js` still returns the key.
+**Production deploys are automatic.** Cloudflare Workers Builds (Git integration, set up in the dashboard) builds and deploys the `cossui-svelte` Worker when the `production` branch is pushed. Build command: `pnpm run build`. Deploy command: `npx cf deploy --prebuilt`. There is no GitHub Actions workflow. To ship: merge to `main`, then fast-forward `production` with `git push origin main:production` (never force-push it). Local deploys are blocked in `cloudflare.config.ts`: `cf build` and `cf deploy` fail outside Workers Builds, and a local `pnpm build` names the Worker `cossui-svelte-local`, so `cf deploy --prebuilt` cannot replace production. In an emergency, `WORKERS_CI=1 pnpm exec cf deploy` overrides it. `GOOGLE_MAPS_API_KEY` is a Worker secret set in the Cloudflare dashboard, not in `cloudflare.config.ts`. The site serves it at runtime from `/_app/env.js`. After a deploy, check that `/_app/env.js` still returns the key.
 
 ## Known open issues
 

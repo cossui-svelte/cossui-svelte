@@ -438,7 +438,7 @@ export class CropperState {
   }
 
   /** Svelte action: attach to the element that hosts pointer/wheel/gesture handling. */
-  container: Action<HTMLDivElement> = (node) => {
+  container: Action<HTMLDivElement, void> = (node) => {
     this.#containerEl = node;
     this.#resizeObserver = new ResizeObserver((entries) => {
       for (const entry of entries) {

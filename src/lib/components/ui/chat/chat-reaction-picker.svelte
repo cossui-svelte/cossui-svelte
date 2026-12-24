@@ -44,8 +44,10 @@
   <Tooltip bind:open={tip.open}>
     <PopoverTrigger
       bind:ref={trigger}
-      class={buttonVariants({ size: 'icon-xs', variant: 'ghost' }) +
-        ' pointer-coarse:size-8 rounded-full before:rounded-full'}
+      class={
+        buttonVariants({ size: 'icon-xs', variant: 'ghost' }) +
+        ' pointer-coarse:size-8 rounded-full before:rounded-full'
+      }
       aria-label={triggerLabel}
       onmousedown={(event: MouseEvent) => {
         if (event.button === 0) event.preventDefault();

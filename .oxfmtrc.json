@@ -54,7 +54,6 @@
     "src/worker-configuration.d.ts",
     "jsrepo.config.ts",
     "mdsvex.config.js",
-    "wrangler.jsonc",
     "skills-lock.json"
   ]
 }

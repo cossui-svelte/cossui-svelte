@@ -161,9 +161,11 @@
 <TooltipProvider delay={0}>
   <div class="divide-y">
     {#each days as day (day)}
-      {@const ranges = availability[day]}
-      {@const lastRange = ranges[ranges.length - 1]}
-      {@const addDisabled = lastRange ? timeIndex(lastRange.end) >= timeOptions.length - 2 : false}
+      {const ranges = $derived(availability[day])}
+      {const lastRange = $derived(ranges[ranges.length - 1])}
+      {const addDisabled = $derived(
+        lastRange ? timeIndex(lastRange.end) >= timeOptions.length - 2 : false
+      )}
       <div
         class="flex flex-col gap-4 py-3 first:pt-0 last:pb-0 md:flex-row md:flex-wrap md:items-start"
       >

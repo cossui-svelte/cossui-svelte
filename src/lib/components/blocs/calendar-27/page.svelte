@@ -137,7 +137,8 @@
                 month: 'short',
                 day: 'numeric',
                 year: 'numeric'
-              })}
+              })
+            }
           />
         {/snippet}
       </BarChart>

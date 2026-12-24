@@ -156,7 +156,7 @@
       Total Visitors
     </CardTitle>
     <CardDescription>
-      <span class="hidden @[540px]/card:block"> Total for the last 3 months </span>
+      <span class="hidden @[540px]/card:block">Total for the last 3 months</span>
       <span class="@[540px]/card:hidden">Last 3 months</span>
     </CardDescription>
     <CardAction>

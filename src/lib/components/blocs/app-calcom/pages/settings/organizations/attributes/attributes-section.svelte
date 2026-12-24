@@ -119,8 +119,8 @@
     <Card class="rounded-b-none!">
       <CardPanel class="p-0">
         {#each visibleAttributes as attribute (attribute.id)}
-          {@const editHref = href(
-            `/settings/organizations/attributes/${encodeURIComponent(attribute.id)}/edit`
+          {const editHref = $derived(
+            href(`/settings/organizations/attributes/${encodeURIComponent(attribute.id)}/edit`)
           )}
           <ListItem>
             <ListItemContent>
@@ -183,7 +183,8 @@
                   <MenuCheckboxItem
                     checked={enabledById[attribute.id] ?? true}
                     onCheckedChange={(checked: boolean) =>
-                      handleEnabledChange(attribute.id, checked)}
+                      handleEnabledChange(attribute.id, checked)
+                    }
                     variant="switch"
                   >
                     Enabled

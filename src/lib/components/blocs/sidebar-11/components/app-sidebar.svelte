@@ -97,7 +97,7 @@
 </Sidebar>
 
 {#snippet Tree({ item }: { item: TreeItem })}
-  {@const [name, ...items] = Array.isArray(item) ? item : [item]}
+  {const [name, ...items] = $derived(Array.isArray(item) ? item : [item])}
   {#if !items.length}
     <SidebarMenuButton
       isActive={name === 'button.svelte'}

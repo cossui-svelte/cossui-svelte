@@ -62,8 +62,10 @@
       />
     {/snippet}
     {#snippet arc({ props, index })}
-      {@const isActive = index === activeIndex}
-      {@const arcProps = isActive ? { ...props, outerRadius: 60, innerRadius: 105 } : props}
+      {const isActive = $derived(index === activeIndex)}
+      {const arcProps = $derived(
+        isActive ? { ...props, outerRadius: 60, innerRadius: 105 } : props
+      )}
 
       {#if isActive}
         <g>

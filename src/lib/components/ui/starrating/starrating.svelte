@@ -155,8 +155,8 @@
   {...restProps}
 >
   {#each Array.from({ length: max }) as _, i (i)}
-    {@const index = i + 1}
-    {@const percent = fillPercent(index)}
+    {const index = $derived(i + 1)}
+    {const percent = $derived(fillPercent(index))}
     <span
       aria-hidden="true"
       class={cn('relative inline-flex', interactive && 'cursor-pointer')}

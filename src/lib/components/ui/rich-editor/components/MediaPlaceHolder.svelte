@@ -65,8 +65,8 @@
 </script>
 
 <NodeViewWrapper class="my-2 w-full!">
-  {@const Icon = mediaTypeData?.icon}
-  {@const text = mediaTypeData?.text}
+  {const Icon = $derived(mediaTypeData?.icon)}
+  {const text = $derived(mediaTypeData?.text)}
   <Popover bind:open>
     <PopoverTrigger
       as="div"

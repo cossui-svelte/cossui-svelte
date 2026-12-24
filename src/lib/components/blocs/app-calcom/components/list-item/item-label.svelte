@@ -19,6 +19,6 @@
     )}
     data-slot="item-label-color"
     style="--label-color-dark: {colorDark || 'transparent'}; --label-color-light: {colorLight ||
-      'transparent'};"
+    'transparent'};"
   ></div>
 {/if}

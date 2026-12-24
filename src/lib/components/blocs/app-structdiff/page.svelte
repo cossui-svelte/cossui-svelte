@@ -100,7 +100,8 @@
         <Button onclick={() => format(side)} size="xs" variant="outline">Format</Button>
         <Button
           onclick={(e: MouseEvent) =>
-            (e.currentTarget as HTMLElement).parentElement?.querySelector('input')?.click()}
+            (e.currentTarget as HTMLElement).parentElement?.querySelector('input')?.click()
+          }
           size="xs"
           variant="outline"
         >
@@ -175,7 +176,12 @@
 
     {#if result}
       <div class="grid gap-4 md:grid-cols-2">
-        {#each [{ title: 'Original (A)', nodes: result.a, side: 'A' }, { title: 'New (B)', nodes: result.b, side: 'B' }] as panel (panel.side)}
+        {#each
+          [
+            { title: 'Original (A)', nodes: result.a, side: 'A' },
+            { title: 'New (B)', nodes: result.b, side: 'B' }
+          ] as panel (panel.side)
+        }
           <Card>
             <CardPanel class="p-3!">
               <h2
@@ -189,11 +195,11 @@
                   class="max-h-140 overflow-auto font-mono text-xs"
                   onscroll={() => syncScroll(panelA, panelB)}
                 >
-                  {#each panel.nodes as node, i (i)}<TreeNode {node} />{:else}<em
-                      class="text-muted-foreground"
-                    >
-                      empty
-                    </em>{/each}
+                  {#each panel.nodes as node, i (i)}
+                    <TreeNode {node} />
+                  {:else}
+                    <em class="text-muted-foreground">empty</em>
+                  {/each}
                 </div>
               {:else}
                 <div
@@ -201,11 +207,11 @@
                   class="max-h-140 overflow-auto font-mono text-xs"
                   onscroll={() => syncScroll(panelB, panelA)}
                 >
-                  {#each panel.nodes as node, i (i)}<TreeNode {node} />{:else}<em
-                      class="text-muted-foreground"
-                    >
-                      empty
-                    </em>{/each}
+                  {#each panel.nodes as node, i (i)}
+                    <TreeNode {node} />
+                  {:else}
+                    <em class="text-muted-foreground">empty</em>
+                  {/each}
                 </div>
               {/if}
             </CardPanel>

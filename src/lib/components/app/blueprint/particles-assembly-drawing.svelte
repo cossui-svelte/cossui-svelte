@@ -274,7 +274,11 @@
           [end - 0.1, 0.38],
           [end, 0]
         ])}
-        {#each edges.filter((edge) => jointNeighbor(assembly.axis, part, edge) === undefined) as edge (edge)}
+        {#each
+          edges.filter(
+            (edge) => jointNeighbor(assembly.axis, part, edge) === undefined
+          ) as edge (edge)
+        }
           <path d={final[edge]} />
         {/each}
         {#each corners as corner (corner)}
@@ -329,7 +333,12 @@
   <!-- Each field is fixed; all guides stop outside the assembled content. -->
   <g data-construction="assembly-grid" opacity="0.08" stroke-width="1" stroke-opacity="0.6">
     <path d={`M${left} ${top}H${right}V${bottom}H${left}Z`} />
-    {#each Array.from({ length: Math.floor(frame.width / assembly.unit) + 1 }, (_, i) => frame.x + i * assembly.unit) as x (x)}
+    {#each
+      Array.from(
+        { length: Math.floor(frame.width / assembly.unit) + 1 },
+        (_, i) => frame.x + i * assembly.unit
+      ) as x (x)
+    }
       <path d={`M${x} ${top - 8}V${top + 8} M${x} ${bottom - 8}V${bottom + 8}`} />
     {/each}
     <path

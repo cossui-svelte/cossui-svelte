@@ -193,9 +193,9 @@
                     <Combobox
                       disabled={optionPickItems.length === 0}
                       items={optionPickItems}
-                      value={row.selectedOptionId === null
-                        ? undefined
-                        : String(row.selectedOptionId)}
+                      value={
+                        row.selectedOptionId === null ? undefined : String(row.selectedOptionId)
+                      }
                       onValueChange={(item: string | null) => {
                         groupOptions = groupOptions.map((r) =>
                           r.id === row.id

@@ -196,9 +196,13 @@
           <ChevronDownIcon />
         </MenuTrigger>
         <MenuPopup align="end" class="w-56">
-          {#each table
-            .getAllColumns()
-            .filter((col) => typeof col.accessorFn !== 'undefined' && col.getCanHide()) as column (column.id)}
+          {#each
+            table
+              .getAllColumns()
+              .filter(
+                (col) => typeof col.accessorFn !== 'undefined' && col.getCanHide()
+              ) as column (column.id)
+          }
             <MenuCheckboxItem
               class="capitalize"
               checked={column.getIsVisible()}
@@ -336,10 +340,12 @@
 </Tabs>
 
 {#snippet DraggableRow({ row }: { row: Row<DashboardTableFeatures, Schema> })}
-  {@const { ref, isDragging, handleRef } = useSortable({
-    id: row.original.id,
-    index: () => row.index
-  })}
+  {const { ref, isDragging, handleRef } = $derived(
+    useSortable({
+      id: row.original.id,
+      index: () => row.index
+    })
+  )}
 
   <TableRow
     data-state={row.getIsSelected() && 'selected'}

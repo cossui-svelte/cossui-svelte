@@ -91,7 +91,7 @@
     <Combobox bind:value={eventTriggers} items={eventTriggerItems} multiple>
       <ComboboxChips>
         {#each eventTriggers as v (v)}
-          {@const label = eventTriggerItems.find((i) => i.value === v)?.label ?? v}
+          {const label = $derived(eventTriggerItems.find((i) => i.value === v)?.label ?? v)}
           <ComboboxChip aria-label={label}>{label}</ComboboxChip>
         {/each}
         <ComboboxChipsInput

@@ -146,9 +146,14 @@
 </script>
 
 {#snippet fileIcon(file: FileWithPreview)}
-  {@const fileType = file.file.type}
-  {@const fileName = file.file.name}
-  {#if fileType.includes('zip') || fileType.includes('archive') || fileName.endsWith('.zip') || fileName.endsWith('.rar')}
+  {const fileType = $derived(file.file.type)}
+  {const fileName = $derived(file.file.name)}
+  {#if
+    fileType.includes('zip') ||
+    fileType.includes('archive') ||
+    fileName.endsWith('.zip') ||
+    fileName.endsWith('.rar')
+  }
     <FileArchive class="size-5 opacity-60" />
   {:else if fileType.includes('audio/')}
     <Headphones class="size-5 opacity-60" />
@@ -156,7 +161,13 @@
     <FileSpreadsheet class="size-5 opacity-60" />
   {:else if fileType.startsWith('image/')}
     <Image class="size-5 opacity-60" />
-  {:else if fileType.includes('pdf') || fileName.endsWith('.pdf') || fileType.includes('word') || fileName.endsWith('.doc') || fileName.endsWith('.docx')}
+  {:else if
+    fileType.includes('pdf') ||
+    fileName.endsWith('.pdf') ||
+    fileType.includes('word') ||
+    fileName.endsWith('.doc') ||
+    fileName.endsWith('.docx')
+  }
     <FileText class="size-5 opacity-60" />
   {:else if fileType.includes('video/')}
     <Video class="size-5 opacity-60" />
@@ -207,8 +218,8 @@
 
         <div class="w-full space-y-2">
           {#each fileUpload.files as file (file.id)}
-            {@const fileProgress = uploadProgress.find((p) => p.fileId === file.id)}
-            {@const isUploading = fileProgress && !fileProgress.completed}
+            {const fileProgress = $derived(uploadProgress.find((p) => p.fileId === file.id))}
+            {const isUploading = $derived(fileProgress && !fileProgress.completed)}
             <div
               class="flex flex-col gap-1 rounded-lg border bg-background p-2 pe-3 transition-opacity duration-300"
               data-uploading={isUploading || undefined}

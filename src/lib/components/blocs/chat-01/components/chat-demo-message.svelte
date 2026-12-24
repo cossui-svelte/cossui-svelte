@@ -96,8 +96,8 @@
 {#snippet reactionsSnippet()}
   {#if message.reactions.length > 0 && !message.deletedReason}
     {#each message.reactions as reaction (reaction.emoji)}
-      {@const selected = reaction.members.includes('you')}
-      {@const count = reaction.members.length}
+      {const selected = $derived(reaction.members.includes('you'))}
+      {const count = $derived(reaction.members.length)}
       <ChatReactionChip
         animateEntrance={!initialReactions.has(reaction.emoji)}
         emoji={reaction.emoji}

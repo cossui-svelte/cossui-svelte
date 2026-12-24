@@ -16,7 +16,7 @@
   <CardHeader>
     <CardTitle>Login to your account</CardTitle>
     <CardAction>
-      <a class="text-muted-foreground text-sm leading-4.5 hover:underline" href="#"> Sign up </a>
+      <a class="text-muted-foreground text-sm leading-4.5 hover:underline" href="#">Sign up</a>
     </CardAction>
   </CardHeader>
   <CardPanel>

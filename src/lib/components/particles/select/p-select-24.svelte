@@ -29,7 +29,9 @@
 {#snippet swatches(colors: string[])}
   <span aria-hidden="true" class="flex shrink-0 -space-x-1">
     {#each colors as color (color)}
-      <span class="size-4 rounded-full ring-1 ring-background" style:background-color={color}
+      <span
+        class="size-4 rounded-full ring-1 ring-background"
+        style:background-color={color}
       ></span>
     {/each}
   </span>

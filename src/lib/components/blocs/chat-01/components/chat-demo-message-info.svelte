@@ -115,7 +115,7 @@
                 <ChatDemoMemberAvatar member={entry.id as MemberId} />
               {/snippet}
               {#snippet action(entry)}
-                {@const receipt = groups[key].find((item) => item.member === entry.id)}
+                {const receipt = $derived(groups[key].find((item) => item.member === entry.id))}
                 <span class="text-muted-foreground text-xs tabular-nums">
                   {receipt?.readAt ?? receipt?.deliveredAt ?? 'Pending'}
                 </span>

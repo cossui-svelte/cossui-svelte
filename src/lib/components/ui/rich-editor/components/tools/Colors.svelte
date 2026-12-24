@@ -45,10 +45,11 @@
     <MenuGroup>
       <MenuGroupLabel>Text Colors</MenuGroupLabel>
       {#each quickcolors as color (color.label)}
-        {@const isActive =
+        {const isActive = $derived(
           color.value === ''
             ? !$editorState.currentColor
-            : $editorState.currentColor === color.value}
+            : $editorState.currentColor === color.value
+        )}
         <MenuItem
           title={color.label}
           class="flex cursor-pointer items-center justify-between"
@@ -79,10 +80,11 @@
     <MenuGroup>
       <MenuGroupLabel>Background Colors</MenuGroupLabel>
       {#each quickcolors as color (color.label)}
-        {@const isActive =
+        {const isActive = $derived(
           color.value === ''
             ? !$editorState.currentHighlight
-            : $editorState.currentHighlight === `${color.value}50`}
+            : $editorState.currentHighlight === `${color.value}50`
+        )}
         <MenuItem
           title={color.label}
           class="flex cursor-pointer items-center justify-between"

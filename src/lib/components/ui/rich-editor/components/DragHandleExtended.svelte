@@ -174,7 +174,7 @@
               <MenuGroup>
                 <MenuGroupLabel class="capitalize">{key}</MenuGroupLabel>
                 {#each turnIntoCommands as command (command)}
-                  {@const Icon = command.icon}
+                  {const Icon = $derived(command.icon)}
                   <MenuItem
                     onclick={() => {
                       if (currentNode && currentNodePos >= 0)
@@ -254,7 +254,7 @@
           <MenuGroup>
             <MenuGroupLabel>Alignments</MenuGroupLabel>
             {#each alignments as alignment (alignment)}
-              {@const Icon = alignment.icon}
+              {const Icon = $derived(alignment.icon)}
               <MenuItem
                 onclick={() => {
                   if (currentNode && currentNodePos >= 0)

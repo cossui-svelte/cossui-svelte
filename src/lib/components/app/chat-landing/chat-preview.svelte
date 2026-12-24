@@ -318,7 +318,8 @@
             toastManager.add({
               title: 'Voice call preview',
               description: 'Calls aren’t connected in this demo.'
-            })}
+            })
+          }
         >
           <PhoneIcon aria-hidden="true" />
         </TooltipTrigger>
@@ -355,16 +356,16 @@
     {/snippet}
     <div class="flex flex-col pt-4">
       {#each messages as item, index (item.id)}
-        {@const own = item.author === 'you'}
-        {@const previous = messages[index - 1]}
-        {@const grouped = previous?.author === item.author}
-        {@const groupEnd = messages[index + 1]?.author !== item.author}
-        {@const name = CHAT_MEMBERS[item.author].name}
-        {@const status = item.delivery as Status | undefined}
+        {const own = $derived(item.author === 'you')}
+        {const previous = $derived(messages[index - 1])}
+        {const grouped = $derived(previous?.author === item.author)}
+        {const groupEnd = $derived(messages[index + 1]?.author !== item.author)}
+        {const name = $derived(CHAT_MEMBERS[item.author].name)}
+        {const status = $derived(item.delivery as Status | undefined)}
         {#snippet reactions()}
           {#each item.reactions as reaction (reaction.emoji)}
-            {@const selected = reaction.members.includes('you')}
-            {@const count = reaction.members.length}
+            {const selected = $derived(reaction.members.includes('you'))}
+            {const count = $derived(reaction.members.length)}
             <ChatReactionChip
               animateEntrance={!initialReactions.get(item.id)?.has(reaction.emoji)}
               emoji={reaction.emoji}
@@ -464,9 +465,9 @@
     bind:inputRef
     mentionMembers={members}
     placeholder={direct ? 'Message Maya…' : 'Message the group…'}
-    replyAuthor={replyTo !== null && replyMessage
-      ? CHAT_MEMBERS[replyMessage.author].name
-      : undefined}
+    replyAuthor={
+      replyTo !== null && replyMessage ? CHAT_MEMBERS[replyMessage.author].name : undefined
+    }
     notice=""
     onSend={() => {
       const text = getComposerText(draft).trim();

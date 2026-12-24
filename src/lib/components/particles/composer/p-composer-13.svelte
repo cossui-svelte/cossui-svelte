@@ -272,7 +272,8 @@
   class="w-full max-w-xl"
   bind:value
   getSuggestionsAnnouncement={(count) =>
-    `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate. Hold Shift while pressing Enter to mention several.`}
+    `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate. Hold Shift while pressing Enter to mention several.`
+  }
   onQueryChange={(query) => {
     if (!query) keptOpen = false;
     queryText = query?.text ?? '';
@@ -302,14 +303,14 @@
     <ComposerList bind:ref={listElement}>
       {#snippet fallback()}
         {#each visibleSections as section (section.kind)}
-          {@const labelId = `${sectionId}-${section.kind}`}
+          {const labelId = $derived(`${sectionId}-${section.kind}`)}
           <div aria-labelledby={labelId} class="[[role=group]+&]:mt-1.5" role="group">
             <div class="px-2 py-1.5 font-medium text-muted-foreground text-xs" id={labelId}>
               {section.label}
             </div>
             {#each section.items as item (item.id)}
-              {@const tag = tags.find((entry) => entry.id === item.id)}
-              {@const personTags = item.kind === 'contact' ? tagsOf(item.label) : []}
+              {const tag = $derived(tags.find((entry) => entry.id === item.id))}
+              {const personTags = $derived(item.kind === 'contact' ? tagsOf(item.label) : [])}
               <ComposerItem
                 data-id={item.id}
                 onclick={(event) => {

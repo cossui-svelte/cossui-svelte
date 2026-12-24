@@ -80,8 +80,8 @@
   />
   {#if !apiKey}
     <p class="text-xs text-destructive-foreground" role="alert">
-      Google Maps API key is missing. Set <code>GOOGLE_MAPS_API_KEY</code> in your environment to see
-      the map.
+      Google Maps API key is missing. Set <code>GOOGLE_MAPS_API_KEY</code> in your environment to
+      see the map.
     </p>
   {:else}
     <div

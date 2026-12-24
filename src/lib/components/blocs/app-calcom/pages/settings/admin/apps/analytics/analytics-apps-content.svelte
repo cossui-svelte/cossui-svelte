@@ -110,7 +110,7 @@
 </script>
 
 {#snippet categoryButton(category: (typeof APP_CATEGORIES)[number])}
-  {@const Icon = category.icon}
+  {const Icon = $derived(category.icon)}
   <Button
     class="justify-start"
     data-pressed={isCategoryActive(category) ? true : undefined}

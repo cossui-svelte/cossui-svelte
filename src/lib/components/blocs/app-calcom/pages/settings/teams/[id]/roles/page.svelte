@@ -110,7 +110,9 @@
         <ListItem>
           <ListItemContent>
             <ListItemHeader class="flex-row items-center gap-3">
-              <span aria-hidden="true" class={`size-2.5 shrink-0 rounded-full ${role.dotClass}`}
+              <span
+                aria-hidden="true"
+                class={`size-2.5 shrink-0 rounded-full ${role.dotClass}`}
               ></span>
               <ListItemTitle>{role.title}</ListItemTitle>
             </ListItemHeader>
@@ -139,7 +141,8 @@
                   <Collapsible
                     open={rowExpanded[row.id] ?? false}
                     onOpenChange={(open: boolean) =>
-                      (rowExpanded = { ...rowExpanded, [row.id]: open })}
+                      (rowExpanded = { ...rowExpanded, [row.id]: open })
+                    }
                   >
                     <div class="flex w-full flex-col">
                       <div
@@ -193,7 +196,8 @@
                             disabled={levels[row.id] !== 'custom'}
                             grantIds={grantSelection[row.id] ?? []}
                             onGrantChange={(grantId, checked) =>
-                              handleGrantToggle(row.id, grantId, checked)}
+                              handleGrantToggle(row.id, grantId, checked)
+                            }
                             rowId={row.id}
                           />
                         </div>
