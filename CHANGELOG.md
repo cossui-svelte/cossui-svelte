@@ -2,6 +2,38 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.8.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.7.2...v1.8.0) (2026-12-24)
+
+### ⚠ BREAKING CHANGES
+
+* **deploy:** move to adapter-cloudflare 10 and cloudflare.config.ts
+
+### build
+
+* **deploy:** move to adapter-cloudflare 10 and cloudflare.config.ts ([a9c11f8](https://github.com/cossui-svelte/cossui-svelte/commit/a9c11f8ef89bf861231f228a0ca1fba71a4a6866))
+
+### ✨ Features
+
+* **particles:** add date card with a week strip ([5895944](https://github.com/cossui-svelte/cossui-svelte/commit/5895944346ec1c23d96088c9f51fc99e2a17c03b))
+* **particles:** add date picker with natural-language input ([465ece1](https://github.com/cossui-svelte/cossui-svelte/commit/465ece18ca5c9adb4210bfde159eafe022e84a01))
+
+### 🐛 Bug Fixes
+
+* **calendar:** keep focus when arrow keys move between days ([42bfd8c](https://github.com/cossui-svelte/cossui-svelte/commit/42bfd8c86b77f627bf5eb5e1f653b8ab35f64ee2))
+* **particles:** tag date picker 10 like the other date pickers ([051067c](https://github.com/cossui-svelte/cossui-svelte/commit/051067cb8052d8d6c46cd92f9a814ebec39dd95b))
+
+### ♻️ Code Refactoring
+
+* replace syntax that Svelte 5.63 deprecates ([8a66ebe](https://github.com/cossui-svelte/cossui-svelte/commit/8a66ebe17001a64e82a9760d02fbfb202d6229aa))
+
+### 🚚 Chores
+
+* **deploy:** block local deploys ([0e8c1d0](https://github.com/cossui-svelte/cossui-svelte/commit/0e8c1d0a3508c8b2a718fa270f0ec8aa5414b351))
+* **deps:** update dependencies ([efe829e](https://github.com/cossui-svelte/cossui-svelte/commit/efe829e1ba1a343ff3808851a11e26999057e395))
+* **deps:** update mdsvex to 1.2 and inject docs imports on load ([0a9c7a8](https://github.com/cossui-svelte/cossui-svelte/commit/0a9c7a80a567bb59a789ddf6f45fc5d974550434))
+* **deps:** upgrade TypeScript to 7.1.2 ([f02d93f](https://github.com/cossui-svelte/cossui-svelte/commit/f02d93f3441e7c8337d527e5b991036ee330b20a))
+* **docs:** mark date picker as new ([bcae02b](https://github.com/cossui-svelte/cossui-svelte/commit/bcae02b367447c05046afa24dd18e3a1804e2487))
+
 ## [1.7.2](https://github.com/cossui-svelte/cossui-svelte/compare/v1.7.1...v1.7.2) (2026-12-17)
 
 ### 📝 Documentation
