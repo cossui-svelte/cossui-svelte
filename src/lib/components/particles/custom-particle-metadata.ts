@@ -420,6 +420,16 @@ export const custom_particle_metadata = {
     tags: ['async', 'map', 'autocomplete'],
     isnew: true
   },
+  'p-date-picker-10': {
+    description: 'Type a date in plain English, or pick it in the calendar',
+    tags: ['date-picker', 'calendar', 'popover', 'input', 'form'],
+    isnew: true
+  },
+  'p-date-picker-11': {
+    description: 'Date card with a week strip and plain English input',
+    tags: ['date-picker', 'calendar', 'popover', 'input', 'form'],
+    isnew: true
+  },
   'p-rich-editor-1': {
     description: 'A rich example!',
     meta: {

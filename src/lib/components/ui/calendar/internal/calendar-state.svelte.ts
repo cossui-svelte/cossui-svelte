@@ -798,9 +798,20 @@ export class CalendarMonthSelectState {
   onchange = (event: Event & { currentTarget: HTMLSelectElement }) => {
     if (this.isDisabled) return;
     const month = Number.parseInt(event.currentTarget.value, 10);
-    if (!Number.isNaN(month)) {
-      this.root.opts.placeholder.current = this.root.opts.placeholder.current.set({ month });
-    }
+    if (Number.isNaN(month)) return;
+    const { opts } = this.root;
+    const next = opts.placeholder.current.set({ month });
+    opts.placeholder.current = next;
+    // The month can be in view already, so put it first explicitly.
+    this.root.setMonths(
+      createMonths({
+        dateObj: next,
+        weekStartsOn: opts.weekStartsOn.current,
+        locale: opts.locale.current,
+        fixedWeeks: opts.fixedWeeks.current,
+        numberOfMonths: opts.numberOfMonths.current
+      })
+    );
   };
 
   props = $derived.by(() => ({
