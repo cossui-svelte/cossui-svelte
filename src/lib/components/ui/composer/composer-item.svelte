@@ -45,9 +45,9 @@
   {@attach register}
   type="button"
   data-slot="composer-item"
-  id={id !== undefined && suggestions
-    ? `${suggestions.listId}-${encodeURIComponent(id)}`
-    : undefined}
+  id={
+    id !== undefined && suggestions ? `${suggestions.listId}-${encodeURIComponent(id)}` : undefined
+  }
   role={suggestions ? 'option' : undefined}
   tabindex={suggestions ? -1 : undefined}
   aria-selected={suggestions ? highlighted : undefined}

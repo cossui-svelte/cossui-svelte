@@ -97,9 +97,7 @@
 {/snippet}
 
 {#snippet countBadge(count: number)}
-  <Badge class="tabular-nums" variant="secondary">
-    +{count}
-  </Badge>
+  <Badge class="tabular-nums" variant="secondary">+{count}</Badge>
 {/snippet}
 
 <FilterChipShell label={field.label} {onRemove}>

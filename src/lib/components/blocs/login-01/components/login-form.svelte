@@ -26,7 +26,7 @@
         <Field>
           <div class="flex w-full items-center">
             <FieldLabel>Password</FieldLabel>
-            <a href="##" class="ms-auto inline-block text-sm underline"> Forgot your password? </a>
+            <a href="##" class="ms-auto inline-block text-sm underline">Forgot your password?</a>
           </div>
           <Input type="password" required />
         </Field>

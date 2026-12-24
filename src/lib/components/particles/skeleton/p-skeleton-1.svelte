@@ -66,7 +66,7 @@
             <UsersRoundIcon class="size-3 shrink-0" />
             <span class="truncate">
               {card.user.followers}
-              <span class="max-sm:hidden"> followers</span>
+              <span class="max-sm:hidden">followers</span>
             </span>
           </div>
         </div>

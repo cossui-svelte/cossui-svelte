@@ -71,7 +71,9 @@
               <div class="flex flex-col gap-3">
                 <div class="font-medium text-sm">{group.name}</div>
                 <div class="flex flex-col gap-0.5">
-                  {#each group.children as item (item.type === 'page' ? item.url : String(item.name))}
+                  {#each
+                    group.children as item (item.type === 'page' ? item.url : String(item.name))
+                  }
                     {#if item.type === 'page'}
                       <!-- eslint-disable svelte/no-navigation-without-resolve -- item.url is caller-supplied nav data, already app-relative -->
                       <a

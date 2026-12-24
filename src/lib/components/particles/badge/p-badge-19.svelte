@@ -11,7 +11,5 @@
 >
   <Checkbox class="peer sr-only absolute" checked {id} />
   <CheckIcon aria-hidden="true" class="hidden peer-data-[state=checked]:block" />
-  <label class="cursor-pointer select-none after:absolute after:inset-0" for={id}>
-    Selectable
-  </label>
+  <label class="cursor-pointer select-none after:absolute after:inset-0" for={id}>Selectable</label>
 </Badge>

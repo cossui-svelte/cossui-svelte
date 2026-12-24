@@ -272,7 +272,8 @@
   class="w-full max-w-xl"
   bind:value
   getSuggestionsAnnouncement={(count) =>
-    `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate. Hold Shift while pressing Enter to mention several.`}
+    `${count} suggestion${count === 1 ? '' : 's'} available. Use the up and down arrow keys to navigate. Hold Shift while pressing Enter to mention several.`
+  }
   onQueryChange={(query) => {
     if (!query) keptOpen = false;
     queryText = query?.text ?? '';

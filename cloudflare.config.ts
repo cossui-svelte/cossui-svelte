@@ -6,8 +6,8 @@
 // - `cf build` and `cf deploy` set CLOUDFLARE_CF_AUTH, so they stop here.
 // - `cf deploy --prebuilt` does not read this file. A local `pnpm build` therefore names the
 //   Worker `cossui-svelte-local`, so that its output cannot replace production.
-import process from 'node:process';
 import { defineConfig } from 'cf/config';
+import process from 'node:process';
 
 const isWorkersBuild = process.env.WORKERS_CI === '1';
 

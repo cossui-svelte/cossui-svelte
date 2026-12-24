@@ -45,7 +45,7 @@
       "type": "registry:ui",
       "path": "rich-editor/components/IFrame.svelte",
       "target": "rich-editor/components/IFrame.svelte",
-      "content": "<script lang=\"ts\">\n  import type { NodeViewProps } from '@tiptap/core';\n  import MediaExtended from './MediaExtended.svelte';\n\n  const { ...rest }: NodeViewProps = $props();\n\n  let mediaRef = $state<HTMLElement>();\n</script>\n\n<MediaExtended bind:mediaRef {...rest}>\n  {const node = $derived(rest.node)}\n  <iframe bind:this={mediaRef} class=\"m-0 w-full\" {...node.attrs}> </iframe>\n</MediaExtended>\n"
+      "content": "<script lang=\"ts\">\n  import type { NodeViewProps } from '@tiptap/core';\n  import MediaExtended from './MediaExtended.svelte';\n\n  const { ...rest }: NodeViewProps = $props();\n\n  let mediaRef = $state<HTMLElement>();\n</script>\n\n<MediaExtended bind:mediaRef {...rest}>\n  {const node = $derived(rest.node)}\n  <iframe bind:this={mediaRef} class=\"m-0 w-full\" {...node.attrs}></iframe>\n</MediaExtended>\n"
     },
     {
       "type": "registry:ui",
@@ -237,7 +237,7 @@
       "type": "registry:ui",
       "path": "rich-editor/tiptap/components/MarkViewContent.svelte",
       "target": "rich-editor/tiptap/components/MarkViewContent.svelte",
-      "content": "<script lang=\"ts\">\n  let { as = 'span', class: className }: { as?: string; class?: string } = $props();\n</script>\n\n{#key 'mvc'}\n  <svelte:element this={as} class={className} data-mark-view-content=\"\" style=\"white-space: inherit\"\n  ></svelte:element>\n{/key}\n"
+      "content": "<script lang=\"ts\">\n  let { as = 'span', class: className }: { as?: string; class?: string } = $props();\n</script>\n\n{#key 'mvc'}\n  <svelte:element\n    this={as}\n    class={className}\n    data-mark-view-content=\"\"\n    style=\"white-space: inherit\"\n  ></svelte:element>\n{/key}\n"
     },
     {
       "type": "registry:ui",

@@ -196,9 +196,13 @@
           <ChevronDownIcon />
         </MenuTrigger>
         <MenuPopup align="end" class="w-56">
-          {#each table
-            .getAllColumns()
-            .filter((col) => typeof col.accessorFn !== 'undefined' && col.getCanHide()) as column (column.id)}
+          {#each
+            table
+              .getAllColumns()
+              .filter(
+                (col) => typeof col.accessorFn !== 'undefined' && col.getCanHide()
+              ) as column (column.id)
+          }
             <MenuCheckboxItem
               class="capitalize"
               checked={column.getIsVisible()}

@@ -132,10 +132,7 @@
   </p>
 
   <div class="rounded-md bg-muted px-4 py-2 text-center font-mono text-foreground/80 text-xs">
-    Selection: x:{crop?.x ?? 0}
-    y:{crop?.y ?? 0}
-    w:{crop?.width ?? 0}
-    h:{crop?.height ?? 0}
+    Selection: x:{crop?.x ?? 0} y:{crop?.y ?? 0} w:{crop?.width ?? 0} h:{crop?.height ?? 0}
   </div>
 
   <div class="flex items-center justify-end gap-3">

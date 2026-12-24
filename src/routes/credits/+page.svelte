@@ -16,8 +16,8 @@
       >
         Svelte port of Origin UI
       </a>
-      and liked its look and feel. Later, I learned that Origin UI was acquired by coss.com and that an
-      updated component library existed, but only for React.
+      and liked its look and feel. Later, I learned that Origin UI was acquired by coss.com and that
+      an updated component library existed, but only for React.
     </p>
 
     <p class="text-base/7 text-muted-foreground">

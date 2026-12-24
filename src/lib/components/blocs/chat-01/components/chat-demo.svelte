@@ -497,9 +497,11 @@
     <DrawerPopup
       variant="inset"
       showCloseButton
-      class={position === 'bottom'
-        ? 'pb-[max(var(--drawer-keyboard-inset,0px),env(safe-area-inset-bottom,0px))] [--drawer-height:100dvh]'
-        : undefined}
+      class={
+        position === 'bottom'
+          ? 'pb-[max(var(--drawer-keyboard-inset,0px),env(safe-area-inset-bottom,0px))] [--drawer-height:100dvh]'
+          : undefined
+      }
     >
       <DrawerHeader>
         <DrawerTitle>The studio</DrawerTitle>
@@ -521,7 +523,8 @@
               onToggleMute={(member) =>
                 (mutedMembers = mutedMembers.includes(member)
                   ? mutedMembers.filter((item) => item !== member)
-                  : [...mutedMembers, member])}
+                  : [...mutedMembers, member])
+              }
               onRemove={removeMember}
               onBan={(member) => {
                 bannedMembers = [...bannedMembers, member];
@@ -647,12 +650,15 @@
                         onEntranceEnd={() =>
                           (enteringMessageIds = enteringMessageIds.filter(
                             (item) => item !== message.id
-                          ))}
+                          ))
+                        }
                         replyMessage={messagesById.get(message.replyTo ?? -1)}
                         {grouped}
-                        groupEnd={nextMessage?.author !== message.author ||
+                        groupEnd={
+                          nextMessage?.author !== message.author ||
                           nextMessage?.dateLabel !== message.dateLabel ||
-                          Boolean(message.deletedReason || nextMessage?.deletedReason)}
+                          Boolean(message.deletedReason || nextMessage?.deletedReason)
+                        }
                         pinned={pinnedId === message.id}
                         highlighted={highlightedId === message.id}
                         replyLifted={replyFocus?.messageId === message.id}
@@ -721,7 +727,8 @@
           finalFocus={() =>
             deleteReturnFocus?.isConnected
               ? deleteReturnFocus
-              : (document.getElementById(`${id}-message-${deleteMessageId}`) ?? scroll.viewport)}
+              : (document.getElementById(`${id}-message-${deleteMessageId}`) ?? scroll.viewport)
+          }
         >
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this message?</AlertDialogTitle>

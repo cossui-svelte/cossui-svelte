@@ -16,8 +16,6 @@
     onPlaceSelect={(place) => (selected = place)}
   />
   {#if selected}
-    <p class="text-xs text-muted-foreground">
-      {selected.displayName}: {selected.formattedAddress}
-    </p>
+    <p class="text-xs text-muted-foreground">{selected.displayName}: {selected.formattedAddress}</p>
   {/if}
 </div>

@@ -85,7 +85,8 @@
                     onclick={() =>
                       color.value
                         ? editor?.chain().focus().setColor(color.value).run()
-                        : editor?.chain().focus().unsetColor().run()}
+                        : editor?.chain().focus().unsetColor().run()
+                    }
                   >
                     <span class="w-4 text-center font-bold" style:color={color.value || undefined}>
                       A

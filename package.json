@@ -114,7 +114,7 @@
     "cz-customizable": "^7.5.4",
     "husky": "^9.1.7",
     "mdsvex": "~1.1.0",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "oxlint-tailwindcss": "^1.17.4",
     "svelte-check": "^4.8.2",

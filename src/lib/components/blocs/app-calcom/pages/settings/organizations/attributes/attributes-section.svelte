@@ -183,7 +183,8 @@
                   <MenuCheckboxItem
                     checked={enabledById[attribute.id] ?? true}
                     onCheckedChange={(checked: boolean) =>
-                      handleEnabledChange(attribute.id, checked)}
+                      handleEnabledChange(attribute.id, checked)
+                    }
                     variant="switch"
                   >
                     Enabled

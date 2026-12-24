@@ -15,7 +15,8 @@
     apiKey={publicEnv.GOOGLE_MAPS_API_KEY}
     options={{ placeholder: 'Start typing an address', clear_input: false }}
     onError={(message) =>
-      toastManager.add({ title: 'Places error', description: message, type: 'error' })}
+      toastManager.add({ title: 'Places error', description: message, type: 'error' })
+    }
     onPlaceSelect={(place) => {
       selected = place;
       toastManager.add({

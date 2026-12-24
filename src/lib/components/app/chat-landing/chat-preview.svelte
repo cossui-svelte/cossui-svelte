@@ -318,7 +318,8 @@
             toastManager.add({
               title: 'Voice call preview',
               description: 'Calls aren’t connected in this demo.'
-            })}
+            })
+          }
         >
           <PhoneIcon aria-hidden="true" />
         </TooltipTrigger>
@@ -464,9 +465,9 @@
     bind:inputRef
     mentionMembers={members}
     placeholder={direct ? 'Message Maya…' : 'Message the group…'}
-    replyAuthor={replyTo !== null && replyMessage
-      ? CHAT_MEMBERS[replyMessage.author].name
-      : undefined}
+    replyAuthor={
+      replyTo !== null && replyMessage ? CHAT_MEMBERS[replyMessage.author].name : undefined
+    }
     notice=""
     onSend={() => {
       const text = getComposerText(draft).trim();

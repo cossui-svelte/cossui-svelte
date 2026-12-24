@@ -3,6 +3,10 @@
 </script>
 
 {#key 'mvc'}
-  <svelte:element this={as} class={className} data-mark-view-content="" style="white-space: inherit"
+  <svelte:element
+    this={as}
+    class={className}
+    data-mark-view-content=""
+    style="white-space: inherit"
   ></svelte:element>
 {/key}
