@@ -154,6 +154,7 @@ export const COMPONENT_DEPENDENCIES: Record<string, string[]> = {
   'p-cropper-1': ['@lucide/svelte'],
   'p-date-picker-1': ['@internationalized/date', '@lucide/svelte'],
   'p-date-picker-10': ['@internationalized/date', '@lucide/svelte', 'chrono-node'],
+  'p-date-picker-11': ['@internationalized/date', '@lucide/svelte', 'chrono-node'],
   'p-date-picker-2': ['@internationalized/date', '@lucide/svelte'],
   'p-date-picker-3': ['@internationalized/date', '@lucide/svelte'],
   'p-date-picker-4': ['@internationalized/date', '@lucide/svelte'],

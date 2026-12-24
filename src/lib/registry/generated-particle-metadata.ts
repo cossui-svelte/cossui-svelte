@@ -3887,6 +3887,13 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
     registryDependencies: ['button', 'calendar', 'input-group', 'label', 'popover'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
   },
+  'p-date-picker-11': {
+    description: 'Date card with a week strip and plain English input',
+    tags: ['date-picker', 'calendar', 'popover', 'input', 'form'],
+    npmDependencies: ['@internationalized/date', '@lucide/svelte', 'chrono-node'],
+    registryDependencies: ['button', 'calendar', 'popover'],
+    meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }
+  },
   'p-file-upload-1': {
     description: 'Basic image uploader',
     tags: ['file-upload'],
