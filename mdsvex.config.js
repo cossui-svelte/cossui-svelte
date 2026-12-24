@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { createHighlighter } from 'shiki';
 
 /**
@@ -8,8 +9,9 @@ import { createHighlighter } from 'shiki';
  * actually used live (outside code fences/inline code) across
  * src/lib/components/app/content/**\/*.mdx.
  *
- * mdsvex 1.0 has no remark plugins, so this runs as a Vite transform ahead of
- * mdsvex's own (both are `enforce: 'pre'`; this one is listed first).
+ * mdsvex 1.0 has no remark plugins, so this is a Vite `load` hook. It must not be
+ * a `transform`: since 1.2, mdsvex compiles a document before all other transforms,
+ * whatever the order of the plugins.
  */
 const DOCS_SCRIPT = `<script>
   import { Alert, AlertDescription, AlertTitle } from '#lib/components/ui/alert/index.js';
@@ -37,9 +39,12 @@ export function docsComponentImports() {
   return {
     enforce: 'pre',
     name: 'docs-component-imports',
-    transform(code, id) {
+    async load(id) {
       // Only the compiled documents: `?raw` and other queried imports keep the source as written.
-      if (!id.endsWith('.mdx') || hasOwnScript(code)) return;
+      if (!id.endsWith('.mdx')) return;
+
+      const code = await readFile(id, 'utf8');
+      if (hasOwnScript(code)) return;
 
       const frontmatter = code.match(FRONTMATTER_RE)?.[0] ?? '';
       return { code: `${frontmatter}${DOCS_SCRIPT}\n${code.slice(frontmatter.length)}`, map: null };
