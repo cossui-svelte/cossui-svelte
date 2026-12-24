@@ -265,7 +265,7 @@ const allComponents: RegistryUiData = {
     category: 'ui',
     description: 'A date picker component built with Calendar and Popover.',
     folder: 'date-picker',
-    isnew: false,
+    isnew: true,
     istodo: false,
     npmDependencies: [],
     registryDependencies: ['calendar', 'popover']

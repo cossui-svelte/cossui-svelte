@@ -110,7 +110,8 @@ export const custom_components_metadata: Record<string, Partial<RegistryUIEntry>
     description: 'A date picker component built with Calendar and Popover.',
     category: 'ui',
     // composition pattern: no code of its own, installs the pieces it is built from
-    registryDependencies: ['calendar', 'popover']
+    registryDependencies: ['calendar', 'popover'],
+    isnew: true
   },
   dialog: {
     description: 'A popup that opens on top of the entire page.',
