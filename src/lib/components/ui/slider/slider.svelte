@@ -122,7 +122,7 @@
                 sideOffset={8}
                 class="border-input bg-popover text-muted-foreground"
               >
-                {@const v = Array.isArray(value) ? (value[index] ?? 0) : (value ?? 0)}
+                {const v = $derived(Array.isArray(value) ? (value[index] ?? 0) : (value ?? 0))}
                 {tooltipContent ? tooltipContent(v) : v}
               </TooltipContent>
             </Tooltip>

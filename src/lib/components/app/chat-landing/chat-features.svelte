@@ -179,8 +179,8 @@ Please add your feedback to the shared review notes so we can keep the decisions
 
 {#snippet reactionChips()}
   {#each reactions as reaction (reaction.emoji)}
-    {@const selected = reaction.members.includes('you')}
-    {@const count = reaction.members.length}
+    {const selected = $derived(reaction.members.includes('you'))}
+    {const count = $derived(reaction.members.length)}
     <ChatReactionChip
       animateEntrance={!INITIAL_REACTIONS.some((item) => item.emoji === reaction.emoji)}
       emoji={reaction.emoji}

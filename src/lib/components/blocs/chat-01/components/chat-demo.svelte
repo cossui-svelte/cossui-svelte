@@ -620,14 +620,17 @@
                 {/if}
                 <div class="flex flex-col">
                   {#each group.entries as { message, index }, entryIndex (message.id)}
-                    {@const previousMessage = messages[index - 1]}
-                    {@const nextMessage = messages[index + 1]}
-                    {@const grouped =
+                    {const previousMessage = $derived(messages[index - 1])}
+                    {const nextMessage = $derived(messages[index + 1])}
+                    {const grouped = $derived(
                       previousMessage?.author === message.author &&
-                      previousMessage.dateLabel === message.dateLabel &&
-                      !message.deletedReason &&
-                      !previousMessage.deletedReason}
-                    {@const followsSeparator = entryIndex === 0 || message.id === unreadFrom}
+                        previousMessage.dateLabel === message.dateLabel &&
+                        !message.deletedReason &&
+                        !previousMessage.deletedReason
+                    )}
+                    {const followsSeparator = $derived(
+                      entryIndex === 0 || message.id === unreadFrom
+                    )}
                     {#if message.id === unreadFrom}
                       <ChatUnreadDivider class="first:mt-0">New messages</ChatUnreadDivider>
                     {/if}

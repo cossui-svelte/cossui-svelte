@@ -37,7 +37,7 @@
 
 {#await codePromise then result}
   {#if result}
-    {@const lang = language ?? title?.split('.').pop() ?? 'svelte'}
+    {const lang = $derived(language ?? title?.split('.').pop() ?? 'svelte')}
     {#if !collapsible}
       <div class={cn('relative', className)}>
         <CodeBlock code={result.raw} html={result.html} language={lang} {title} />

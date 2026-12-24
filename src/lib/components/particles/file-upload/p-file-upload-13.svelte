@@ -146,8 +146,8 @@
 </script>
 
 {#snippet fileIcon(file: FileWithPreview)}
-  {@const fileType = file.file.type}
-  {@const fileName = file.file.name}
+  {const fileType = $derived(file.file.type)}
+  {const fileName = $derived(file.file.name)}
   {#if fileType.includes('zip') || fileType.includes('archive') || fileName.endsWith('.zip') || fileName.endsWith('.rar')}
     <FileArchive class="size-5 opacity-60" />
   {:else if fileType.includes('audio/')}
@@ -207,8 +207,8 @@
 
         <div class="w-full space-y-2">
           {#each fileUpload.files as file (file.id)}
-            {@const fileProgress = uploadProgress.find((p) => p.fileId === file.id)}
-            {@const isUploading = fileProgress && !fileProgress.completed}
+            {const fileProgress = $derived(uploadProgress.find((p) => p.fileId === file.id))}
+            {const isUploading = $derived(fileProgress && !fileProgress.completed)}
             <div
               class="flex flex-col gap-1 rounded-lg border bg-background p-2 pe-3 transition-opacity duration-300"
               data-uploading={isUploading || undefined}

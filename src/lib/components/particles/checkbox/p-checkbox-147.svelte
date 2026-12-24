@@ -18,7 +18,7 @@
 
 <div class="grid grid-cols-2 gap-3">
   {#each items as item (item.value)}
-    {@const Icon = item.Icon}
+    {const Icon = $derived(item.Icon)}
     <div
       class="relative flex cursor-pointer flex-col gap-4 rounded-md border border-input p-4 shadow-xs outline-none has-data-[state=checked]:border-primary/50"
     >

@@ -336,10 +336,12 @@
 </Tabs>
 
 {#snippet DraggableRow({ row }: { row: Row<DashboardTableFeatures, Schema> })}
-  {@const { ref, isDragging, handleRef } = useSortable({
-    id: row.original.id,
-    index: () => row.index
-  })}
+  {const { ref, isDragging, handleRef } = $derived(
+    useSortable({
+      id: row.original.id,
+      index: () => row.index
+    })
+  )}
 
   <TableRow
     data-state={row.getIsSelected() && 'selected'}

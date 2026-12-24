@@ -16,6 +16,7 @@ Example:
 
 <script lang="ts">
   import type { Snippet } from 'svelte';
+  import { fromAction } from 'svelte/attachments';
   import type { HTMLAttributes } from 'svelte/elements';
   import { cn } from '#lib/utils.js';
   import { setCropperContext } from './cropper-context.js';
@@ -84,7 +85,7 @@ Example:
 <!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_role_supports_aria_props -->
 <div
   bind:this={containerEl}
-  use:cropper.container
+  {@attach fromAction(cropper.container)}
   data-slot="cropper"
   class={cn(
     'relative flex w-full cursor-move touch-none items-center justify-center overflow-hidden focus:outline-none',

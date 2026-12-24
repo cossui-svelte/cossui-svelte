@@ -25,7 +25,7 @@
 {#await filesPromise then files}
   {#if files}
     {#each files as file, i (file.filename)}
-      {@const fileTitle = i === 0 ? (title ?? file.filename) : file.filename}
+      {const fileTitle = $derived(i === 0 ? (title ?? file.filename) : file.filename)}
       {#if !collapsible}
         <div class={cn('relative', className)}>
           <CodeBlock code={file.raw} html={file.html} language="svelte" title={fileTitle} />

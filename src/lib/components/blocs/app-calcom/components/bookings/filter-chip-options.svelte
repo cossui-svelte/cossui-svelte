@@ -152,7 +152,7 @@
       <ComboboxList>
         <ComboboxCollection>
           {#snippet children(item: { label: string; value: string })}
-            {@const option = field.options.find((o) => o.id === item.value)}
+            {const option = $derived(field.options.find((o) => o.id === item.value))}
             <ComboboxItem label={item.label} value={item.value}>
               {#if showAvatar}
                 <div class="flex items-center gap-2">

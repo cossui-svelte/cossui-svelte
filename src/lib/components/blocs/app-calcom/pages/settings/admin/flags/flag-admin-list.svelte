@@ -112,7 +112,7 @@
       />
       <div class="flex flex-col gap-2">
         {#each visibleUsers as user (user.id)}
-          {@const switchId = `assign-flag-user-${user.id}`}
+          {const switchId = $derived(`assign-flag-user-${user.id}`)}
           <Label
             class="flex items-center justify-between gap-6 rounded-lg border p-3 hover:bg-accent/50 has-data-checked:border-primary/48 has-data-checked:bg-accent/50"
             for={switchId}

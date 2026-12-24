@@ -1,6 +1,8 @@
 <script lang="ts">
   import emblaCarouselSvelte from 'embla-carousel-svelte';
+  import { fromAction } from 'svelte/attachments';
   import type { HTMLAttributes } from 'svelte/elements';
+  import { on } from 'svelte/events';
   import { cn, type WithElementRef } from '#lib/utils.js';
   import { getEmblaContext } from './context.js';
 
@@ -17,16 +19,16 @@
 <div
   data-slot="carousel-content"
   class="overflow-hidden"
-  use:emblaCarouselSvelte={{
+  {@attach (node) => on(node, 'emblaInit', emblaCtx.onInit as EventListener)}
+  {@attach fromAction(emblaCarouselSvelte, () => ({
     options: {
       container: '[data-embla-container]',
       slides: '[data-embla-slide]',
       ...emblaCtx.options,
-      axis: emblaCtx.orientation === 'horizontal' ? 'x' : 'y'
+      axis: emblaCtx.orientation === 'horizontal' ? ('x' as const) : ('y' as const)
     },
     plugins: emblaCtx.plugins
-  }}
-  onemblaInit={emblaCtx.onInit}
+  }))}
 >
   <div
     bind:this={ref}

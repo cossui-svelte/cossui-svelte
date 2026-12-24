@@ -117,7 +117,9 @@
         <div class="flex flex-1 items-center justify-center"><Spinner /></div>
       {:then source}
         {#if source}
-          {@const current = source.files.find((f) => f.path === selectedPath) ?? source.files[0]}
+          {const current = $derived(
+            source.files.find((f) => f.path === selectedPath) ?? source.files[0]
+          )}
           <nav class="hidden w-60 shrink-0 flex-col gap-0.5 overflow-y-auto border-e p-2 md:flex">
             {#each source.files as file (file.path)}
               <button

@@ -67,7 +67,7 @@
     <Button variant="outline" size="sm" onclick={onRecover}>Finish loading preview</Button>
   </ChatLoadingState>
 {:else if content}
-  {@const Icon = content.Icon}
+  {const Icon = $derived(content.Icon)}
   <ChatEmptyState title={content.title} description={content.description}>
     {#snippet icon()}
       <Icon aria-hidden="true" />

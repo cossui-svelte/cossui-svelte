@@ -131,7 +131,7 @@
             {#each month.weeks as weekDates (weekDates)}
               <Calendar.GridRow class="mt-2 w-full">
                 {#each weekDates as date (date)}
-                  {@const outsideMonth = !isEqualMonth(date, month.value)}
+                  {const outsideMonth = $derived(!isEqualMonth(date, month.value))}
                   <CellComponent {date} month={month.value}>
                     {#if showOutsideDays || !outsideMonth}
                       {#if day}

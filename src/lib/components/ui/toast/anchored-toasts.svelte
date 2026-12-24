@@ -19,8 +19,10 @@
   <ToastPrimitive.Viewport class="outline-none" data-slot="toast-viewport-anchored">
     {#each manager.toasts as toast (toast.id)}
       {#if toast.positionerProps?.anchor}
-        {@const Icon = toast.type ? TOAST_ICONS[toast.type as keyof typeof TOAST_ICONS] : null}
-        {@const tooltipStyle = toast.data?.tooltipStyle ?? false}
+        {const Icon = $derived(
+          toast.type ? TOAST_ICONS[toast.type as keyof typeof TOAST_ICONS] : null
+        )}
+        {const tooltipStyle = $derived(toast.data?.tooltipStyle ?? false)}
         <ToastPrimitive.Positioner
           class="z-60 max-w-[min(--spacing(64),var(--available-width))]"
           data-slot="toast-positioner"

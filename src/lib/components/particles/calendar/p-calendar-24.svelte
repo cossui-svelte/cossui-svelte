@@ -29,8 +29,8 @@
   mode="single"
 >
   {#snippet day({ day: date })}
-    {@const price = mockPriceData[date.toString()]}
-    {@const isGoodPrice = price !== undefined && price < GOOD_PRICE_THRESHOLD}
+    {const price = $derived(mockPriceData[date.toString()])}
+    {const isGoodPrice = $derived(price !== undefined && price < GOOD_PRICE_THRESHOLD)}
     <Day
       aria-describedby={price !== undefined ? `${uid}-price-${date.toString()}` : undefined}
       class="size-12"

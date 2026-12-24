@@ -276,7 +276,7 @@
         <p class="px-3 py-4 text-center text-sm">No items found for "{searchValue}"</p>
       {:else}
         {#each tree.current.getItems() as item (item.getId())}
-          {@const isVisible = shouldShowItem(item.getId())}
+          {const isVisible = $derived(shouldShowItem(item.getId()))}
           <TreeItem
             {item}
             data-visible={isVisible || !searchValue}
