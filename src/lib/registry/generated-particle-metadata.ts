@@ -3882,7 +3882,7 @@ export const metadata: Record<string, ParticleMetaDefinition> = {
   },
   'p-date-picker-10': {
     description: 'Type a date in plain English, or pick it in the calendar',
-    tags: ['date', 'calendar', 'input', 'form', 'date-picker'],
+    tags: ['date-picker', 'calendar', 'popover', 'input', 'form'],
     npmDependencies: ['@internationalized/date', '@lucide/svelte', 'chrono-node'],
     registryDependencies: ['button', 'calendar', 'input-group', 'label', 'popover'],
     meta: { class: '**:data-[slot=preview]:w-full sm:**:data-[slot=preview]:max-w-[80%]' }

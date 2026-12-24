@@ -422,7 +422,7 @@ export const custom_particle_metadata = {
   },
   'p-date-picker-10': {
     description: 'Type a date in plain English, or pick it in the calendar',
-    tags: ['date', 'calendar', 'input', 'form'],
+    tags: ['date-picker', 'calendar', 'popover', 'input', 'form'],
     isnew: true
   },
   'p-rich-editor-1': {
