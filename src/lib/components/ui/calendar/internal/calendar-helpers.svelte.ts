@@ -6,6 +6,7 @@ import {
   startOfMonth
 } from '@internationalized/date';
 import { watch } from 'runed';
+import { untrack } from 'svelte';
 import { afterTick, getDocument, isHTMLElement, styleToString } from 'svelte-toolbelt';
 import type { ReadableBox, WritableBox } from 'svelte-toolbelt';
 import { chunk, isValidIndex } from './arrays';
@@ -130,7 +131,9 @@ export function createMonths(
 
 export function getSelectableCells(calendarNode: HTMLElement | null): HTMLElement[] {
   if (!calendarNode) return [];
-  const selectableSelector = `[data-cossui-day]:not([data-disabled]):not([data-outside-visible-months])`;
+  // With several months, a grid also holds copies of its neighbour's days. Skip those
+  // copies: they can be hidden, and then they cannot take focus.
+  const selectableSelector = `[data-cossui-day]:not([data-disabled]):not([data-outside-month])`;
   return Array.from(calendarNode.querySelectorAll(selectableSelector)).filter((el) =>
     isHTMLElement(el)
   );
@@ -170,7 +173,9 @@ export function shiftCalendarFocus({
 }) {
   const candidateCells = getSelectableCells(calendarNode);
   if (!candidateCells.length) return;
-  const index = candidateCells.indexOf(node);
+  // Matched by date, so that a focused copy of a day also works.
+  const value = node.getAttribute('data-value');
+  const index = candidateCells.findIndex((cell) => cell.getAttribute('data-value') === value);
   const nextIndex = index + add;
 
   if (isValidIndex(nextIndex, candidateCells)) {
@@ -356,7 +361,9 @@ export function useMonthViewOptionsSync(props: {
     const locale = props.locale.current;
     const fixedWeeks = props.fixedWeeks.current;
     const numberOfMonths = props.numberOfMonths.current;
-    const placeholder = props.placeholder.current;
+    // Untracked: a new placeholder in a visible month must not rebuild the grid,
+    // or the focused day is removed. useMonthViewPlaceholderSync handles month changes.
+    const placeholder = untrack(() => props.placeholder.current);
     if (!placeholder) return;
     const defaultMonthProps = { weekStartsOn, locale, fixedWeeks, numberOfMonths };
     props.setMonths(createMonths({ ...defaultMonthProps, dateObj: placeholder }));
