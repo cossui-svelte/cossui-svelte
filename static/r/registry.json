@@ -10069,6 +10069,33 @@
       ]
     },
     {
+      "name": "p-date-picker-10",
+      "title": "Date picker 10",
+      "description": "Type a date in plain English, or pick it in the calendar",
+      "type": "registry:block",
+      "dependencies": [
+        "@internationalized/date",
+        "@lucide/svelte",
+        "chrono-node",
+        "@internationalized/date@^3.12.4",
+        "chrono-node@^2.10.3"
+      ],
+      "registryDependencies": [
+        "https://cossui-svelte.com/r/button.json",
+        "https://cossui-svelte.com/r/calendar.json",
+        "https://cossui-svelte.com/r/input-group.json",
+        "https://cossui-svelte.com/r/label.json",
+        "https://cossui-svelte.com/r/popover.json"
+      ],
+      "files": [
+        {
+          "type": "registry:block",
+          "path": "p-date-picker-10.svelte",
+          "target": "particles/date-picker/p-date-picker-10.svelte"
+        }
+      ]
+    },
+    {
       "name": "p-date-picker-2",
       "title": "Date picker 2",
       "description": "Date range picker",
