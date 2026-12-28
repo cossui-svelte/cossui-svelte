@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.8.2](https://github.com/cossui-svelte/cossui-svelte/compare/v1.8.1...v1.8.2) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **seo:** redirect old blocs dashboard and registry base URLs ([e3d4e94](https://github.com/cossui-svelte/cossui-svelte/commit/e3d4e942faacc3c75a8c1f15ca7e01c5c3302563))
+
 ## [1.8.1](https://github.com/cossui-svelte/cossui-svelte/compare/v1.8.0...v1.8.1) (2026-12-28)
 
 ### 🐛 Bug Fixes

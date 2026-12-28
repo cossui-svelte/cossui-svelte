@@ -1,0 +1,7 @@
+# Old URLs that search engines still know.
+# The `dashboard` bloc category became `apps`, and `dashboard-01` became `app-dashboard`.
+/blocs/dashboard /blocs/apps 301
+/blocs/view/dashboard-01 /blocs/view/app-dashboard 301
+# `/r/` is the registry base URL, not a page. Send it to the index.
+/r /r/registry.json 301
+/r/ /r/registry.json 301
