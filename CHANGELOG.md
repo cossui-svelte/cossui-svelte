@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [1.8.1](https://github.com/cossui-svelte/cossui-svelte/compare/v1.8.0...v1.8.1) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* **seo:** noindex the single particle pages ([a1586c1](https://github.com/cossui-svelte/cossui-svelte/commit/a1586c19359bfaa181d5b05fb0e1d3504fa59e9f))
+* **seo:** repair sitemap URLs and canonical to the apex domain ([762d0eb](https://github.com/cossui-svelte/cossui-svelte/commit/762d0eb1c1f23f31a3f54de97d2870afa0ff6fa8))
+
 ## [1.8.0](https://github.com/cossui-svelte/cossui-svelte/compare/v1.7.2...v1.8.0) (2026-12-24)
 
 ### ⚠ BREAKING CHANGES
