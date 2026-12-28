@@ -14,6 +14,7 @@ declare global {
         canonical?: string;
         description?: string;
         image?: string;
+        noindex?: boolean;
         title: string;
         type?: 'article' | 'website';
       };

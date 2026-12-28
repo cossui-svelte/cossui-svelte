@@ -40,7 +40,7 @@
   <meta name="description" content={description} />
   <link rel="canonical" href={canonical} />
   {#if noindex}
-    <meta name="robots" content="noindex, nofollow" />
+    <meta name="robots" content="noindex" />
   {/if}
 
   <meta property="og:type" content={type} />
