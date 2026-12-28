@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { docEntries, loadDocPage } from '#lib/docs-content.js';
+import { canonicalDocPath, docEntries, loadDocPage } from '#lib/docs-content.js';
 import type { EntryGenerator, PageLoad } from './$types';
 
 export const entries: EntryGenerator = () => docEntries();
@@ -17,6 +17,7 @@ export const load: PageLoad = async ({ params }) => {
     metadata: page.metadata,
     raw: page.raw,
     SEO: {
+      canonical: canonicalDocPath(params.slug),
       description: page.metadata.description,
       title: `${page.metadata.title} - coss ui`
     }

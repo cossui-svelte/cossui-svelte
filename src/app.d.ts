@@ -11,6 +11,7 @@ declare global {
     }
     interface PageData {
       SEO?: {
+        canonical?: string;
         description?: string;
         image?: string;
         title: string;

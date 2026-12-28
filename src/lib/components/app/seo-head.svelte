@@ -3,6 +3,7 @@
   import { PROJECT_NAME, SITE_URL } from '#lib/config.js';
 
   interface Props {
+    canonical?: string;
     description: string;
     image?: string;
     jsonLd?: Record<string, unknown>;
@@ -12,6 +13,7 @@
   }
 
   let {
+    canonical: canonicalPath,
     description,
     image = '/img/abstract.png',
     jsonLd,
@@ -20,7 +22,7 @@
     type = 'website'
   }: Props = $props();
 
-  const canonical = $derived(`${SITE_URL}${page.url.pathname}`);
+  const canonical = $derived(`${SITE_URL}${canonicalPath ?? page.url.pathname}`);
   const ogImage = $derived(image.startsWith('http') ? image : `${SITE_URL}${image}`);
 
   // Escape characters that could close the surrounding <script> tag or be

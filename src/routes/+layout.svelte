@@ -25,7 +25,7 @@
   const bare = $derived(page.route.id === '/blocs/view/[name]');
 </script>
 
-<SeoHead title={seo.title} description={seo.description} image={seo.image} type={seo.type} />
+<SeoHead title={seo.title} description={seo.description} image={seo.image} type={seo.type} canonical={seo.canonical} />
 
 <ModeWatcher defaultMode="system" disableTransitions />
 <ToastProvider>
