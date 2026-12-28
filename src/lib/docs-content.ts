@@ -48,6 +48,15 @@ export function docEntries(): { slug: string }[] {
   return [...slugToPath.keys()].map((slug) => ({ slug: slug === 'index' ? '' : slug }));
 }
 
+// Component pages answer at `/docs/<name>` and `/docs/components/<name>`. The
+// short form is the canonical one, unless a root page already uses that name.
+export function canonicalDocPath(slug: string): string {
+  const short = slug.replace(/^components\//, '');
+  const canonical = short !== slug && slugToPath.has(short) ? slug : short;
+
+  return canonical === '' || canonical === 'index' ? '/docs' : `/docs/${canonical}`;
+}
+
 export async function loadDocPage(slugParts: string[]): Promise<DocPage | undefined> {
   const slug = slugParts.join('/') || 'index';
   // Nav links are `/docs/<component>`; the content lives under `components/`.

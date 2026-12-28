@@ -1,64 +1,33 @@
 import { type RequestHandler } from '@sveltejs/kit';
-import { allComponents } from '#lib/registry/generated-registry-components.js';
+import { blocCategories } from '#lib/components/blocs/bloc-metadata.js';
+import { SITE_URL } from '#lib/config.js';
+import { canonicalDocPath, docEntries } from '#lib/docs-content.js';
 
 export const prerender = true;
 
-function buildUrl(origin: string, slug: string): string {
-  return `${origin}/${slug}`;
-}
+const STATIC_PATHS = ['/', '/particles', '/blocs', '/chat', '/ai', '/credits'];
 
-function toW3CDate(date: Date): string {
-  return date.toISOString().split('T')[0];
-}
+// The origin is SITE_URL, not the request URL: during prerender the latter is
+// the `http://sveltekit-prerender` placeholder. No `lastmod`, since the build
+// date is not the date a page last changed.
+export const GET: RequestHandler = () => {
+  const paths = new Set([
+    ...STATIC_PATHS,
+    ...blocCategories.map(({ slug }) => `/blocs/${slug}`),
+    ...docEntries().map(({ slug }) => canonicalDocPath(slug))
+  ]);
 
-// ---------------------------------------------------------------------------
-// Static routes — edit slug, changefreq and priority to suit your site.
-// ---------------------------------------------------------------------------
-const STATIC_URLS: {
-  slug: string;
-  changefreq: string;
-  priority: string;
-}[] = [
-  { changefreq: 'monthly', priority: '1.0', slug: '' }, // home
-  { changefreq: 'monthly', priority: '0.9', slug: 'particles' },
-  { changefreq: 'monthly', priority: '0.8', slug: 'chat' },
-  { changefreq: 'monthly', priority: '0.8', slug: 'docs' }
-];
-
-export const GET: RequestHandler = ({ url }) => {
-  const { origin } = url; // e.g. https://example.com
-  const today = toW3CDate(new Date());
-
-  // ---------------------------------------------------------------------------
-  // Static entries
-  // ---------------------------------------------------------------------------
-  const staticEntries = STATIC_URLS.map(
-    ({ slug, changefreq, priority }) => `
-  <url>
-    <loc>${origin}/${slug}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>${changefreq}</changefreq>
-    <priority>${priority}</priority>
-  </url>`
-  ).join('');
-
-  // ---------------------------------------------------------------------------
-  // Dynamic entries — one per component in the registry
-  // ---------------------------------------------------------------------------
-  const dynamicEntries = Object.values(allComponents)
+  const entries = [...paths]
     .map(
-      ({ folder }) => `
+      (path) => `
   <url>
-    <loc>${buildUrl(origin, `docs/${folder}`)}</loc>
-    <lastmod>${today}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
+    <loc>${SITE_URL}${path}</loc>
   </url>`
     )
     .join('');
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticEntries}${dynamicEntries}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${entries}
 </urlset>`;
 
   return new Response(xml, {

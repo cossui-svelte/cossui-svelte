@@ -17,6 +17,8 @@ export const load: PageLoad = ({ params }) => {
     id: params.id,
     SEO: {
       description: particle.description || `The ${particle.name} particle.`,
+      // Hundreds of near-identical demo pages: keep them out of search results.
+      noindex: true,
       title: `${particle.name} - coss ui`
     }
   };
